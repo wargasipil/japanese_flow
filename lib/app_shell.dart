@@ -10,14 +10,20 @@ class MenuPage {
     required this.icon,
     required this.body,
     this.title,
+    this.group,
   });
 
   final String label;
-  final IconData icon;
+
+  /// Takes its size and color from the [IconTheme], like [Icon] does.
+  final Widget icon;
   final Widget body;
 
   /// The top bar's title, when it is not the [label].
   final String? title;
+
+  /// The menu heading above this page and the pages of the same group next to it.
+  final String? group;
 }
 
 /// The app's frame, after San UI Kit's phone layout: a top bar with the page
@@ -50,10 +56,17 @@ class _AppShellState extends State<AppShell> {
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
           children: [
-            for (final (i, page) in widget.pages.indexed)
+            for (final (i, page) in widget.pages.indexed) ...[
+              if (page.group != null &&
+                  (i == 0 || widget.pages[i - 1].group != page.group))
+                _MenuHeading(page.group!),
               ListTile(
-                leading: Icon(page.icon, size: 20),
+                leading: IconTheme.merge(
+                  data: const IconThemeData(size: 20),
+                  child: page.icon,
+                ),
                 title: Text(page.label),
+                iconColor: Theme.of(context).colorScheme.primary,
                 selected: i == _page && !_onAccount,
                 selectedTileColor: Theme.of(context)
                     .colorScheme
@@ -63,6 +76,7 @@ class _AppShellState extends State<AppShell> {
                 ),
                 onTap: () => Navigator.pop(context, i),
               ),
+            ],
           ],
         ),
       ),
@@ -83,13 +97,46 @@ class _AppShellState extends State<AppShell> {
         appBar: AppBar(
           title: Text(_onAccount ? 'Account' : page.title ?? page.label),
         ),
-        body: _onAccount ? widget.account : page.body,
+        // All pages stay alive, so each keeps its scroll position and choices.
+        body: IndexedStack(
+          index: _onAccount ? widget.pages.length : _page,
+          children: [
+            for (final page in widget.pages) page.body,
+            widget.account,
+          ],
+        ),
         bottomNavigationBar: _BottomBar(
           page: page,
           onAccount: _onAccount,
           onPageTap: () => _openPage(_page),
           onMenuTap: _openMenu,
           onAccountTap: () => setState(() => _onAccount = true),
+        ),
+      ),
+    );
+  }
+}
+
+class _MenuHeading extends StatelessWidget {
+  const _MenuHeading(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      header: true,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+        child: Text(
+          label.toUpperCase(),
+          semanticsLabel: label,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.3,
+          ),
         ),
       ),
     );
@@ -150,7 +197,7 @@ class _BottomBar extends StatelessWidget {
               Expanded(
                 child: Center(
                   child: _BottomItem(
-                    icon: LucideIcons.user,
+                    icon: const Icon(LucideIcons.user),
                     label: 'Account',
                     selected: onAccount,
                     onTap: onAccountTap,
@@ -173,7 +220,7 @@ class _BottomItem extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -195,7 +242,10 @@ class _BottomItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 2,
             children: [
-              Icon(icon, size: 22, color: color),
+              IconTheme.merge(
+                data: IconThemeData(size: 22, color: color),
+                child: icon,
+              ),
               Text(
                 label,
                 maxLines: 1,

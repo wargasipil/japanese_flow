@@ -81,6 +81,15 @@ ThemeData _theme(ColorScheme colors, {required Color page}) {
         borderRadius: BorderRadius.circular(8),
       ),
     ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        backgroundColor: colors.surface,
+        foregroundColor: colors.onSurface,
+        selectedBackgroundColor: colors.secondaryContainer,
+        selectedForegroundColor: colors.onSecondaryContainer,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: colors.brandSolid,

@@ -39,7 +39,8 @@ the table.
 - One solid brand button per view.
 - System font only, no bundled or web fonts.
 - UI icons are Lucide (`lucide_icons_flutter`), flat outline style. No filled or
-  gradient icons, no emoji as icons.
+  gradient icons, no emoji as icons. One exception: the Hiragana and Katakana
+  pages use the letters あ and ア (`KanaIcon`).
 - Bottom bar (`lib/app_shell.dart`): exactly three items, current page | menu |
   account. New pages go in the menu (`pages` in `lib/main.dart`), not in the bar.
 

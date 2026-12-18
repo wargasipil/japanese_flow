@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'account_page.dart';
 import 'app_shell.dart';
+import 'kana_page.dart';
 import 'theme.dart';
 
 void main() {
@@ -31,8 +32,20 @@ class _MainAppState extends State<MainApp> {
           MenuPage(
             label: 'Home',
             title: 'Japanese Flow',
-            icon: LucideIcons.house,
+            icon: Icon(LucideIcons.house),
             body: Center(child: Text('Hello World!')),
+          ),
+          MenuPage(
+            label: 'Hiragana',
+            group: 'Kana',
+            icon: KanaIcon('あ'),
+            body: KanaPage(),
+          ),
+          MenuPage(
+            label: 'Katakana',
+            group: 'Kana',
+            icon: KanaIcon('ア'),
+            body: KanaPage(katakana: true),
           ),
         ],
         account: AccountPage(
