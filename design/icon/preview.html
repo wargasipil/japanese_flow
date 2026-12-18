@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fire icon preview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161414);--ink:light-dark(#1b1614,#f4efec);--line:light-dark(#d9d4d1,#3a3533)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK JP",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1140px;margin:auto}
+#hero{background:var(--hb);color:var(--hi)}
+#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#big svg{display:block;width:100%;height:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:900}h2{font-size:24px;line-height:1.2;margin:0 0 20px;font-weight:900}
+p{margin:0 0 16px;max-width:62ch}h3{font-size:16px;margin:20px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;line-height:1.2;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+#hero button[aria-pressed=true]{background:var(--hi);color:var(--hb);border-color:var(--hi)}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:1px solid #8888}
+#all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#all button{border:0;padding:0;text-align:left;font-weight:400;line-height:1.4;display:flex;flex-direction:column;justify-content:flex-start}#all svg{width:100%;height:auto;display:block;margin-bottom:10px}#all b{display:block;font-size:18px}
+#homes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.home{border-radius:28px;padding:28px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 8px;justify-items:center;font-size:13px;line-height:1.2;text-align:center}
+.home.l{background:linear-gradient(#cfe0ea,#e9dfe4);color:#1b1614}.home.d{background:linear-gradient(#1d2433,#3a2b3d);color:#fff}
+.home i{display:block;width:60px;height:60px;border-radius:14px;background:#8886}.home svg{display:block;margin:0 auto 6px}
+.set{display:flex;flex-wrap:wrap;gap:28px;align-items:end}.set div{text-align:center;font-size:14px}.set svg{display:block;margin:0 auto 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}.line{border-top:1px solid var(--line)}
+@media(max-width:760px){#hero .in,.two,#homes{grid-template-columns:minmax(0,1fr)}#all{grid-template-columns:1fr 1fr}#big{max-width:300px;margin:auto}}
+</style></head><body>
+<section class="band" id="hero"><div class="in"><div id="big"></div><div>
+<h1><span lang="ja">火</span> fire icon preview</h1>
+<p id="note"></p><p>White on a dark rounded square, the San UI Kit rule for app icons.</p>
+<h3>Drawing</h3><div class="row" id="gs"></div>
+<h3>Color</h3><div class="row" id="cs"></div>
+<h3>Keep it</h3><div class="row"><button id="copy">Copy SVG</button></div>
+</div></div></section>
+<section class="band"><div class="in"><h2>All four in this color</h2><div id="all"></div></div></section>
+<section class="band line"><div class="in"><h2>On a home screen</h2><div id="homes"></div></div></section>
+<section class="band line"><div class="in two"><div><h2>Small sizes</h2><div class="set" id="sizes"></div></div><div><h2>Platform shapes</h2><div class="set" id="shapes"></div></div></div></section>
+<script>{
+const G={"brush":"<path fill=\"M\" d=\"M230 98C230 72 290 70 292 102C297 250 236 388 108 440C92 446 84 431 96 420C194 340 234 240 230 98Z\"/><path fill=\"M\" d=\"M279 250C304 318 356 366 426 394C443 401 441 418 426 425C402 436 382 441 364 431C312 402 276 350 258 300Z\"/><path fill=\"A\" d=\"M118 190C110 170 134 160 146 177C168 208 184 242 178 278C173 301 148 300 142 278C136 246 130 218 118 190Z\"/><path fill=\"A\" d=\"M364 162C380 142 414 156 404 182C390 219 360 250 328 266C312 273 302 260 313 247C337 219 354 192 364 162Z\"/>","balance":"<g fill=\"none\" stroke-width=\"42\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke=\"M\" d=\"M256 92V196C256 312 208 384 108 420\"/><path stroke=\"M\" d=\"M256 196C256 312 304 384 404 420\"/><path stroke=\"A\" d=\"M128 176L156 256\"/><path stroke=\"A\" d=\"M384 176L356 256\"/></g>","current":"<g fill=\"none\" stroke-width=\"42\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke=\"M\" d=\"M248 88C248 226 220 340 92 416\"/><path stroke=\"M\" d=\"M230 241C258 342 304 408 352 408C402 408 392 348 440 348\"/><path stroke=\"A\" d=\"M122 190C138 214 146 240 146 268\"/><path stroke=\"A\" d=\"M372 160C362 196 344 224 318 244\"/></g>","ripple":"<g fill=\"none\" stroke-width=\"38\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke=\"M\" d=\"M256 72C256 182 232 266 136 326\"/><path stroke=\"M\" d=\"M237 205C262 266 308 306 376 326\"/><path stroke=\"A\" d=\"M150 142C162 164 168 184 168 208\"/><path stroke=\"A\" d=\"M362 130C354 162 338 184 318 200\"/><path stroke=\"A\" d=\"M88 424C116 396 144 396 172 424S228 452 256 424S312 396 340 424S396 452 424 424\"/></g>"};
+const C={"dark":["#1e1b4b","#ffffff","#c7d2fe"],"brand":["#4f46e5","#ffffff","#c7d2fe"],"ember":["#1e1b4b","#ffffff","#eb6834"]};
+const N={"brush":["Brush (chosen)","Close to handwriting, so it shows the real character. This is the app icon."],"balance":["Balance","Straight and symmetrical, drawn like the kit's own line icons. The cleanest at small sizes."],"current":["Current","The last stroke runs off as a wave, so the kanji for fire also says flow."],"ripple":["Ripple","Fire above water: the kanji with a wave under it. The clearest story, but the busiest at small sizes."]};
+const L={dark:'Kit dark',brand:'Kit brand',ember:'Kit dark + ember'};
+const $=i=>document.getElementById(i);let g='brush',c='dark';
+const svg=(k,s,r=112,z=1)=>{const [b,m,a]=C[c];const art=G[k].replace(/"M"/g,'"'+m+'"').replace(/"A"/g,'"'+a+'"').replace(/"B"/g,'"'+b+'"');
+return '<svg xmlns="http://www.w3.org/2000/svg" width="'+s+'" height="'+s+'" viewBox="0 0 512 512"><rect width="512" height="512" rx="'+r+'" fill="'+b+'"/><g transform="translate(256 256) scale('+z+') translate(-256 -256)">'+art+'</g></svg>'};
+const draw=()=>{
+const h=$('hero').style;h.setProperty('--hb',C[c][0]);h.setProperty('--hi','#fff');
+$('big').innerHTML=svg(g,512,0);$('note').textContent=N[g][1];
+$('gs').innerHTML=Object.keys(G).map(k=>'<button data-g="'+k+'" aria-pressed="'+(k===g)+'">'+N[k][0]+'</button>').join('');
+$('cs').innerHTML=Object.keys(C).map(k=>'<button data-c="'+k+'" aria-pressed="'+(k===c)+'"><span class="sw" style="background:'+C[k][0]+'"></span>'+L[k]+'</button>').join('');
+$('all').innerHTML=Object.keys(G).map(k=>'<button data-g="'+k+'">'+svg(k,240)+'<b>'+N[k][0]+'</b>'+N[k][1]+'</button>').join('');
+$('homes').innerHTML=['l','d'].map(t=>'<div class="home '+t+'">'+Array.from({length:8},(_,i)=>i===5?'<div>'+svg(g,60)+'Japanese Flow</div>':'<i></i>').join('')+'</div>').join('');
+$('sizes').innerHTML=[96,48,32,16].map(s=>'<div>'+svg(g,s)+s+'px</div>').join('');
+$('shapes').innerHTML=[['iOS',112,1],['Android circle',256,.76],['Web',48,1]].map(x=>'<div>'+svg(g,96,x[1],x[2])+x[0]+'</div>').join('');};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='copy'){navigator.clipboard.writeText(svg(g,512,0)).then(()=>b.textContent='Copied',()=>b.textContent='Copy blocked by browser');return}
+const a=b.dataset.g?'g':'c',v=b.dataset.g||b.dataset.c,p=b.parentNode.id;if(a==='g')g=v;else c=v;$('copy').textContent='Copy SVG';draw();
+document.querySelector('#'+p+' [data-'+a+'="'+v+'"]').focus({preventScroll:true})});
+draw();
+}</script></body></html>

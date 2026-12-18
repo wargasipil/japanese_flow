@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The fire kanji of design/icon/app-icon.svg, scaled into the adaptive icon's safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.134"
+        android:scaleY="0.134"
+        android:translateX="19.03"
+        android:translateY="19.29">
+        <path
+            android:fillColor="#ffffff"
+            android:pathData="M230 98C230 72 290 70 292 102C297 250 236 388 108 440C92 446 84 431 96 420C194 340 234 240 230 98Z" />
+        <path
+            android:fillColor="#ffffff"
+            android:pathData="M279 250C304 318 356 366 426 394C443 401 441 418 426 425C402 436 382 441 364 431C312 402 276 350 258 300Z" />
+        <path
+            android:fillColor="#c7d2fe"
+            android:pathData="M118 190C110 170 134 160 146 177C168 208 184 242 178 278C173 301 148 300 142 278C136 246 130 218 118 190Z" />
+        <path
+            android:fillColor="#c7d2fe"
+            android:pathData="M364 162C380 142 414 156 404 182C390 219 360 250 328 266C312 273 302 260 313 247C337 219 354 192 364 162Z" />
+    </group>
+</vector>
