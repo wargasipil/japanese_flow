@@ -1,6 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The widget_* texts are copies of lib/l10n/app_en.arb (checked by
+     test/widget_strings_test.dart). -->
 <resources>
     <string name="lock_channel_name">Lock-screen kana</string>
     <string name="lock_notification_title">Kana on the lock screen is on</string>
     <string name="lock_notification_text">A new kana each time the screen turns off</string>
+    <string name="widget_kana_name">Kana</string>
+    <string name="widget_kana_desc">One kana, tap to see how it is read.</string>
+    <string name="widget_word_name">Word</string>
+    <string name="widget_word_desc">A kana with an example word and its meaning.</string>
+    <string name="widget_quiz_name">Quiz</string>
+    <string name="widget_quiz_desc">Guess how the kana is read, with a daily score.</string>
+    <string name="widget_pair_name">Pair</string>
+    <string name="widget_pair_desc">Hiragana and katakana of the same sound.</string>
+    <string name="widget_hiragana">Hiragana</string>
+    <string name="widget_katakana">Katakana</string>
+    <string name="widget_reveal">Show reading</string>
+    <string name="widget_example">Example word</string>
+    <string name="widget_write">Write</string>
+    <string name="widget_more">Another</string>
+    <string name="widget_quiz_title">Kana quiz</string>
+    <string name="widget_quiz_ask">How is it read?</string>
+    <string name="widget_quiz_right">Correct!</string>
+    <string name="widget_quiz_wrong">Almost! {kana} = {romaji}</string>
+    <string name="widget_quiz_next">Next kana</string>
+    <string name="widget_quiz_score">Today: {right} of {total} right</string>
+    <string name="widget_shuffle">Another kana</string>
+    <string name="widget_open">Open how to write</string>
+    <string name="widget_settings">Widget kana settings</string>
 </resources>

@@ -239,4 +239,123 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lockTargetBothHint =>
       'The home screen changes only while the screen is off. If you switch back to the lock screen only, the home screen keeps the last card until you pick another wallpaper.';
+
+  @override
+  String get widgetsTitle => 'Home-screen widgets';
+
+  @override
+  String get widgetsSubtitle =>
+      'Kana on your home screen, each widget with its own kana.';
+
+  @override
+  String get widgetKanaName => 'Kana';
+
+  @override
+  String get widgetKanaDesc => 'One kana, tap to see how it is read.';
+
+  @override
+  String get widgetWordName => 'Word';
+
+  @override
+  String get widgetWordDesc => 'A kana with an example word and its meaning.';
+
+  @override
+  String get widgetQuizName => 'Quiz';
+
+  @override
+  String get widgetQuizDesc =>
+      'Guess how the kana is read, with a daily score.';
+
+  @override
+  String get widgetPairName => 'Pair';
+
+  @override
+  String get widgetPairDesc => 'Hiragana and katakana of the same sound.';
+
+  @override
+  String get widgetSizeSmall => '2×2';
+
+  @override
+  String get widgetSizeWide => '4×2';
+
+  @override
+  String get widgetSizePair => '4×1 or 2×2';
+
+  @override
+  String widgetInstalled(int count) {
+    return 'On home screen: $count';
+  }
+
+  @override
+  String get widgetAdd => 'Add to home screen';
+
+  @override
+  String widgetConfigTitle(String name) {
+    return '$name widget';
+  }
+
+  @override
+  String get widgetConfigHint => 'Pick the kana this widget shows.';
+
+  @override
+  String get widgetConfigPairHint =>
+      'Pick the kana tables. This widget always shows both the hiragana and the katakana.';
+
+  @override
+  String get widgetSave => 'Save';
+
+  @override
+  String get widgetPinAsked =>
+      'Confirm in the window that opens to put the widget on your home screen.';
+
+  @override
+  String get widgetManualTitle => 'Add it by hand';
+
+  @override
+  String widgetManualSteps(String name) {
+    return 'Your launcher cannot add widgets from an app. Long-press an empty spot on the home screen, choose Widgets, find Japanese Flow, then drag the $name widget onto it.';
+  }
+
+  @override
+  String get widgetReveal => 'Show reading';
+
+  @override
+  String get widgetExample => 'Example word';
+
+  @override
+  String get widgetWrite => 'Write';
+
+  @override
+  String get widgetMore => 'Another';
+
+  @override
+  String get widgetQuizTitle => 'Kana quiz';
+
+  @override
+  String get widgetQuizAsk => 'How is it read?';
+
+  @override
+  String get widgetQuizRight => 'Correct!';
+
+  @override
+  String widgetQuizWrong(String kana, String romaji) {
+    return 'Almost! $kana = $romaji';
+  }
+
+  @override
+  String get widgetQuizNext => 'Next kana';
+
+  @override
+  String widgetQuizScore(String right, String total) {
+    return 'Today: $right of $total right';
+  }
+
+  @override
+  String get widgetShuffle => 'Another kana';
+
+  @override
+  String get widgetOpen => 'Open how to write';
+
+  @override
+  String get widgetSettings => 'Widget kana settings';
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home-screen widgets, dark (the phone is in dark mode). -->
+    <color name="widget_surface">#F018181B</color> <!-- surface #18181b at 94% -->
+    <color name="widget_ink">#FFFAFAFA</color> <!-- ink -->
+    <color name="widget_muted">#FFA1A1AA</color> <!-- ink.muted -->
+    <color name="widget_brand">#FF818CF8</color> <!-- brand.fg -->
+    <color name="widget_brand_subtle">#FF1E1B4B</color> <!-- brand.subtle -->
+    <color name="widget_brand_solid">#FF5F60EF</color> <!-- brand.solid -->
+    <color name="widget_on_brand_solid">#FFFFFFFF</color> <!-- text on brand.solid -->
+    <color name="widget_border">#FF27272A</color> <!-- border -->
+    <color name="widget_outline">#FF3F3F46</color> <!-- zinc.700: border is too faint on the widget -->
+    <color name="widget_success">#FF16A34A</color> <!-- status green (green.600) -->
+    <color name="widget_on_success">#FFFFFFFF</color> <!-- text on green -->
+    <color name="widget_error">#FFF87171</color> <!-- error -->
+    <color name="widget_faded">#FF52525B</color> <!-- the choice that was not picked (zinc.600) -->
+</resources>

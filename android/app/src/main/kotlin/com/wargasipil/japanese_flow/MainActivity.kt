@@ -6,13 +6,19 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import com.wargasipil.japanese_flow.widget.WidgetChannel
+import com.wargasipil.japanese_flow.widget.WidgetIntents
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    /** The home-screen widgets: pool files, pinning, and taps that open a kana. */
+    private var widgets: WidgetChannel? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        widgets = WidgetChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         // The lock-screen kana: Flutter draws the cards to PNGs, the service
         // shows them. See lib/lock/lock_channel.dart for the Dart side.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, LockKana.CHANNEL)
@@ -39,6 +45,14 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    /** A widget tap while the app runs: Flutter opens that kana's sheet. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val link = WidgetIntents.link(intent) ?: return
+        WidgetIntents.clearLink(intent)
+        widgets?.sendLink(link)
     }
 
     /** Asks to run without battery limits, or opens the list when already allowed. */

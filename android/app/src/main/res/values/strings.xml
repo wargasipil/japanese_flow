@@ -1,7 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Indonesian first: the default language. English is in values-en. -->
+<!-- Indonesian first: the default language. English is in values-en.
+     The widget_* texts are copies of lib/l10n/app_id.arb (the ARB files are
+     the source; test/widget_strings_test.dart checks they match). Widgets use
+     them for the picker and before Flutter wrote a widget's file. -->
 <resources>
     <string name="lock_channel_name">Kana di layar kunci</string>
     <string name="lock_notification_title">Kana di layar kunci aktif</string>
     <string name="lock_notification_text">Kana baru tiap layar mati</string>
+    <string name="widget_kana_name">Kana</string>
+    <string name="widget_kana_desc">Satu kana, ketuk untuk melihat bacaannya.</string>
+    <string name="widget_word_name">Kata</string>
+    <string name="widget_word_desc">Kana dengan satu contoh kata dan artinya.</string>
+    <string name="widget_quiz_name">Kuis</string>
+    <string name="widget_quiz_desc">Tebak bacaan kana, dengan skor harian.</string>
+    <string name="widget_pair_name">Pasangan</string>
+    <string name="widget_pair_desc">Hiragana dan katakana dari bunyi yang sama.</string>
+    <string name="widget_hiragana">Hiragana</string>
+    <string name="widget_katakana">Katakana</string>
+    <string name="widget_reveal">Lihat bacaan</string>
+    <string name="widget_example">Contoh kata</string>
+    <string name="widget_write">Tulis</string>
+    <string name="widget_more">Lagi</string>
+    <string name="widget_quiz_title">Kuis kana</string>
+    <string name="widget_quiz_ask">Bacanya apa?</string>
+    <string name="widget_quiz_right">Benar!</string>
+    <string name="widget_quiz_wrong">Hampir! {kana} = {romaji}</string>
+    <string name="widget_quiz_next">Kana berikutnya</string>
+    <string name="widget_quiz_score">Hari ini: {right} benar dari {total}</string>
+    <string name="widget_shuffle">Kana lain</string>
+    <string name="widget_open">Buka cara menulis</string>
+    <string name="widget_settings">Atur kana widget</string>
 </resources>

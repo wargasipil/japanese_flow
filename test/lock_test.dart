@@ -218,7 +218,8 @@ void main() {
     testWidgets('ticks, pool count, style choice', (tester) async {
       SharedPreferences.setMockInitialValues({'language': 'id'});
       await tester.runAsync(() => (KanaStrokes.load(), KanaWords.load()).wait);
-      tester.view.physicalSize = const Size(390, 1800) * 2;
+      // Tall enough for the whole Akun page, widgets card included.
+      tester.view.physicalSize = const Size(390, 2800) * 2;
       tester.view.devicePixelRatio = 2;
       addTearDown(tester.view.reset);
       final settings = await AppSettings.load();

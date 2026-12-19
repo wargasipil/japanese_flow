@@ -140,3 +140,75 @@ artifacts.
   and ピャ have no common word in their own script, so the word is in the other
   script and its meaning says so. Kotlin JVM test: `cd android && ./gradlew
   :app:testDebugUnitTest`.
+
+## Home-screen widgets (Android only)
+
+- Four native widgets (`android/.../widget/`, Kotlin `AppWidgetProvider` +
+  RemoteViews XML in `res/layout/widget_*.xml`, no Flutter engine in the
+  background), after the approved mockup (San: "I like all"):
+  - **A Kana** 2x2 (`KanaWidget`): script label, shuffle (next kana), the kana
+    big, the "Lihat bacaan" pill shows the romaji in brand color (per widget;
+    tap the romaji to hide it again). Tap the kana: its sheet, Cara menulis.
+  - **B Kata** 4x2 (`WordWidget`): the kana in a brand-subtle block, "Contoh
+    kata" with the word, its romaji and meaning (`assets/kana_words.json`, in
+    the app language). Tulis (outline) opens the sheet on Coba tulis, Lagi
+    (the one solid button) = next kana.
+  - **C Kuis** 4x2 (`QuizWidget`): "Bacanya apa?" and three romaji (the right
+    one + two other readings from the widget's pool, from the full table when
+    the pool is smaller). Right pick: green chip with a check, "Benar!"; wrong:
+    red x on the pick, the right one green, "Hampir! ね = ne"; the third fades;
+    then "Kana berikutnya ->". Footer "Hari ini: X benar dari Y" per widget,
+    from local midnight (`WidgetState.dayKey`).
+  - **D Pasangan** 4x1 strip / 2x2 square (`PairWidget`): hiragana | katakana
+    | romaji, arrow = next. Android 12+ picks the layout from a size map
+    (square from 100dp high); older Androids redraw on resize.
+- Look: San UI Kit colors from `lib/theme.dart` copied into `res/values/colors.xml`
+  (`widget_*`) and `values-night/` for dark. **Widgets follow the PHONE's dark
+  mode**, not the app's Tema switch. Surface white / #18181b at 94%, corners
+  `system_app_widget_background_radius` on 12+ (22dp before). Icons: Lucide
+  SVGs as vector drawables (`ic_lucide_*`, white strokes tinted in the layout).
+  Kana are TextViews with the system font (autoSize).
+- **Each widget has its own kana pool** (San's pick): the setup screen (tick
+  boxes Hiragana/Katakana x Dasar/Dakuten/Gabungan, `KanaGroupsPicker` shared
+  with the lock card; Pasangan: tables only; at least one; Hiragana Dasar
+  first) opens when the widget is added from the launcher
+  (`android:configure`), from its long-press settings (`reconfigurable`,
+  12+) and from the GEAR on every widget (`w_settings`,
+  `WidgetIntents.settings`): Oppo ColorOS has no long-press settings, so the
+  gear is the way there; keep it on every layout. It is `WidgetConfigActivity`, a FlutterActivity on the route
+  `/widget-config?id=&kind=` (`main.dart` -> `WidgetConfigApp`), so it uses the
+  app's theme and ARB texts. Back/close = cancel (the launcher drops a new
+  widget).
+- Data: Flutter is the single source. It writes `<filesDir>/widgets/<id>.json`
+  (`widget_pool_file.dart`: kind, lang, groups, labels from the ARB files with
+  `{kana}`-style placeholders, every romaji of the tables, and per kana
+  k/r/s/o/w/wr/m). Kotlin (`WidgetPool.kt`) only reads it and picks
+  (`KanaPick`: uniform, never the same kana twice in a row). A widget without
+  a file uses Hiragana Dasar and the `widget_*` Android strings; those strings
+  are copies of ARB texts, `test/widget_strings_test.dart` keeps them equal.
+  State per widget id (kana, revealed, quiz, score) is in the `kana_widgets`
+  prefs; `onDeleted` removes file and state.
+- Language: `WidgetLanguageSync` (around the home) rewrites every file whose
+  `lang` differs from the app's and redraws those widgets (also at start, for
+  a phone-language change while the app was closed).
+- When they change: tap next/Lagi/arrow; every screen-off while the
+  lock-screen kana service runs (its receiver calls `KanaWidgets.advanceAll`:
+  new kana, romaji hidden, new quiz question); `updatePeriodMillis` 30 min as
+  the fallback.
+- Akun > "Widget di beranda" (`WidgetsCard`): the four widgets with a sample,
+  size, description, "Terpasang: N" (counted again on resume) and "Tambah ke
+  beranda" -> the same setup screen -> `requestPinAppWidget`. Pinned widgets
+  get no configure screen, so Flutter writes `widgets/pending/<kind>_<t>.json`
+  first and `WidgetPinReceiver` (the pin callback) renames it to `<id>.json`.
+  No pin support: a sheet with the steps by hand.
+- Widget taps open MainActivity with extras `jf_kana/jf_romaji/jf_katakana/jf_tab`
+  (no data URI: Flutter would read it as a route). Cold start: Dart asks
+  `initialLink`; running: `onNewIntent` -> `openKana` on the channel.
+  `KanaLinkListener` closes open sheets and opens the kana sheet on that tab.
+- Channel `com.wargasipil.japanese_flow/widgets`: folder, refresh, counts, pin,
+  initialLink, configDone, configCancel; Kotlin -> Dart: openKana. Previews:
+  `?shot=widgets` (the Akun card) and `?shot=widget-config&kind=pair`.
+- Tests: `test/home_widgets_test.dart` (pool files, setup screen, Akun card +
+  pinning, deep links, language rewrite), Kotlin `widget/*Test.kt` (file
+  parsing + fallback, picks, quiz choices, daily score, state per id). The
+  RemoteViews layouts can only be seen on a phone (no emulator on office-pdc).

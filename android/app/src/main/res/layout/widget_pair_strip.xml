@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget D "Pasangan" as a 4x1 strip: label, hiragana | katakana | romaji,
+     arrow = next. The 2x2 size uses widget_pair_square. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:clipToOutline="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="62dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/w_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/widget_pair_name"
+            android:textColor="@color/widget_muted"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/w_settings"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="-6dp"
+            android:layout_marginTop="2dp"
+            android:contentDescription="@string/widget_settings"
+            android:padding="6dp"
+            android:src="@drawable/ic_lucide_settings"
+            android:tint="@color/widget_muted" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/w_hira"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:autoSizeMaxTextSize="36sp"
+        android:autoSizeMinTextSize="14sp"
+        android:autoSizeTextType="uniform"
+        android:contentDescription="@string/widget_open"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="さ"
+        android:textColor="@color/widget_ink"
+        android:textSize="36sp" />
+
+    <FrameLayout
+        android:layout_width="1dp"
+        android:layout_height="34dp"
+        android:background="@color/widget_border" />
+
+    <TextView
+        android:id="@+id/w_kata"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:autoSizeMaxTextSize="36sp"
+        android:autoSizeMinTextSize="14sp"
+        android:autoSizeTextType="uniform"
+        android:contentDescription="@string/widget_open"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="サ"
+        android:textColor="@color/widget_ink"
+        android:textSize="36sp" />
+
+    <FrameLayout
+        android:layout_width="1dp"
+        android:layout_height="34dp"
+        android:background="@color/widget_border" />
+
+    <TextView
+        android:id="@+id/w_romaji"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="sa"
+        android:textColor="@color/widget_brand"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/w_next"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="@drawable/widget_round"
+        android:contentDescription="@string/widget_shuffle"
+        android:padding="6dp"
+        android:src="@drawable/ic_lucide_arrow_right"
+        android:tint="@color/widget_brand" />
+</LinearLayout>

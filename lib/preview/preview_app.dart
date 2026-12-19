@@ -4,6 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../kana_sheet/kana_sheet.dart';
 import '../kana_sheet/trace_controller.dart';
+import '../home_widgets/home_widget_channel.dart';
+import '../home_widgets/home_widget_kind.dart';
+import '../home_widgets/widget_config_screen.dart';
+import '../home_widgets/widgets_card.dart';
 import '../l10n/app_localizations.dart';
 import '../lock/kana_pool.dart';
 import '../lock/kana_words.dart';
@@ -17,8 +21,9 @@ import '../strokes/stroke_playback.dart';
 import '../theme.dart';
 
 /// The preview build's app: the screen comes from the URL, for headless
-/// screenshots. `?shot=write|trace|akun|lock-<style>&theme=light|dark`
-/// (`&lang=id|en`; without it the language follows the browser).
+/// screenshots. `?shot=write|trace|akun|lock-<style>|widgets|widget-config`
+/// `&theme=light|dark` (`&lang=id|en`; without it the language follows the
+/// browser; `&kind=kana|word|quiz|pair` for widget-config).
 Widget previewApp(AppSettings settings) {
   final query = Uri.base.queryParameters;
   final shot = query['shot'] ?? '';
@@ -27,6 +32,32 @@ Widget previewApp(AppSettings settings) {
   settings.language =
       AppLanguage.values.asNameMap()[query['lang']] ?? AppLanguage.system;
   LockChannel.instance = const _PreviewLockChannel();
+  HomeWidgetChannel.instance = _PreviewWidgetChannel();
+
+  if (shot == 'widgets' || shot == 'widget-config') {
+    final kind = HomeWidgetKind.byName(query['kind']) ?? HomeWidgetKind.kana;
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) => MaterialApp(
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        themeMode: settings.themeMode,
+        locale: settings.locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localeListResolutionCallback: (preferred, _) =>
+            resolveLocale(preferred),
+        home: shot == 'widgets'
+            ? Scaffold(
+                body: ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: const [WidgetsCard()],
+                ),
+              )
+            : WidgetConfigScreen(kind: kind, onSave: (_) {}, onClose: () {}),
+      ),
+    );
+  }
 
   if (shot.startsWith('lock-')) {
     final style =
@@ -141,6 +172,37 @@ class _LockPreview extends StatelessWidget {
       },
     );
   }
+}
+
+/// The widgets' Android side, faked: one Kana and two Kuis widgets placed,
+/// no files, pinning works.
+class _PreviewWidgetChannel extends HomeWidgetChannel {
+  @override
+  Future<String?> folder() async => null;
+
+  @override
+  Future<void> refresh([List<int>? ids]) async {}
+
+  @override
+  Future<Map<HomeWidgetKind, int>> counts() async => {
+    HomeWidgetKind.kana: 1,
+    HomeWidgetKind.quiz: 2,
+  };
+
+  @override
+  Future<bool> pin(HomeWidgetKind kind, String pendingPath) async => true;
+
+  @override
+  Future<KanaLink?> initialLink() async => null;
+
+  @override
+  Stream<KanaLink> get links => const Stream.empty();
+
+  @override
+  Future<void> configDone(int id) async {}
+
+  @override
+  Future<void> configCancel() async {}
 }
 
 /// Android's side, faked: the feature looks on, nothing is written.

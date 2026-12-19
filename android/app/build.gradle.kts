@@ -49,6 +49,8 @@ flutter {
 }
 
 dependencies {
-    // JVM unit tests of the lock-screen card picker (android/app/src/test).
+    // JVM unit tests of the lock-screen card picker and the widgets (android/app/src/test).
     testImplementation("junit:junit:4.13.2")
+    // Android's org.json is a stub in JVM tests; the real one reads the widget files there.
+    testImplementation("org.json:json:20240303")
 }

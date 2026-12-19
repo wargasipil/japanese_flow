@@ -1,6 +1,8 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'home_widgets/home_widget_channel.dart';
+import 'home_widgets/widgets_card.dart';
 import 'l10n/app_localizations.dart';
 import 'lock/lock_platform.dart';
 import 'lock/lock_screen_card.dart';
@@ -20,6 +22,11 @@ class AccountPage extends StatelessWidget {
         // The mockup puts the lock-screen card first (Android only).
         if (lockScreenAvailable) ...[
           LockScreenCard(settings: settings.lock),
+          const SizedBox(height: 12),
+        ],
+        // Home-screen widgets (Android only).
+        if (homeWidgetsAvailable) ...[
+          const WidgetsCard(),
           const SizedBox(height: 12),
         ],
         _SettingCard(

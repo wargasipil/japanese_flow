@@ -496,6 +496,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The home screen changes only while the screen is off. If you switch back to the lock screen only, the home screen keeps the last card until you pick another wallpaper.'**
   String get lockTargetBothHint;
+
+  /// Akun card of the Android home-screen widgets. Every widget_* text also lives in android/app/src/main/res/values*/strings.xml (test/widget_strings_test.dart keeps them equal).
+  ///
+  /// In en, this message translates to:
+  /// **'Home-screen widgets'**
+  String get widgetsTitle;
+
+  /// No description provided for @widgetsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana on your home screen, each widget with its own kana.'**
+  String get widgetsSubtitle;
+
+  /// No description provided for @widgetKanaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana'**
+  String get widgetKanaName;
+
+  /// No description provided for @widgetKanaDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One kana, tap to see how it is read.'**
+  String get widgetKanaDesc;
+
+  /// No description provided for @widgetWordName.
+  ///
+  /// In en, this message translates to:
+  /// **'Word'**
+  String get widgetWordName;
+
+  /// No description provided for @widgetWordDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A kana with an example word and its meaning.'**
+  String get widgetWordDesc;
+
+  /// No description provided for @widgetQuizName.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get widgetQuizName;
+
+  /// No description provided for @widgetQuizDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Guess how the kana is read, with a daily score.'**
+  String get widgetQuizDesc;
+
+  /// No description provided for @widgetPairName.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair'**
+  String get widgetPairName;
+
+  /// No description provided for @widgetPairDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiragana and katakana of the same sound.'**
+  String get widgetPairDesc;
+
+  /// No description provided for @widgetSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'2×2'**
+  String get widgetSizeSmall;
+
+  /// No description provided for @widgetSizeWide.
+  ///
+  /// In en, this message translates to:
+  /// **'4×2'**
+  String get widgetSizeWide;
+
+  /// No description provided for @widgetSizePair.
+  ///
+  /// In en, this message translates to:
+  /// **'4×1 or 2×2'**
+  String get widgetSizePair;
+
+  /// How many of this widget are on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'On home screen: {count}'**
+  String widgetInstalled(int count);
+
+  /// No description provided for @widgetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to home screen'**
+  String get widgetAdd;
+
+  /// Title of the kana-groups screen of one widget.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} widget'**
+  String widgetConfigTitle(String name);
+
+  /// No description provided for @widgetConfigHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the kana this widget shows.'**
+  String get widgetConfigHint;
+
+  /// No description provided for @widgetConfigPairHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the kana tables. This widget always shows both the hiragana and the katakana.'**
+  String get widgetConfigPairHint;
+
+  /// No description provided for @widgetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get widgetSave;
+
+  /// No description provided for @widgetPinAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm in the window that opens to put the widget on your home screen.'**
+  String get widgetPinAsked;
+
+  /// No description provided for @widgetManualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it by hand'**
+  String get widgetManualTitle;
+
+  /// No description provided for @widgetManualSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Your launcher cannot add widgets from an app. Long-press an empty spot on the home screen, choose Widgets, find Japanese Flow, then drag the {name} widget onto it.'**
+  String widgetManualSteps(String name);
+
+  /// No description provided for @widgetReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Show reading'**
+  String get widgetReveal;
+
+  /// No description provided for @widgetExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example word'**
+  String get widgetExample;
+
+  /// No description provided for @widgetWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get widgetWrite;
+
+  /// No description provided for @widgetMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Another'**
+  String get widgetMore;
+
+  /// No description provided for @widgetQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana quiz'**
+  String get widgetQuizTitle;
+
+  /// No description provided for @widgetQuizAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How is it read?'**
+  String get widgetQuizAsk;
+
+  /// No description provided for @widgetQuizRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get widgetQuizRight;
+
+  /// Quiz widget title after a wrong pick. Flutter writes it with the literal placeholders {kana} and {romaji}; Kotlin fills them in.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost! {kana} = {romaji}'**
+  String widgetQuizWrong(String kana, String romaji);
+
+  /// No description provided for @widgetQuizNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next kana'**
+  String get widgetQuizNext;
+
+  /// Quiz widget footer, today's score. Written with the literal placeholders; Kotlin fills them in.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {right} of {total} right'**
+  String widgetQuizScore(String right, String total);
+
+  /// No description provided for @widgetShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Another kana'**
+  String get widgetShuffle;
+
+  /// No description provided for @widgetOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open how to write'**
+  String get widgetOpen;
+
+  /// The gear on each home-screen widget (screen readers): opens that widget's kana setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget kana settings'**
+  String get widgetSettings;
 }
 
 class _AppLocalizationsDelegate

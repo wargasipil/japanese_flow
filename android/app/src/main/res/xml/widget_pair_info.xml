@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget D "Pasangan" 4x1, resizable to 2x2 (square layout from 100dp high). The configure activity asks for the kana groups when the
+     widget is added and from the long-press "Setelan" (reconfigurable). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.wargasipil.japanese_flow.WidgetConfigActivity"
+    android:description="@string/widget_pair_desc"
+    android:initialLayout="@layout/widget_pair_strip"
+    android:minHeight="40dp"
+    android:minResizeHeight="40dp"
+    android:minResizeWidth="110dp"
+    android:minWidth="250dp"
+    android:previewLayout="@layout/widget_pair_strip"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="1"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

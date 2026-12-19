@@ -16,6 +16,7 @@ import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
+import com.wargasipil.japanese_flow.widget.KanaWidgets
 import java.util.concurrent.Executors
 
 /**
@@ -57,7 +58,11 @@ class LockKanaService : Service() {
 
     private val screenOff = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == Intent.ACTION_SCREEN_OFF) worker.execute { showRandomCard() }
+            if (intent.action == Intent.ACTION_SCREEN_OFF) {
+                worker.execute { showRandomCard() }
+                // The home-screen widgets change at the same moment.
+                worker.execute { advanceWidgets() }
+            }
         }
     }
 
@@ -108,6 +113,14 @@ class LockKanaService : Service() {
         }
         // Ready for the next screen-off: only setBitmap is left to do then.
         next = pickAndDecode()
+    }
+
+    private fun advanceWidgets() {
+        try {
+            KanaWidgets.advanceAll(this)
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not change the widgets", e)
+        }
     }
 
     private fun pickAndDecode(): NextCard<Bitmap>? {

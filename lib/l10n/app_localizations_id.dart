@@ -228,4 +228,122 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get lockTargetBothHint =>
       'Layar beranda hanya berganti saat layar mati. Kalau kamu kembali ke layar kunci saja, beranda tetap memakai kartu terakhir sampai kamu memilih wallpaper lain.';
+
+  @override
+  String get widgetsTitle => 'Widget di beranda';
+
+  @override
+  String get widgetsSubtitle =>
+      'Kana di layar beranda, tiap widget dengan kananya sendiri.';
+
+  @override
+  String get widgetKanaName => 'Kana';
+
+  @override
+  String get widgetKanaDesc => 'Satu kana, ketuk untuk melihat bacaannya.';
+
+  @override
+  String get widgetWordName => 'Kata';
+
+  @override
+  String get widgetWordDesc => 'Kana dengan satu contoh kata dan artinya.';
+
+  @override
+  String get widgetQuizName => 'Kuis';
+
+  @override
+  String get widgetQuizDesc => 'Tebak bacaan kana, dengan skor harian.';
+
+  @override
+  String get widgetPairName => 'Pasangan';
+
+  @override
+  String get widgetPairDesc => 'Hiragana dan katakana dari bunyi yang sama.';
+
+  @override
+  String get widgetSizeSmall => '2×2';
+
+  @override
+  String get widgetSizeWide => '4×2';
+
+  @override
+  String get widgetSizePair => '4×1 atau 2×2';
+
+  @override
+  String widgetInstalled(int count) {
+    return 'Terpasang: $count';
+  }
+
+  @override
+  String get widgetAdd => 'Tambah ke beranda';
+
+  @override
+  String widgetConfigTitle(String name) {
+    return 'Widget $name';
+  }
+
+  @override
+  String get widgetConfigHint => 'Pilih kana yang muncul di widget ini.';
+
+  @override
+  String get widgetConfigPairHint =>
+      'Pilih tabel kananya. Widget ini selalu menampilkan hiragana dan katakananya.';
+
+  @override
+  String get widgetSave => 'Simpan';
+
+  @override
+  String get widgetPinAsked =>
+      'Konfirmasi di jendela yang muncul untuk memasang widget di beranda.';
+
+  @override
+  String get widgetManualTitle => 'Tambahkan secara manual';
+
+  @override
+  String widgetManualSteps(String name) {
+    return 'Peluncur ponselmu tidak bisa menambah widget dari aplikasi. Tekan lama bagian kosong di layar beranda, pilih Widget, cari Japanese Flow, lalu seret widget $name ke beranda.';
+  }
+
+  @override
+  String get widgetReveal => 'Lihat bacaan';
+
+  @override
+  String get widgetExample => 'Contoh kata';
+
+  @override
+  String get widgetWrite => 'Tulis';
+
+  @override
+  String get widgetMore => 'Lagi';
+
+  @override
+  String get widgetQuizTitle => 'Kuis kana';
+
+  @override
+  String get widgetQuizAsk => 'Bacanya apa?';
+
+  @override
+  String get widgetQuizRight => 'Benar!';
+
+  @override
+  String widgetQuizWrong(String kana, String romaji) {
+    return 'Hampir! $kana = $romaji';
+  }
+
+  @override
+  String get widgetQuizNext => 'Kana berikutnya';
+
+  @override
+  String widgetQuizScore(String right, String total) {
+    return 'Hari ini: $right benar dari $total';
+  }
+
+  @override
+  String get widgetShuffle => 'Kana lain';
+
+  @override
+  String get widgetOpen => 'Buka cara menulis';
+
+  @override
+  String get widgetSettings => 'Atur kana widget';
 }
