@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'kana.dart';
+import 'kana_sheet/kana_sheet.dart';
 import 'l10n/app_localizations.dart';
 
 const _ja = Locale('ja');
@@ -80,6 +81,7 @@ class _KanaPageState extends State<KanaPage> {
                                 ? toKatakana(cell.kana)
                                 : cell.kana,
                             romaji: cell.romaji,
+                            katakana: widget.katakana,
                           ),
                     ],
                   ),
@@ -98,38 +100,53 @@ String _tableLabel(AppLocalizations l, KanaTable table) => switch (table) {
   KanaTable.combined => l.kanaCombined,
 };
 
+/// One kana of the table; a tap opens its sheet (how to write it).
 class _KanaCell extends StatelessWidget {
-  const _KanaCell({required this.kana, required this.romaji});
+  const _KanaCell({
+    required this.kana,
+    required this.romaji,
+    required this.katakana,
+  });
 
   final String kana;
   final String romaji;
+  final bool katakana;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Column(
-        children: [
-          Text(
-            kana,
-            locale: _ja,
-            style: TextStyle(
-              color: colors.onSurface,
-              fontSize: 22,
-              height: 26 / 22,
-              fontWeight: FontWeight.w500,
+    return InkWell(
+      onTap: () => showKanaSheet(
+        context,
+        kana: kana,
+        romaji: romaji,
+        katakana: katakana,
+      ),
+      borderRadius: BorderRadius.circular(6),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: Column(
+          children: [
+            Text(
+              kana,
+              locale: _ja,
+              style: TextStyle(
+                color: colors.onSurface,
+                fontSize: 22,
+                height: 26 / 22,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
-          Text(
-            romaji,
-            style: TextStyle(
-              color: colors.onSurfaceVariant,
-              fontSize: 12,
-              height: 14 / 12,
+            Text(
+              romaji,
+              style: TextStyle(
+                color: colors.onSurfaceVariant,
+                fontSize: 12,
+                height: 14 / 12,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

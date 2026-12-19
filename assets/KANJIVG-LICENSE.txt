@@ -1,0 +1,13 @@
+assets/kana_strokes.json — kana stroke-order data
+
+Source: KanjiVG, by Ulrich Apel and contributors
+        https://kanjivg.tagaini.net  /  https://github.com/KanjiVG/kanjivg
+Licence: Creative Commons Attribution-Share Alike 3.0 (CC BY-SA 3.0)
+        https://creativecommons.org/licenses/by-sa/3.0/
+
+What we changed: for the 148 kana of Japanese Flow (hiragana and katakana,
+with dakuten, handakuten and small ya/yu/yo) we kept only the SVG path data
+of each stroke, in writing order, as {"kana": ["path d", ...]}. The drawings
+are in KanjiVG's 109 x 109 box. This adapted data is shared under the same
+licence (CC BY-SA 3.0). The app credits it in Akun: "Data goresan: KanjiVG
+(CC BY-SA 3.0)".

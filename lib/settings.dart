@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'lock/lock_settings.dart';
+
 /// The language picked in Akun; [system] follows the phone.
 enum AppLanguage { system, id, en }
 
@@ -21,6 +23,10 @@ class AppSettings extends ChangeNotifier {
       AppSettings._(await SharedPreferences.getInstance());
 
   final SharedPreferences _prefs;
+
+  /// The lock-screen kana (Android), kept in the same preferences.
+  late final LockSettings lock = LockSettings(_prefs);
+
   ThemeMode _themeMode;
   AppLanguage _language;
 

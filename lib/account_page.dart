@@ -2,6 +2,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
+import 'lock/lock_platform.dart';
+import 'lock/lock_screen_card.dart';
 import 'settings.dart';
 
 class AccountPage extends StatelessWidget {
@@ -15,6 +17,11 @@ class AccountPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        // The mockup puts the lock-screen card first (Android only).
+        if (lockScreenAvailable) ...[
+          LockScreenCard(settings: settings.lock),
+          const SizedBox(height: 12),
+        ],
         _SettingCard(
           title: l.themeTitle,
           child: SegmentedButton<ThemeMode>(
@@ -65,6 +72,15 @@ class AccountPage extends StatelessWidget {
             selected: {settings.language},
             onSelectionChanged: (languages) =>
                 settings.language = languages.single,
+          ),
+        ),
+        const SizedBox(height: 20),
+        Text(
+          l.creditKanjiVG,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontSize: 12,
           ),
         ),
       ],

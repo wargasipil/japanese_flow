@@ -37,10 +37,20 @@ class MenuPage {
 /// The app's frame, after San UI Kit's phone layout: a top bar with the page
 /// title, and a bottom bar with the current page, the menu and the account.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.pages, required this.account});
+  const AppShell({
+    super.key,
+    required this.pages,
+    required this.account,
+    this.startPage,
+    this.startOnAccount = false,
+  });
 
   final List<MenuPage> pages;
   final Widget account;
+
+  /// The [MenuPage.id] to open first; null opens the first page.
+  final String? startPage;
+  final bool startOnAccount;
 
   /// Opens the menu page with this [MenuPage.id], from inside a page.
   static void open(BuildContext context, String id) =>
@@ -51,8 +61,13 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  int _page = 0;
-  bool _onAccount = false;
+  late int _page = switch (widget.pages.indexWhere(
+    (p) => p.id == widget.startPage,
+  )) {
+    -1 => 0,
+    final i => i,
+  };
+  late bool _onAccount = widget.startOnAccount;
 
   void _openPage(int page) => setState(() {
     _page = page;

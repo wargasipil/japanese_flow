@@ -98,3 +98,24 @@ ThemeData _theme(ColorScheme colors, {required Color page}) {
     ),
   );
 }
+
+/// The lock-screen cards' own colors. They are wallpapers, so they keep one
+/// look in light and dark mode: brand indigo #1e1b4b (the app icon's ground),
+/// pure black for OLED, and the kit's indigo scale for text.
+abstract final class LockColors {
+  static const indigo = Color(0xFF1E1B4B); // brand.subtle (dark), app icon
+  static const black = Color(0xFF000000);
+  static const posterTop = Color(0xFF312E81); // indigo.900
+  static const posterBottom = Color(0xFF09090B); // page (dark)
+  static const kana = Colors.white;
+  static const soft = Color(0xFFA5B4FC); // indigo.300
+  static const accent = Color(0xFF818CF8); // indigo.400, brand.fg (dark)
+  static const strokeInk = Color(0xFFE0E7FF); // indigo.100
+  static const numberFill = Color(0xFF4F46E5); // brand.solid
+  static const divider = Color(0xFF27272A); // border (dark)
+  static const label = Color(0xFF71717A); // zinc.500
+  static const romaji = Color(0xFFA1A1AA); // ink.muted (dark)
+  static const markFill = Color(0x1FFFFFFF);
+  static const faint = Color(0x14FFFFFF);
+  static const line = Color(0x33FFFFFF);
+}

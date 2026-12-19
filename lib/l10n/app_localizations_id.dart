@@ -93,4 +93,126 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get comingSoon => 'Segera hadir';
+
+  @override
+  String get closeTooltip => 'Tutup';
+
+  @override
+  String kanaStrokeInfo(String script, int count) {
+    return '$script · $count goresan';
+  }
+
+  @override
+  String get kanaTabWrite => 'Cara menulis';
+
+  @override
+  String get kanaTabTrace => 'Coba tulis';
+
+  @override
+  String strokeProgress(int n, int total) {
+    return 'Goresan $n dari $total';
+  }
+
+  @override
+  String get playerPlay => 'Putar';
+
+  @override
+  String get playerPause => 'Jeda';
+
+  @override
+  String get playerPrevious => 'Goresan sebelumnya';
+
+  @override
+  String get playerNext => 'Goresan berikutnya';
+
+  @override
+  String get playerSpeed => 'Kecepatan';
+
+  @override
+  String get traceHint => 'Ikuti bentuk samar dengan jarimu.';
+
+  @override
+  String get traceUndo => 'Batalkan goresan terakhir';
+
+  @override
+  String get traceClear => 'Hapus';
+
+  @override
+  String get traceShowGuide => 'Tampilkan contoh';
+
+  @override
+  String get traceHideGuide => 'Sembunyikan contoh';
+
+  @override
+  String get lockTitle => 'Kana di layar kunci';
+
+  @override
+  String get lockSubtitle => 'Kana acak baru tiap layar mati';
+
+  @override
+  String lockPool(int count) {
+    return '$count kana dalam acakan';
+  }
+
+  @override
+  String get lockStyleTitle => 'Gaya kartu';
+
+  @override
+  String get lockStyleClassic => 'Klasik';
+
+  @override
+  String get lockStyleStrokes => 'Urutan goresan';
+
+  @override
+  String get lockStylePair => 'Pasangan';
+
+  @override
+  String get lockStylePoster => 'Poster + kata';
+
+  @override
+  String lockStrokeCount(int count) {
+    return '$count goresan';
+  }
+
+  @override
+  String lockPreparing(int done, int total) {
+    return 'Menyiapkan kartu… $done/$total';
+  }
+
+  @override
+  String get lockFailed =>
+      'Kartu belum bisa disiapkan. Coba matikan lalu nyalakan lagi.';
+
+  @override
+  String get lockGuideOpen => 'Panduan';
+
+  @override
+  String get lockGuideTitle => 'Agar kana selalu muncul';
+
+  @override
+  String get lockGuideMagazine =>
+      'Matikan majalah layar kunci bawaan ponsel (Oppo: Glance atau Majalah layar kunci, Xiaomi: Carousel wallpaper), karena itu menimpa kartu kana.';
+
+  @override
+  String get lockGuideBattery =>
+      'Atur baterai aplikasi ini ke \"Tanpa batasan\" agar kana tetap berganti walau ponsel lama tidak dipakai.';
+
+  @override
+  String get lockGuideNotification =>
+      'Notifikasi senyap \"Kana di layar kunci aktif\" menjaga fitur ini tetap berjalan. Boleh disembunyikan.';
+
+  @override
+  String get lockOpenBattery => 'Buka pengaturan baterai';
+
+  @override
+  String get lockOpenAppSettings => 'Buka info aplikasi';
+
+  @override
+  String get lockGuideDone => 'Mengerti';
+
+  @override
+  String get lockKeepOne => 'Pilih minimal satu kelompok kana.';
+
+  @override
+  String get creditKanjiVG => 'Data goresan: KanjiVG (CC BY-SA 3.0)';
 }

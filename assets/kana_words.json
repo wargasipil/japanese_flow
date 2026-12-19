@@ -1,0 +1,1290 @@
+{
+ "あ": {
+  "w": "あめ",
+  "r": "ame",
+  "id": "hujan",
+  "en": "rain"
+ },
+ "い": {
+  "w": "いえ",
+  "r": "ie",
+  "id": "rumah",
+  "en": "house"
+ },
+ "う": {
+  "w": "うみ",
+  "r": "umi",
+  "id": "laut",
+  "en": "sea"
+ },
+ "え": {
+  "w": "えき",
+  "r": "eki",
+  "id": "stasiun",
+  "en": "station"
+ },
+ "お": {
+  "w": "おにぎり",
+  "r": "onigiri",
+  "id": "nasi kepal",
+  "en": "rice ball"
+ },
+ "か": {
+  "w": "かさ",
+  "r": "kasa",
+  "id": "payung",
+  "en": "umbrella"
+ },
+ "き": {
+  "w": "きって",
+  "r": "kitte",
+  "id": "perangko",
+  "en": "stamp"
+ },
+ "く": {
+  "w": "くるま",
+  "r": "kuruma",
+  "id": "mobil",
+  "en": "car"
+ },
+ "け": {
+  "w": "けさ",
+  "r": "kesa",
+  "id": "tadi pagi",
+  "en": "this morning"
+ },
+ "こ": {
+  "w": "こども",
+  "r": "kodomo",
+  "id": "anak",
+  "en": "child"
+ },
+ "さ": {
+  "w": "さかな",
+  "r": "sakana",
+  "id": "ikan",
+  "en": "fish"
+ },
+ "し": {
+  "w": "しお",
+  "r": "shio",
+  "id": "garam",
+  "en": "salt"
+ },
+ "す": {
+  "w": "すし",
+  "r": "sushi",
+  "id": "sushi",
+  "en": "sushi"
+ },
+ "せ": {
+  "w": "せんせい",
+  "r": "sensei",
+  "id": "guru",
+  "en": "teacher"
+ },
+ "そ": {
+  "w": "そら",
+  "r": "sora",
+  "id": "langit",
+  "en": "sky"
+ },
+ "た": {
+  "w": "たまご",
+  "r": "tamago",
+  "id": "telur",
+  "en": "egg"
+ },
+ "ち": {
+  "w": "ちず",
+  "r": "chizu",
+  "id": "peta",
+  "en": "map"
+ },
+ "つ": {
+  "w": "つくえ",
+  "r": "tsukue",
+  "id": "meja",
+  "en": "desk"
+ },
+ "て": {
+  "w": "てがみ",
+  "r": "tegami",
+  "id": "surat",
+  "en": "letter"
+ },
+ "と": {
+  "w": "とり",
+  "r": "tori",
+  "id": "burung",
+  "en": "bird"
+ },
+ "な": {
+  "w": "なつ",
+  "r": "natsu",
+  "id": "musim panas",
+  "en": "summer"
+ },
+ "に": {
+  "w": "にく",
+  "r": "niku",
+  "id": "daging",
+  "en": "meat"
+ },
+ "ぬ": {
+  "w": "いぬ",
+  "r": "inu",
+  "id": "anjing",
+  "en": "dog"
+ },
+ "ね": {
+  "w": "ねこ",
+  "r": "neko",
+  "id": "kucing",
+  "en": "cat"
+ },
+ "の": {
+  "w": "のみもの",
+  "r": "nomimono",
+  "id": "minuman",
+  "en": "drink"
+ },
+ "は": {
+  "w": "はな",
+  "r": "hana",
+  "id": "bunga",
+  "en": "flower"
+ },
+ "ひ": {
+  "w": "ひと",
+  "r": "hito",
+  "id": "orang",
+  "en": "person"
+ },
+ "ふ": {
+  "w": "ふゆ",
+  "r": "fuyu",
+  "id": "musim dingin",
+  "en": "winter"
+ },
+ "へ": {
+  "w": "へや",
+  "r": "heya",
+  "id": "kamar",
+  "en": "room"
+ },
+ "ほ": {
+  "w": "ほし",
+  "r": "hoshi",
+  "id": "bintang",
+  "en": "star"
+ },
+ "ま": {
+  "w": "まど",
+  "r": "mado",
+  "id": "jendela",
+  "en": "window"
+ },
+ "み": {
+  "w": "みず",
+  "r": "mizu",
+  "id": "air",
+  "en": "water"
+ },
+ "む": {
+  "w": "むし",
+  "r": "mushi",
+  "id": "serangga",
+  "en": "insect"
+ },
+ "め": {
+  "w": "めがね",
+  "r": "megane",
+  "id": "kacamata",
+  "en": "glasses"
+ },
+ "も": {
+  "w": "もも",
+  "r": "momo",
+  "id": "persik",
+  "en": "peach"
+ },
+ "や": {
+  "w": "やま",
+  "r": "yama",
+  "id": "gunung",
+  "en": "mountain"
+ },
+ "ゆ": {
+  "w": "ゆき",
+  "r": "yuki",
+  "id": "salju",
+  "en": "snow"
+ },
+ "よ": {
+  "w": "よる",
+  "r": "yoru",
+  "id": "malam",
+  "en": "night"
+ },
+ "ら": {
+  "w": "らいねん",
+  "r": "rainen",
+  "id": "tahun depan",
+  "en": "next year"
+ },
+ "り": {
+  "w": "りんご",
+  "r": "ringo",
+  "id": "apel",
+  "en": "apple"
+ },
+ "る": {
+  "w": "はる",
+  "r": "haru",
+  "id": "musim semi",
+  "en": "spring"
+ },
+ "れ": {
+  "w": "れいぞうこ",
+  "r": "reizōko",
+  "id": "kulkas",
+  "en": "fridge"
+ },
+ "ろ": {
+  "w": "いろ",
+  "r": "iro",
+  "id": "warna",
+  "en": "colour"
+ },
+ "わ": {
+  "w": "わたし",
+  "r": "watashi",
+  "id": "saya",
+  "en": "I, me"
+ },
+ "を": {
+  "w": "を",
+  "r": "o",
+  "id": "partikel objek",
+  "en": "object particle",
+  "note_id": "みずをのむ: minum air",
+  "note_en": "みずをのむ: drink water"
+ },
+ "ん": {
+  "w": "ほん",
+  "r": "hon",
+  "id": "buku",
+  "en": "book"
+ },
+ "が": {
+  "w": "がっこう",
+  "r": "gakkō",
+  "id": "sekolah",
+  "en": "school"
+ },
+ "ぎ": {
+  "w": "ぎんこう",
+  "r": "ginkō",
+  "id": "bank",
+  "en": "bank"
+ },
+ "ぐ": {
+  "w": "かぐ",
+  "r": "kagu",
+  "id": "perabot",
+  "en": "furniture"
+ },
+ "げ": {
+  "w": "げんき",
+  "r": "genki",
+  "id": "sehat, semangat",
+  "en": "well, lively"
+ },
+ "ご": {
+  "w": "ごはん",
+  "r": "gohan",
+  "id": "nasi, makan",
+  "en": "rice, a meal"
+ },
+ "ざ": {
+  "w": "ざっし",
+  "r": "zasshi",
+  "id": "majalah",
+  "en": "magazine"
+ },
+ "じ": {
+  "w": "じかん",
+  "r": "jikan",
+  "id": "waktu",
+  "en": "time"
+ },
+ "ず": {
+  "w": "ずぼん",
+  "r": "zubon",
+  "id": "celana panjang",
+  "en": "trousers"
+ },
+ "ぜ": {
+  "w": "ぜんぶ",
+  "r": "zenbu",
+  "id": "semua",
+  "en": "all"
+ },
+ "ぞ": {
+  "w": "ぞう",
+  "r": "zō",
+  "id": "gajah",
+  "en": "elephant"
+ },
+ "だ": {
+  "w": "だいがく",
+  "r": "daigaku",
+  "id": "universitas",
+  "en": "university"
+ },
+ "ぢ": {
+  "w": "はなぢ",
+  "r": "hanaji",
+  "id": "mimisan",
+  "en": "nosebleed"
+ },
+ "づ": {
+  "w": "つづく",
+  "r": "tsuzuku",
+  "id": "berlanjut",
+  "en": "to continue"
+ },
+ "で": {
+  "w": "でんわ",
+  "r": "denwa",
+  "id": "telepon",
+  "en": "telephone"
+ },
+ "ど": {
+  "w": "どうぶつ",
+  "r": "dōbutsu",
+  "id": "hewan",
+  "en": "animal"
+ },
+ "ば": {
+  "w": "ばら",
+  "r": "bara",
+  "id": "mawar",
+  "en": "rose"
+ },
+ "び": {
+  "w": "えび",
+  "r": "ebi",
+  "id": "udang",
+  "en": "shrimp"
+ },
+ "ぶ": {
+  "w": "ぶた",
+  "r": "buta",
+  "id": "babi",
+  "en": "pig"
+ },
+ "べ": {
+  "w": "べんとう",
+  "r": "bentō",
+  "id": "bekal makan",
+  "en": "lunch box"
+ },
+ "ぼ": {
+  "w": "ぼうし",
+  "r": "bōshi",
+  "id": "topi",
+  "en": "hat"
+ },
+ "ぱ": {
+  "w": "かんぱい",
+  "r": "kanpai",
+  "id": "bersulang!",
+  "en": "cheers!"
+ },
+ "ぴ": {
+  "w": "えんぴつ",
+  "r": "enpitsu",
+  "id": "pensil",
+  "en": "pencil"
+ },
+ "ぷ": {
+  "w": "てんぷら",
+  "r": "tenpura",
+  "id": "tempura",
+  "en": "tempura"
+ },
+ "ぺ": {
+  "w": "ぺこぺこ",
+  "r": "pekopeko",
+  "id": "lapar sekali",
+  "en": "starving"
+ },
+ "ぽ": {
+  "w": "さんぽ",
+  "r": "sanpo",
+  "id": "jalan-jalan",
+  "en": "a walk"
+ },
+ "ゃ": {
+  "w": "おちゃ",
+  "r": "ocha",
+  "id": "teh hijau",
+  "en": "green tea"
+ },
+ "ゅ": {
+  "w": "しゅくだい",
+  "r": "shukudai",
+  "id": "PR",
+  "en": "homework"
+ },
+ "ょ": {
+  "w": "きょう",
+  "r": "kyō",
+  "id": "hari ini",
+  "en": "today"
+ },
+ "きゃ": {
+  "w": "きゃく",
+  "r": "kyaku",
+  "id": "tamu",
+  "en": "guest"
+ },
+ "きゅ": {
+  "w": "きゅうり",
+  "r": "kyūri",
+  "id": "mentimun",
+  "en": "cucumber"
+ },
+ "きょ": {
+  "w": "きょう",
+  "r": "kyō",
+  "id": "hari ini",
+  "en": "today"
+ },
+ "しゃ": {
+  "w": "しゃしん",
+  "r": "shashin",
+  "id": "foto",
+  "en": "photo"
+ },
+ "しゅ": {
+  "w": "しゅくだい",
+  "r": "shukudai",
+  "id": "PR",
+  "en": "homework"
+ },
+ "しょ": {
+  "w": "しょうゆ",
+  "r": "shōyu",
+  "id": "kecap asin",
+  "en": "soy sauce"
+ },
+ "ちゃ": {
+  "w": "おちゃ",
+  "r": "ocha",
+  "id": "teh hijau",
+  "en": "green tea"
+ },
+ "ちゅ": {
+  "w": "ちゅうい",
+  "r": "chūi",
+  "id": "hati-hati",
+  "en": "caution"
+ },
+ "ちょ": {
+  "w": "ちょっと",
+  "r": "chotto",
+  "id": "sedikit",
+  "en": "a little"
+ },
+ "にゃ": {
+  "w": "こんにゃく",
+  "r": "konnyaku",
+  "id": "konyaku",
+  "en": "konjac"
+ },
+ "にゅ": {
+  "w": "にゅういん",
+  "r": "nyūin",
+  "id": "rawat inap",
+  "en": "staying in hospital"
+ },
+ "にょ": {
+  "w": "にょろにょろ",
+  "r": "nyoronyoro",
+  "id": "meliuk-liuk (seperti ular)",
+  "en": "wriggling (like a snake)"
+ },
+ "ひゃ": {
+  "w": "ひゃく",
+  "r": "hyaku",
+  "id": "seratus",
+  "en": "hundred"
+ },
+ "ひゅ": {
+  "w": "ひゅうひゅう",
+  "r": "hyūhyū",
+  "id": "wus-wus (bunyi angin)",
+  "en": "whoosh (of the wind)"
+ },
+ "ひょ": {
+  "w": "ひょう",
+  "r": "hyō",
+  "id": "macan tutul",
+  "en": "leopard"
+ },
+ "みゃ": {
+  "w": "みゃく",
+  "r": "myaku",
+  "id": "denyut nadi",
+  "en": "pulse"
+ },
+ "みゅ": {
+  "w": "ミュージカル",
+  "r": "myūjikaru",
+  "id": "musikal (biasanya ditulis katakana)",
+  "en": "musical (usually written in katakana)"
+ },
+ "みょ": {
+  "w": "みょうじ",
+  "r": "myōji",
+  "id": "nama keluarga",
+  "en": "family name"
+ },
+ "りゃ": {
+  "w": "りゃくご",
+  "r": "ryakugo",
+  "id": "singkatan",
+  "en": "abbreviation"
+ },
+ "りゅ": {
+  "w": "りゅう",
+  "r": "ryū",
+  "id": "naga",
+  "en": "dragon"
+ },
+ "りょ": {
+  "w": "りょこう",
+  "r": "ryokō",
+  "id": "perjalanan wisata",
+  "en": "travel"
+ },
+ "ぎゃ": {
+  "w": "ぎゃく",
+  "r": "gyaku",
+  "id": "kebalikan",
+  "en": "reverse"
+ },
+ "ぎゅ": {
+  "w": "ぎゅうにゅう",
+  "r": "gyūnyū",
+  "id": "susu",
+  "en": "milk"
+ },
+ "ぎょ": {
+  "w": "きんぎょ",
+  "r": "kingyo",
+  "id": "ikan mas koki",
+  "en": "goldfish"
+ },
+ "じゃ": {
+  "w": "じゃんけん",
+  "r": "janken",
+  "id": "suit (batu-gunting-kertas)",
+  "en": "rock-paper-scissors"
+ },
+ "じゅ": {
+  "w": "じゅぎょう",
+  "r": "jugyō",
+  "id": "pelajaran di kelas",
+  "en": "class, lesson"
+ },
+ "じょ": {
+  "w": "じょうず",
+  "r": "jōzu",
+  "id": "pandai",
+  "en": "good at"
+ },
+ "びゃ": {
+  "w": "さんびゃく",
+  "r": "sanbyaku",
+  "id": "tiga ratus",
+  "en": "three hundred"
+ },
+ "びゅ": {
+  "w": "びゅうびゅう",
+  "r": "byūbyū",
+  "id": "deru angin kencang",
+  "en": "howling wind"
+ },
+ "びょ": {
+  "w": "びょういん",
+  "r": "byōin",
+  "id": "rumah sakit",
+  "en": "hospital"
+ },
+ "ぴゃ": {
+  "w": "はっぴゃく",
+  "r": "happyaku",
+  "id": "delapan ratus",
+  "en": "eight hundred"
+ },
+ "ぴゅ": {
+  "w": "ぴゅうぴゅう",
+  "r": "pyūpyū",
+  "id": "siulan angin",
+  "en": "whistling wind"
+ },
+ "ぴょ": {
+  "w": "ぴょんぴょん",
+  "r": "pyonpyon",
+  "id": "melompat-lompat",
+  "en": "hopping"
+ },
+ "ア": {
+  "w": "アイス",
+  "r": "aisu",
+  "id": "es krim",
+  "en": "ice cream"
+ },
+ "イ": {
+  "w": "イヤホン",
+  "r": "iyahon",
+  "id": "earphone",
+  "en": "earphones"
+ },
+ "ウ": {
+  "w": "ウイルス",
+  "r": "uirusu",
+  "id": "virus",
+  "en": "virus"
+ },
+ "エ": {
+  "w": "エアコン",
+  "r": "eakon",
+  "id": "AC",
+  "en": "air conditioner"
+ },
+ "オ": {
+  "w": "オレンジ",
+  "r": "orenji",
+  "id": "jeruk",
+  "en": "orange"
+ },
+ "カ": {
+  "w": "カメラ",
+  "r": "kamera",
+  "id": "kamera",
+  "en": "camera"
+ },
+ "キ": {
+  "w": "キッチン",
+  "r": "kitchin",
+  "id": "dapur",
+  "en": "kitchen"
+ },
+ "ク": {
+  "w": "クラス",
+  "r": "kurasu",
+  "id": "kelas",
+  "en": "class"
+ },
+ "ケ": {
+  "w": "ケーキ",
+  "r": "kēki",
+  "id": "kue",
+  "en": "cake"
+ },
+ "コ": {
+  "w": "コーヒー",
+  "r": "kōhī",
+  "id": "kopi",
+  "en": "coffee"
+ },
+ "サ": {
+  "w": "サラダ",
+  "r": "sarada",
+  "id": "salad",
+  "en": "salad"
+ },
+ "シ": {
+  "w": "シール",
+  "r": "shīru",
+  "id": "stiker",
+  "en": "sticker"
+ },
+ "ス": {
+  "w": "スープ",
+  "r": "sūpu",
+  "id": "sup",
+  "en": "soup"
+ },
+ "セ": {
+  "w": "セーター",
+  "r": "sētā",
+  "id": "sweter",
+  "en": "sweater"
+ },
+ "ソ": {
+  "w": "ソファ",
+  "r": "sofa",
+  "id": "sofa",
+  "en": "sofa"
+ },
+ "タ": {
+  "w": "タクシー",
+  "r": "takushī",
+  "id": "taksi",
+  "en": "taxi"
+ },
+ "チ": {
+  "w": "チーズ",
+  "r": "chīzu",
+  "id": "keju",
+  "en": "cheese"
+ },
+ "ツ": {
+  "w": "ツアー",
+  "r": "tsuā",
+  "id": "tur",
+  "en": "tour"
+ },
+ "テ": {
+  "w": "テレビ",
+  "r": "terebi",
+  "id": "televisi",
+  "en": "television"
+ },
+ "ト": {
+  "w": "トマト",
+  "r": "tomato",
+  "id": "tomat",
+  "en": "tomato"
+ },
+ "ナ": {
+  "w": "ナイフ",
+  "r": "naifu",
+  "id": "pisau",
+  "en": "knife"
+ },
+ "ニ": {
+  "w": "テニス",
+  "r": "tenisu",
+  "id": "tenis",
+  "en": "tennis"
+ },
+ "ヌ": {
+  "w": "ヌードル",
+  "r": "nūdoru",
+  "id": "mi",
+  "en": "noodles"
+ },
+ "ネ": {
+  "w": "ネクタイ",
+  "r": "nekutai",
+  "id": "dasi",
+  "en": "necktie"
+ },
+ "ノ": {
+  "w": "ノート",
+  "r": "nōto",
+  "id": "buku tulis",
+  "en": "notebook"
+ },
+ "ハ": {
+  "w": "ハンバーガー",
+  "r": "hanbāgā",
+  "id": "hamburger",
+  "en": "hamburger"
+ },
+ "ヒ": {
+  "w": "ヒーター",
+  "r": "hītā",
+  "id": "pemanas ruangan",
+  "en": "heater"
+ },
+ "フ": {
+  "w": "フルーツ",
+  "r": "furūtsu",
+  "id": "buah",
+  "en": "fruit"
+ },
+ "ヘ": {
+  "w": "ヘリコプター",
+  "r": "herikoputā",
+  "id": "helikopter",
+  "en": "helicopter"
+ },
+ "ホ": {
+  "w": "ホテル",
+  "r": "hoteru",
+  "id": "hotel",
+  "en": "hotel"
+ },
+ "マ": {
+  "w": "マスク",
+  "r": "masuku",
+  "id": "masker",
+  "en": "face mask"
+ },
+ "ミ": {
+  "w": "ミルク",
+  "r": "miruku",
+  "id": "susu",
+  "en": "milk"
+ },
+ "ム": {
+  "w": "ハム",
+  "r": "hamu",
+  "id": "ham",
+  "en": "ham"
+ },
+ "メ": {
+  "w": "メール",
+  "r": "mēru",
+  "id": "email",
+  "en": "email"
+ },
+ "モ": {
+  "w": "レモン",
+  "r": "remon",
+  "id": "lemon",
+  "en": "lemon"
+ },
+ "ヤ": {
+  "w": "タイヤ",
+  "r": "taiya",
+  "id": "ban",
+  "en": "tyre"
+ },
+ "ユ": {
+  "w": "ユニフォーム",
+  "r": "yunifōmu",
+  "id": "seragam",
+  "en": "uniform"
+ },
+ "ヨ": {
+  "w": "ヨーグルト",
+  "r": "yōguruto",
+  "id": "yoghurt",
+  "en": "yoghurt"
+ },
+ "ラ": {
+  "w": "ラジオ",
+  "r": "rajio",
+  "id": "radio",
+  "en": "radio"
+ },
+ "リ": {
+  "w": "リボン",
+  "r": "ribon",
+  "id": "pita",
+  "en": "ribbon"
+ },
+ "ル": {
+  "w": "ルール",
+  "r": "rūru",
+  "id": "aturan",
+  "en": "rule"
+ },
+ "レ": {
+  "w": "レストラン",
+  "r": "resutoran",
+  "id": "restoran",
+  "en": "restaurant"
+ },
+ "ロ": {
+  "w": "ロボット",
+  "r": "robotto",
+  "id": "robot",
+  "en": "robot"
+ },
+ "ワ": {
+  "w": "ワイン",
+  "r": "wain",
+  "id": "anggur (minuman)",
+  "en": "wine"
+ },
+ "ヲ": {
+  "w": "ヲ",
+  "r": "o",
+  "id": "partikel objek (bentuk katakana, jarang dipakai)",
+  "en": "object particle (katakana form, rarely used)",
+  "note_id": "Biasanya ditulis を",
+  "note_en": "Usually written を"
+ },
+ "ン": {
+  "w": "パン",
+  "r": "pan",
+  "id": "roti",
+  "en": "bread"
+ },
+ "ガ": {
+  "w": "ガム",
+  "r": "gamu",
+  "id": "permen karet",
+  "en": "chewing gum"
+ },
+ "ギ": {
+  "w": "ギター",
+  "r": "gitā",
+  "id": "gitar",
+  "en": "guitar"
+ },
+ "グ": {
+  "w": "グラス",
+  "r": "gurasu",
+  "id": "gelas",
+  "en": "glass"
+ },
+ "ゲ": {
+  "w": "ゲーム",
+  "r": "gēmu",
+  "id": "gim",
+  "en": "game"
+ },
+ "ゴ": {
+  "w": "ゴルフ",
+  "r": "gorufu",
+  "id": "golf",
+  "en": "golf"
+ },
+ "ザ": {
+  "w": "ピザ",
+  "r": "piza",
+  "id": "piza",
+  "en": "pizza"
+ },
+ "ジ": {
+  "w": "ジム",
+  "r": "jimu",
+  "id": "pusat kebugaran",
+  "en": "gym"
+ },
+ "ズ": {
+  "w": "サイズ",
+  "r": "saizu",
+  "id": "ukuran",
+  "en": "size"
+ },
+ "ゼ": {
+  "w": "ゼロ",
+  "r": "zero",
+  "id": "nol",
+  "en": "zero"
+ },
+ "ゾ": {
+  "w": "ゾンビ",
+  "r": "zonbi",
+  "id": "zombi",
+  "en": "zombie"
+ },
+ "ダ": {
+  "w": "ダンス",
+  "r": "dansu",
+  "id": "dansa",
+  "en": "dance"
+ },
+ "ヂ": {
+  "w": "チヂミ",
+  "r": "chijimi",
+  "id": "panekuk Korea",
+  "en": "Korean pancake"
+ },
+ "ヅ": {
+  "w": "ヅケ",
+  "r": "zuke",
+  "id": "tuna rendam kecap (sushi)",
+  "en": "soy-marinated tuna (sushi)"
+ },
+ "デ": {
+  "w": "デパート",
+  "r": "depāto",
+  "id": "pusat perbelanjaan",
+  "en": "department store"
+ },
+ "ド": {
+  "w": "ドア",
+  "r": "doa",
+  "id": "pintu",
+  "en": "door"
+ },
+ "バ": {
+  "w": "バス",
+  "r": "basu",
+  "id": "bus",
+  "en": "bus"
+ },
+ "ビ": {
+  "w": "ビル",
+  "r": "biru",
+  "id": "gedung",
+  "en": "building"
+ },
+ "ブ": {
+  "w": "ブラシ",
+  "r": "burashi",
+  "id": "sikat",
+  "en": "brush"
+ },
+ "ベ": {
+  "w": "ベッド",
+  "r": "beddo",
+  "id": "tempat tidur",
+  "en": "bed"
+ },
+ "ボ": {
+  "w": "ボール",
+  "r": "bōru",
+  "id": "bola",
+  "en": "ball"
+ },
+ "パ": {
+  "w": "パソコン",
+  "r": "pasokon",
+  "id": "komputer",
+  "en": "computer"
+ },
+ "ピ": {
+  "w": "ピアノ",
+  "r": "piano",
+  "id": "piano",
+  "en": "piano"
+ },
+ "プ": {
+  "w": "プール",
+  "r": "pūru",
+  "id": "kolam renang",
+  "en": "swimming pool"
+ },
+ "ペ": {
+  "w": "ペン",
+  "r": "pen",
+  "id": "pena",
+  "en": "pen"
+ },
+ "ポ": {
+  "w": "ポスト",
+  "r": "posuto",
+  "id": "kotak pos",
+  "en": "postbox"
+ },
+ "ャ": {
+  "w": "シャツ",
+  "r": "shatsu",
+  "id": "kemeja",
+  "en": "shirt"
+ },
+ "ュ": {
+  "w": "ジュース",
+  "r": "jūsu",
+  "id": "jus",
+  "en": "juice"
+ },
+ "ョ": {
+  "w": "ショップ",
+  "r": "shoppu",
+  "id": "toko",
+  "en": "shop"
+ },
+ "キャ": {
+  "w": "キャベツ",
+  "r": "kyabetsu",
+  "id": "kubis",
+  "en": "cabbage"
+ },
+ "キュ": {
+  "w": "バーベキュー",
+  "r": "bābekyū",
+  "id": "barbekyu",
+  "en": "barbecue"
+ },
+ "キョ": {
+  "w": "キョロキョロ",
+  "r": "kyorokyoro",
+  "id": "menoleh ke sana kemari",
+  "en": "looking around"
+ },
+ "シャ": {
+  "w": "シャツ",
+  "r": "shatsu",
+  "id": "kemeja",
+  "en": "shirt"
+ },
+ "シュ": {
+  "w": "シューズ",
+  "r": "shūzu",
+  "id": "sepatu",
+  "en": "shoes"
+ },
+ "ショ": {
+  "w": "ショップ",
+  "r": "shoppu",
+  "id": "toko",
+  "en": "shop"
+ },
+ "チャ": {
+  "w": "チャンス",
+  "r": "chansu",
+  "id": "kesempatan",
+  "en": "chance"
+ },
+ "チュ": {
+  "w": "チューリップ",
+  "r": "chūrippu",
+  "id": "tulip",
+  "en": "tulip"
+ },
+ "チョ": {
+  "w": "チョコレート",
+  "r": "chokorēto",
+  "id": "cokelat",
+  "en": "chocolate"
+ },
+ "ニャ": {
+  "w": "ニャー",
+  "r": "nyā",
+  "id": "meong",
+  "en": "meow"
+ },
+ "ニュ": {
+  "w": "ニュース",
+  "r": "nyūsu",
+  "id": "berita",
+  "en": "news"
+ },
+ "ニョ": {
+  "w": "ニョッキ",
+  "r": "nyokki",
+  "id": "nyoki (pasta Italia)",
+  "en": "gnocchi"
+ },
+ "ヒャ": {
+  "w": "ヒャー",
+  "r": "hyā",
+  "id": "wah! (kaget)",
+  "en": "yikes!"
+ },
+ "ヒュ": {
+  "w": "ヒューズ",
+  "r": "hyūzu",
+  "id": "sekering",
+  "en": "fuse"
+ },
+ "ヒョ": {
+  "w": "ヒョウ",
+  "r": "hyō",
+  "id": "macan tutul",
+  "en": "leopard"
+ },
+ "ミャ": {
+  "w": "ミャンマー",
+  "r": "myanmā",
+  "id": "Myanmar",
+  "en": "Myanmar"
+ },
+ "ミュ": {
+  "w": "ミュージック",
+  "r": "myūjikku",
+  "id": "musik",
+  "en": "music"
+ },
+ "ミョ": {
+  "w": "ミョウガ",
+  "r": "myōga",
+  "id": "jahe myoga",
+  "en": "myoga ginger"
+ },
+ "リャ": {
+  "w": "リャマ",
+  "r": "ryama",
+  "id": "llama",
+  "en": "llama"
+ },
+ "リュ": {
+  "w": "リュック",
+  "r": "ryukku",
+  "id": "ransel",
+  "en": "backpack"
+ },
+ "リョ": {
+  "w": "マトリョーシカ",
+  "r": "matoryōshika",
+  "id": "boneka matryoshka",
+  "en": "matryoshka doll"
+ },
+ "ギャ": {
+  "w": "ギャラリー",
+  "r": "gyararī",
+  "id": "galeri",
+  "en": "gallery"
+ },
+ "ギュ": {
+  "w": "フィギュア",
+  "r": "figyua",
+  "id": "figur (mainan)",
+  "en": "figure (toy)"
+ },
+ "ギョ": {
+  "w": "ギョーザ",
+  "r": "gyōza",
+  "id": "gyoza (pangsit Jepang)",
+  "en": "gyoza dumplings"
+ },
+ "ジャ": {
+  "w": "ジャム",
+  "r": "jamu",
+  "id": "selai",
+  "en": "jam"
+ },
+ "ジュ": {
+  "w": "ジュース",
+  "r": "jūsu",
+  "id": "jus",
+  "en": "juice"
+ },
+ "ジョ": {
+  "w": "ジョギング",
+  "r": "jogingu",
+  "id": "joging",
+  "en": "jogging"
+ },
+ "ビャ": {
+  "w": "ビャクダン",
+  "r": "byakudan",
+  "id": "kayu cendana",
+  "en": "sandalwood"
+ },
+ "ビュ": {
+  "w": "ビュッフェ",
+  "r": "byuffe",
+  "id": "prasmanan",
+  "en": "buffet"
+ },
+ "ビョ": {
+  "w": "びょういん",
+  "r": "byōin",
+  "id": "rumah sakit (biasanya ditulis hiragana/kanji)",
+  "en": "hospital (usually written in hiragana/kanji)"
+ },
+ "ピャ": {
+  "w": "はっぴゃく",
+  "r": "happyaku",
+  "id": "delapan ratus (biasanya ditulis hiragana/kanji)",
+  "en": "eight hundred (usually written in hiragana/kanji)"
+ },
+ "ピュ": {
+  "w": "コンピューター",
+  "r": "konpyūtā",
+  "id": "komputer",
+  "en": "computer"
+ },
+ "ピョ": {
+  "w": "ピョンピョン",
+  "r": "pyonpyon",
+  "id": "melompat-lompat",
+  "en": "hopping"
+ }
+}

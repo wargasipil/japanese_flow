@@ -80,3 +80,63 @@ App ID: `com.wargasipil.japanese_flow` on Android and Linux,
 
 Give mockups and previews as local files in this project. Do not create online
 artifacts.
+
+- Preview build: `flutter build web --release --dart-define=JF_PREVIEW=true -o
+  build/web_preview` (`lib/preview/`). The URL picks the screen:
+  `?shot=write|trace|akun|lock-<classic|strokes|pair|poster>&theme=light|dark&lang=id|en`
+  (`&kana=kya` for a lock card). It fakes the Android side. Screenshot with
+  headless chromium and a fresh `--user-data-dir` each time (the snap profile
+  and Flutter's service worker otherwise serve an older build).
+- Lock cards as the phone makes them: `flutter test
+  tool/render_lock_cards_test.dart --dart-define=OUT=<dir>` renders PNGs at the
+  Oppo's 1080 x 2412 with the real off-screen renderer and the host's Noto Sans
+  CJK (web previews may show tofu boxes for big kana while the web fallback
+  font loads).
+
+## Kana sheet
+
+- Tapping a kana in the Hiragana/Katakana tables opens `showKanaSheet`
+  (`lib/kana_sheet/`): the kana, romaji, "<script> · N goresan", and two tabs.
+  - **Cara menulis**: stroke-order animation (`StrokePlayback` holds the state,
+    `StrokePlayer` the ticker): done strokes `onSurface`, the current one
+    `primary`, coming ones `outlineVariant`, numbers at each pen-down. Previous
+    / Putar-Jeda (the one solid button) / next, speed chip 1x -> 0.5x -> 2x.
+    Plays on open. A combined kana (きゃ) is its characters side by side.
+  - **Coba tulis**: free tracing, no checking (San's choice): faint kana,
+    dashed centre guides, undo / Hapus / show-hide the guide. The pad claims
+    the pointer at once, so drawing never drags the sheet.
+- Stroke data: `assets/kana_strokes.json` = `{kana: [svg path d, ...]}` from
+  KanjiVG (CC BY-SA 3.0, `assets/KANJIVG-LICENSE.txt`), 148 kana, 109 x 109
+  box, parsed by `lib/strokes/svg_path.dart` (M/L/C/S, absolute and relative).
+  Keep the credit line "Data goresan: KanjiVG (CC BY-SA 3.0)" in Akun.
+
+## Lock screen (Android only)
+
+- Akun > "Kana di layar kunci" (`lib/lock/`, hidden off Android): on/off,
+  tick boxes Hiragana/Katakana x Dasar 46 / Dakuten 25 / Gabungan 33 (default
+  Hiragana Dasar; the last ticked box stays on), "N kana dalam acakan", and the
+  card style: Klasik (default), Urutan goresan, Pasangan, Poster + kata.
+  Settings: `LockSettings` in shared_preferences (`lock_*` keys).
+- Flutter draws the cards; Kotlin only shows them. `LockCard` is ONE widget for
+  the Akun thumbnails and the PNGs (everything scales with the height). When on,
+  every change of style, groups, language or screen size redraws all cards with
+  `renderWidgetPng` (off screen, the phone's physical size) into
+  `<filesDir>/lock_kana/cards.new`, swapped to `cards/` when done
+  ("Menyiapkan kartu… n/N"). Card colors are `LockColors` in `lib/theme.dart`
+  (wallpapers: one look in light and dark).
+- `LockKanaService.kt`: a quiet foreground service (type `specialUse`, low
+  importance notification "Kana di layar kunci aktif"). Its SCREEN_OFF
+  receiver picks a purely random PNG (`CardPicker`, San's choice) and sets it
+  with `WallpaperManager.setBitmap(..., FLAG_LOCK)`: lock screen only, the
+  home wallpaper stays. No Flutter engine and no drawing in the service.
+  `BootReceiver` restarts it after boot/update when on (flag in the native
+  `lock_kana` prefs). Channel `com.wargasipil.japanese_flow/lock`:
+  cardsFolder, start, stop, isRunning, requestNotifications,
+  openBatterySettings, openAppSettings.
+- First enable shows the guide sheet: turn off the lock-screen magazine
+  (Oppo Glance, Xiaomi carousel), battery "No restrictions".
+- Example words: `assets/kana_words.json`, one simple word per kana (all 148
+  stroke characters and every combined kana), meanings in id and en; みゅ, ビョ
+  and ピャ have no common word in their own script, so the word is in the other
+  script and its meaning says so. Kotlin JVM test: `cd android && ./gradlew
+  :app:testDebugUnitTest`.

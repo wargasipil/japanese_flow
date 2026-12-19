@@ -24,3 +24,8 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    # Stroke order: KanjiVG (CC BY-SA 3.0), see assets/KANJIVG-LICENSE.txt.
+    - assets/kana_strokes.json
+    # One example word per kana, for the Poster + kata lock card.
+    - assets/kana_words.json

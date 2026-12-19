@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The brush 火 of the app icon (design/icon/app-icon.svg), white on clear, for the status bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M230 98C230 72 290 70 292 102C297 250 236 388 108 440C92 446 84 431 96 420C194 340 234 240 230 98Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M279 250C304 318 356 366 426 394C443 401 441 418 426 425C402 436 382 441 364 431C312 402 276 350 258 300Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M118 190C110 170 134 160 146 177C168 208 184 242 178 278C173 301 148 300 142 278C136 246 130 218 118 190Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M364 162C380 142 414 156 404 182C390 219 360 250 328 266C312 273 302 260 313 247C337 219 354 192 364 162Z"/>
+</vector>

@@ -256,6 +256,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon'**
   String get comingSoon;
+
+  /// No description provided for @closeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeTooltip;
+
+  /// Under the kana in its sheet: the script name and how many strokes it has.
+  ///
+  /// In en, this message translates to:
+  /// **'{script} · {count, plural, =1{1 stroke} other{{count} strokes}}'**
+  String kanaStrokeInfo(String script, int count);
+
+  /// No description provided for @kanaTabWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'How to write'**
+  String get kanaTabWrite;
+
+  /// No description provided for @kanaTabTrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Try writing'**
+  String get kanaTabTrace;
+
+  /// No description provided for @strokeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stroke {n} of {total}'**
+  String strokeProgress(int n, int total);
+
+  /// No description provided for @playerPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playerPlay;
+
+  /// No description provided for @playerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get playerPause;
+
+  /// No description provided for @playerPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous stroke'**
+  String get playerPrevious;
+
+  /// No description provided for @playerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stroke'**
+  String get playerNext;
+
+  /// No description provided for @playerSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get playerSpeed;
+
+  /// No description provided for @traceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace the faint shape with your finger.'**
+  String get traceHint;
+
+  /// No description provided for @traceUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last stroke'**
+  String get traceUndo;
+
+  /// No description provided for @traceClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get traceClear;
+
+  /// No description provided for @traceShowGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the guide'**
+  String get traceShowGuide;
+
+  /// No description provided for @traceHideGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the guide'**
+  String get traceHideGuide;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana on the lock screen'**
+  String get lockTitle;
+
+  /// No description provided for @lockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new random kana each time the screen turns off'**
+  String get lockSubtitle;
+
+  /// No description provided for @lockPool.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} kana in the shuffle'**
+  String lockPool(int count);
+
+  /// No description provided for @lockStyleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Card style'**
+  String get lockStyleTitle;
+
+  /// No description provided for @lockStyleClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get lockStyleClassic;
+
+  /// No description provided for @lockStyleStrokes.
+  ///
+  /// In en, this message translates to:
+  /// **'Stroke order'**
+  String get lockStyleStrokes;
+
+  /// No description provided for @lockStylePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair'**
+  String get lockStylePair;
+
+  /// No description provided for @lockStylePoster.
+  ///
+  /// In en, this message translates to:
+  /// **'Poster + word'**
+  String get lockStylePoster;
+
+  /// On the Urutan goresan lock card, shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stroke} other{{count} strokes}}'**
+  String lockStrokeCount(int count);
+
+  /// No description provided for @lockPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing cards… {done}/{total}'**
+  String lockPreparing(int done, int total);
+
+  /// No description provided for @lockFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The cards could not be prepared. Try turning it off and on again.'**
+  String get lockFailed;
+
+  /// No description provided for @lockGuideOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get lockGuideOpen;
+
+  /// No description provided for @lockGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'So the kana always shows'**
+  String get lockGuideTitle;
+
+  /// No description provided for @lockGuideMagazine.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off your phone\'s lock-screen magazine (Oppo: Glance or Lock screen magazine, Xiaomi: Wallpaper carousel); it covers the kana card.'**
+  String get lockGuideMagazine;
+
+  /// No description provided for @lockGuideBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this app\'s battery use to \"No restrictions\" so the kana keeps changing even when the phone sits idle for a long time.'**
+  String get lockGuideBattery;
+
+  /// No description provided for @lockGuideNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet notification, \"Kana on the lock screen is on\", keeps this running. You may hide it.'**
+  String get lockGuideNotification;
+
+  /// No description provided for @lockOpenBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Open battery settings'**
+  String get lockOpenBattery;
+
+  /// No description provided for @lockOpenAppSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open app info'**
+  String get lockOpenAppSettings;
+
+  /// No description provided for @lockGuideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get lockGuideDone;
+
+  /// No description provided for @lockKeepOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at least one kana group.'**
+  String get lockKeepOne;
+
+  /// Licence credit for the stroke-order data; keep the name and licence.
+  ///
+  /// In en, this message translates to:
+  /// **'Stroke data: KanjiVG (CC BY-SA 3.0)'**
+  String get creditKanjiVG;
 }
 
 class _AppLocalizationsDelegate

@@ -47,3 +47,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // JVM unit tests of the lock-screen card picker (android/app/src/test).
+    testImplementation("junit:junit:4.13.2")
+}

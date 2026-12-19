@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian first: the default language. English is in values-en. -->
+<resources>
+    <string name="lock_channel_name">Kana di layar kunci</string>
+    <string name="lock_notification_title">Kana di layar kunci aktif</string>
+    <string name="lock_notification_text">Kana baru tiap layar mati</string>
+</resources>

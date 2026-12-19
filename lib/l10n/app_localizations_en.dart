@@ -92,4 +92,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoon => 'Coming soon';
+
+  @override
+  String get closeTooltip => 'Close';
+
+  @override
+  String kanaStrokeInfo(String script, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count strokes',
+      one: '1 stroke',
+    );
+    return '$script · $_temp0';
+  }
+
+  @override
+  String get kanaTabWrite => 'How to write';
+
+  @override
+  String get kanaTabTrace => 'Try writing';
+
+  @override
+  String strokeProgress(int n, int total) {
+    return 'Stroke $n of $total';
+  }
+
+  @override
+  String get playerPlay => 'Play';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String get playerPrevious => 'Previous stroke';
+
+  @override
+  String get playerNext => 'Next stroke';
+
+  @override
+  String get playerSpeed => 'Speed';
+
+  @override
+  String get traceHint => 'Trace the faint shape with your finger.';
+
+  @override
+  String get traceUndo => 'Undo last stroke';
+
+  @override
+  String get traceClear => 'Clear';
+
+  @override
+  String get traceShowGuide => 'Show the guide';
+
+  @override
+  String get traceHideGuide => 'Hide the guide';
+
+  @override
+  String get lockTitle => 'Kana on the lock screen';
+
+  @override
+  String get lockSubtitle => 'A new random kana each time the screen turns off';
+
+  @override
+  String lockPool(int count) {
+    return '$count kana in the shuffle';
+  }
+
+  @override
+  String get lockStyleTitle => 'Card style';
+
+  @override
+  String get lockStyleClassic => 'Classic';
+
+  @override
+  String get lockStyleStrokes => 'Stroke order';
+
+  @override
+  String get lockStylePair => 'Pair';
+
+  @override
+  String get lockStylePoster => 'Poster + word';
+
+  @override
+  String lockStrokeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count strokes',
+      one: '1 stroke',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lockPreparing(int done, int total) {
+    return 'Preparing cards… $done/$total';
+  }
+
+  @override
+  String get lockFailed =>
+      'The cards could not be prepared. Try turning it off and on again.';
+
+  @override
+  String get lockGuideOpen => 'Guide';
+
+  @override
+  String get lockGuideTitle => 'So the kana always shows';
+
+  @override
+  String get lockGuideMagazine =>
+      'Turn off your phone\'s lock-screen magazine (Oppo: Glance or Lock screen magazine, Xiaomi: Wallpaper carousel); it covers the kana card.';
+
+  @override
+  String get lockGuideBattery =>
+      'Set this app\'s battery use to \"No restrictions\" so the kana keeps changing even when the phone sits idle for a long time.';
+
+  @override
+  String get lockGuideNotification =>
+      'A quiet notification, \"Kana on the lock screen is on\", keeps this running. You may hide it.';
+
+  @override
+  String get lockOpenBattery => 'Open battery settings';
+
+  @override
+  String get lockOpenAppSettings => 'Open app info';
+
+  @override
+  String get lockGuideDone => 'Got it';
+
+  @override
+  String get lockKeepOne => 'Keep at least one kana group.';
+
+  @override
+  String get creditKanjiVG => 'Stroke data: KanjiVG (CC BY-SA 3.0)';
 }

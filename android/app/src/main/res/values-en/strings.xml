@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_channel_name">Lock-screen kana</string>
+    <string name="lock_notification_title">Kana on the lock screen is on</string>
+    <string name="lock_notification_text">A new kana each time the screen turns off</string>
+</resources>

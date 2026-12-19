@@ -27,6 +27,42 @@
   "pathKanji": "Kanji",
   "pathKanjiText": "The characters behind meaning, one at a time.",
   "comingSoon": "Coming soon",
+  "closeTooltip": "Close",
+  "kanaStrokeInfo": "{script} · {count, plural, =1{1 stroke} other{{count} strokes}}",
+  "kanaTabWrite": "How to write",
+  "kanaTabTrace": "Try writing",
+  "strokeProgress": "Stroke {n} of {total}",
+  "playerPlay": "Play",
+  "playerPause": "Pause",
+  "playerPrevious": "Previous stroke",
+  "playerNext": "Next stroke",
+  "playerSpeed": "Speed",
+  "traceHint": "Trace the faint shape with your finger.",
+  "traceUndo": "Undo last stroke",
+  "traceClear": "Clear",
+  "traceShowGuide": "Show the guide",
+  "traceHideGuide": "Hide the guide",
+  "lockTitle": "Kana on the lock screen",
+  "lockSubtitle": "A new random kana each time the screen turns off",
+  "lockPool": "{count} kana in the shuffle",
+  "lockStyleTitle": "Card style",
+  "lockStyleClassic": "Classic",
+  "lockStyleStrokes": "Stroke order",
+  "lockStylePair": "Pair",
+  "lockStylePoster": "Poster + word",
+  "lockStrokeCount": "{count, plural, =1{1 stroke} other{{count} strokes}}",
+  "lockPreparing": "Preparing cards… {done}/{total}",
+  "lockFailed": "The cards could not be prepared. Try turning it off and on again.",
+  "lockGuideOpen": "Guide",
+  "lockGuideTitle": "So the kana always shows",
+  "lockGuideMagazine": "Turn off your phone's lock-screen magazine (Oppo: Glance or Lock screen magazine, Xiaomi: Wallpaper carousel); it covers the kana card.",
+  "lockGuideBattery": "Set this app's battery use to \"No restrictions\" so the kana keeps changing even when the phone sits idle for a long time.",
+  "lockGuideNotification": "A quiet notification, \"Kana on the lock screen is on\", keeps this running. You may hide it.",
+  "lockOpenBattery": "Open battery settings",
+  "lockOpenAppSettings": "Open app info",
+  "lockGuideDone": "Got it",
+  "lockKeepOne": "Keep at least one kana group.",
+  "creditKanjiVG": "Stroke data: KanjiVG (CC BY-SA 3.0)",
   "@appName": {
     "description": "The app's visible name; never translated."
   },
@@ -35,5 +71,54 @@
   },
   "@languageSystem": {
     "description": "Follow the phone's language (English, else Indonesian)."
+  },
+  "@kanaStrokeInfo": {
+    "description": "Under the kana in its sheet: the script name and how many strokes it has.",
+    "placeholders": {
+      "script": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@strokeProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockPool": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockStrokeCount": {
+    "description": "On the Urutan goresan lock card, shown in capitals.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lockPreparing": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@creditKanjiVG": {
+    "description": "Licence credit for the stroke-order data; keep the name and licence."
   }
 }
