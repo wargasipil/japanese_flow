@@ -440,7 +440,7 @@ abstract class AppLocalizations {
   /// No description provided for @lockGuideNotification.
   ///
   /// In en, this message translates to:
-  /// **'A quiet notification, \"Kana on the lock screen is on\", keeps this running. You may hide it.'**
+  /// **'It runs quietly in the background with no notification. Android lists it under Active apps.'**
   String get lockGuideNotification;
 
   /// No description provided for @lockOpenBattery.
@@ -472,6 +472,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stroke data: KanjiVG (CC BY-SA 3.0)'**
   String get creditKanjiVG;
+
+  /// No description provided for @lockTargetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on'**
+  String get lockTargetTitle;
+
+  /// No description provided for @lockTargetLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen'**
+  String get lockTargetLock;
+
+  /// No description provided for @lockTargetBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock + home'**
+  String get lockTargetBoth;
+
+  /// No description provided for @lockTargetBothHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The home screen changes only while the screen is off. If you switch back to the lock screen only, the home screen keeps the last card until you pick another wallpaper.'**
+  String get lockTargetBothHint;
 }
 
 class _AppLocalizationsDelegate

@@ -31,9 +31,8 @@ class LockChannel {
 
   Future<bool> isRunning() async => await _call<bool>('isRunning') ?? false;
 
-  /// Asks for the notification permission (Android 13+); the service works
-  /// without it, only its quiet notification hides.
-  Future<void> requestNotifications() => _call<void>('requestNotifications');
+  /// Where the service puts the cards: `lock` or `both` (lock + home).
+  Future<void> setTarget(String target) => _call<void>('setTarget', target);
 
   /// Opens the system screen to let the app run without battery limits.
   Future<bool> openBatterySettings() async =>

@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.IBinder
@@ -21,12 +22,18 @@ import java.util.concurrent.Executors
  * Puts a random kana card on the lock screen each time the screen turns off.
  * SCREEN_OFF only reaches a receiver registered by running code, so this is a
  * quiet foreground service. It draws nothing: Flutter already made the PNGs.
- * The home-screen wallpaper is left alone (FLAG_LOCK only).
+ * The home screen changes too only when the user picked "lock + home".
+ * After showing a card it picks and decodes the next one, so the next
+ * screen-off only hands a ready bitmap to Android.
+ * The app never asks for the notification permission (San's choice), so on
+ * Android 13+ the service runs with no visible notification; Android lists it
+ * under Active apps. Its channel is the lowest importance for older Androids.
  */
 class LockKanaService : Service() {
     companion object {
         private const val TAG = "LockKana"
-        private const val NOTIFICATION_CHANNEL = "lock_kana"
+        private const val NOTIFICATION_CHANNEL = "lock_kana_quiet"
+        private const val OLD_CHANNEL = "lock_kana"
         private const val NOTIFICATION_ID = 1101
 
         @Volatile
@@ -44,6 +51,9 @@ class LockKanaService : Service() {
     }
 
     private val worker = Executors.newSingleThreadExecutor()
+
+    /** Only touched on [worker]. */
+    private var next: NextCard<Bitmap>? = null
 
     private val screenOff = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -74,31 +84,53 @@ class LockKanaService : Service() {
     override fun onDestroy() {
         running = false
         unregisterReceiver(screenOff)
+        worker.execute { dropNext() }
         worker.shutdown()
         super.onDestroy()
     }
 
     private fun showRandomCard() {
         if (Build.VERSION.SDK_INT < 24) return
-        val card = CardPicker.pick(CardPicker.list(LockKana.cardsDir(this))) ?: return
-        val bitmap = BitmapFactory.decodeFile(card.path) ?: return
+        val ready = next?.takeIf { it.isFresh() }
+        if (ready == null) dropNext() else next = null
+        val card = ready ?: pickAndDecode() ?: return
         try {
-            WallpaperManager.getInstance(this)
-                .setBitmap(bitmap, null, true, WallpaperManager.FLAG_LOCK)
+            WallpaperManager.getInstance(this).setBitmap(
+                card.value,
+                null,
+                true,
+                LockKana.wallpaperFlags(LockKana.target(this)),
+            )
         } catch (e: Exception) {
-            Log.w(TAG, "Could not set the lock-screen card ${card.name}", e)
+            Log.w(TAG, "Could not set the kana card ${card.file.name}", e)
         } finally {
-            bitmap.recycle()
+            card.value.recycle()
         }
+        // Ready for the next screen-off: only setBitmap is left to do then.
+        next = pickAndDecode()
+    }
+
+    private fun pickAndDecode(): NextCard<Bitmap>? {
+        val file = CardPicker.pick(CardPicker.list(LockKana.cardsDir(this))) ?: return null
+        val bitmap = BitmapFactory.decodeFile(file.path) ?: return null
+        return NextCard.of(file, bitmap)
+    }
+
+    private fun dropNext() {
+        next?.value?.recycle()
+        next = null
     }
 
     private fun goForeground() {
         val manager = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 26) {
+            // A channel's importance can't be lowered once made: the first
+            // version used "lock_kana" at LOW, so make a new MIN one.
+            manager.deleteNotificationChannel(OLD_CHANNEL)
             val channel = NotificationChannel(
                 NOTIFICATION_CHANNEL,
                 getString(R.string.lock_channel_name),
-                NotificationManager.IMPORTANCE_LOW,
+                NotificationManager.IMPORTANCE_MIN,
             ).apply {
                 setShowBadge(false)
                 setSound(null, null)

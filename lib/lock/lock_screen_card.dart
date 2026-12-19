@@ -13,6 +13,7 @@ import 'lock_groups_section.dart';
 import 'lock_guide_sheet.dart';
 import 'lock_settings.dart';
 import 'lock_style_picker.dart';
+import 'lock_target_section.dart';
 
 /// Akun > "Kana di layar kunci" (Android): on/off, which kana, which card
 /// style. When on, every change redraws the cards to PNGs for the Kotlin
@@ -114,6 +115,7 @@ class _LockScreenCardState extends State<LockScreenCard> {
         if (!done) return;
         _settings.renderedKey = key;
       }
+      await LockChannel.instance.setTarget(_settings.target.name);
       if (!await LockChannel.instance.isRunning()) {
         await LockChannel.instance.start();
       }
@@ -135,7 +137,7 @@ class _LockScreenCardState extends State<LockScreenCard> {
       await showLockGuideSheet(context);
       _settings.guideSeen = true;
     }
-    await LockChannel.instance.requestNotifications();
+    // No notification permission on purpose: the service runs silently.
     _settings.enabled = true;
   }
 
@@ -195,6 +197,11 @@ class _LockScreenCardState extends State<LockScreenCard> {
               ],
             ),
             LockGroupsSection(settings: s),
+            const SizedBox(height: 16),
+            LockTargetSection(
+              target: s.target,
+              onChanged: (target) => s.target = target,
+            ),
             const SizedBox(height: 16),
             Text(
               l.lockStyleTitle,

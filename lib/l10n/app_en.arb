@@ -57,7 +57,7 @@
   "lockGuideTitle": "So the kana always shows",
   "lockGuideMagazine": "Turn off your phone's lock-screen magazine (Oppo: Glance or Lock screen magazine, Xiaomi: Wallpaper carousel); it covers the kana card.",
   "lockGuideBattery": "Set this app's battery use to \"No restrictions\" so the kana keeps changing even when the phone sits idle for a long time.",
-  "lockGuideNotification": "A quiet notification, \"Kana on the lock screen is on\", keeps this running. You may hide it.",
+  "lockGuideNotification": "It runs quietly in the background with no notification. Android lists it under Active apps.",
   "lockOpenBattery": "Open battery settings",
   "lockOpenAppSettings": "Open app info",
   "lockGuideDone": "Got it",
@@ -120,5 +120,9 @@
   },
   "@creditKanjiVG": {
     "description": "Licence credit for the stroke-order data; keep the name and licence."
-  }
+  },
+  "lockTargetTitle": "Show on",
+  "lockTargetLock": "Lock screen",
+  "lockTargetBoth": "Lock + home",
+  "lockTargetBothHint": "The home screen changes only while the screen is off. If you switch back to the lock screen only, the home screen keeps the last card until you pick another wallpaper."
 }

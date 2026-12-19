@@ -160,7 +160,7 @@ class _PreviewLockChannel extends LockChannel {
   Future<bool> isRunning() async => true;
 
   @override
-  Future<void> requestNotifications() async {}
+  Future<void> setTarget(String target) async {}
 
   @override
   Future<bool> openBatterySettings() async => false;

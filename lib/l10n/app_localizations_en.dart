@@ -210,7 +210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockGuideNotification =>
-      'A quiet notification, \"Kana on the lock screen is on\", keeps this running. You may hide it.';
+      'It runs quietly in the background with no notification. Android lists it under Active apps.';
 
   @override
   String get lockOpenBattery => 'Open battery settings';
@@ -226,4 +226,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditKanjiVG => 'Stroke data: KanjiVG (CC BY-SA 3.0)';
+
+  @override
+  String get lockTargetTitle => 'Show on';
+
+  @override
+  String get lockTargetLock => 'Lock screen';
+
+  @override
+  String get lockTargetBoth => 'Lock + home';
+
+  @override
+  String get lockTargetBothHint =>
+      'The home screen changes only while the screen is off. If you switch back to the lock screen only, the home screen keeps the last card until you pick another wallpaper.';
 }

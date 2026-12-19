@@ -5,14 +5,20 @@ import '../kana.dart';
 import 'kana_pool.dart';
 import 'lock_style.dart';
 
+/// Where the kana card goes: the lock screen only, or lock and home.
+enum LockTarget { lock, both }
+
 /// The lock-screen kana settings, kept across restarts: on/off, the ticked
-/// groups (at least one) and the card style.
+/// groups (at least one), the card style and where it goes.
 class LockSettings extends ChangeNotifier {
   LockSettings(this._prefs)
     : _enabled = _prefs.getBool(_enabledKey) ?? false,
       _style =
           LockStyle.values.asNameMap()[_prefs.getString(_styleKey)] ??
           LockStyle.classic,
+      _target =
+          LockTarget.values.asNameMap()[_prefs.getString(_targetKey)] ??
+          LockTarget.lock,
       _groups = {
         for (final key in _prefs.getStringList(_groupsKey) ?? const [])
           ?groupFromKey(key),
@@ -23,6 +29,7 @@ class LockSettings extends ChangeNotifier {
   static const _enabledKey = 'lock_enabled';
   static const _groupsKey = 'lock_groups';
   static const _styleKey = 'lock_style';
+  static const _targetKey = 'lock_target';
   static const _guideKey = 'lock_guide_seen';
   static const _renderedKey = 'lock_rendered';
 
@@ -35,10 +42,12 @@ class LockSettings extends ChangeNotifier {
   final SharedPreferences _prefs;
   bool _enabled;
   LockStyle _style;
+  LockTarget _target;
   final Set<KanaGroup> _groups;
 
   bool get enabled => _enabled;
   LockStyle get style => _style;
+  LockTarget get target => _target;
   Set<KanaGroup> get groups => Set.unmodifiable(_groups);
   List<PoolKana> get pool => kanaPool(_groups);
   int get poolCount => pool.length;
@@ -61,6 +70,13 @@ class LockSettings extends ChangeNotifier {
   set enabled(bool on) {
     _enabled = on;
     _prefs.setBool(_enabledKey, on);
+    notifyListeners();
+  }
+
+  /// Not part of [renderKey]: the same cards serve both targets.
+  set target(LockTarget target) {
+    _target = target;
+    _prefs.setString(_targetKey, target.name);
     notifyListeners();
   }
 

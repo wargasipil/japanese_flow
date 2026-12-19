@@ -57,10 +57,14 @@
   "lockGuideTitle": "Agar kana selalu muncul",
   "lockGuideMagazine": "Matikan majalah layar kunci bawaan ponsel (Oppo: Glance atau Majalah layar kunci, Xiaomi: Carousel wallpaper), karena itu menimpa kartu kana.",
   "lockGuideBattery": "Atur baterai aplikasi ini ke \"Tanpa batasan\" agar kana tetap berganti walau ponsel lama tidak dipakai.",
-  "lockGuideNotification": "Notifikasi senyap \"Kana di layar kunci aktif\" menjaga fitur ini tetap berjalan. Boleh disembunyikan.",
+  "lockGuideNotification": "Fitur ini berjalan diam-diam di latar belakang, tanpa notifikasi. Android mencantumkannya di daftar Aplikasi aktif.",
   "lockOpenBattery": "Buka pengaturan baterai",
   "lockOpenAppSettings": "Buka info aplikasi",
   "lockGuideDone": "Mengerti",
   "lockKeepOne": "Pilih minimal satu kelompok kana.",
-  "creditKanjiVG": "Data goresan: KanjiVG (CC BY-SA 3.0)"
+  "creditKanjiVG": "Data goresan: KanjiVG (CC BY-SA 3.0)",
+  "lockTargetTitle": "Pasang di",
+  "lockTargetLock": "Layar kunci",
+  "lockTargetBoth": "Kunci + beranda",
+  "lockTargetBothHint": "Layar beranda hanya berganti saat layar mati. Kalau kamu kembali ke layar kunci saja, beranda tetap memakai kartu terakhir sampai kamu memilih wallpaper lain."
 }

@@ -66,12 +66,21 @@ void main() {
         ..enabled = true
         ..style = LockStyle.poster;
       s.setGroup(allKanaGroups[5], true);
+      s.target = LockTarget.both;
       final again = LockSettings(prefs);
+      expect(again.target, LockTarget.both);
       expect(again.enabled, isTrue);
       expect(again.style, LockStyle.poster);
       expect(again.groups, {LockSettings.defaultGroup, allKanaGroups[5]});
       expect(again.poolCount, 46 + 33);
+      // The target doesn't change the cards, so it is not in the key.
       expect(again.renderKey, 'poster|hiragana.basic,katakana.combined');
+    });
+
+    test('default target: lock screen only', () async {
+      SharedPreferences.setMockInitialValues({});
+      final s = LockSettings(await SharedPreferences.getInstance());
+      expect(s.target, LockTarget.lock);
     });
   });
 

@@ -1,9 +1,7 @@
 package com.wargasipil.japanese_flow
 
-import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -32,8 +30,8 @@ class MainActivity : FlutterActivity() {
                         result.success(null)
                     }
                     "isRunning" -> result.success(LockKanaService.running)
-                    "requestNotifications" -> {
-                        requestNotifications()
+                    "setTarget" -> {
+                        LockKana.setTarget(this, call.arguments as? String ?: LockKana.TARGET_LOCK)
                         result.success(null)
                     }
                     "openBatterySettings" -> result.success(openBatterySettings())
@@ -41,15 +39,6 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
-    }
-
-    private fun requestNotifications() {
-        if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
-        }
     }
 
     /** Asks to run without battery limits, or opens the list when already allowed. */

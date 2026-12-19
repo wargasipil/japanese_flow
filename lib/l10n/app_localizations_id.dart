@@ -199,7 +199,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get lockGuideNotification =>
-      'Notifikasi senyap \"Kana di layar kunci aktif\" menjaga fitur ini tetap berjalan. Boleh disembunyikan.';
+      'Fitur ini berjalan diam-diam di latar belakang, tanpa notifikasi. Android mencantumkannya di daftar Aplikasi aktif.';
 
   @override
   String get lockOpenBattery => 'Buka pengaturan baterai';
@@ -215,4 +215,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get creditKanjiVG => 'Data goresan: KanjiVG (CC BY-SA 3.0)';
+
+  @override
+  String get lockTargetTitle => 'Pasang di';
+
+  @override
+  String get lockTargetLock => 'Layar kunci';
+
+  @override
+  String get lockTargetBoth => 'Kunci + beranda';
+
+  @override
+  String get lockTargetBothHint =>
+      'Layar beranda hanya berganti saat layar mati. Kalau kamu kembali ke layar kunci saja, beranda tetap memakai kartu terakhir sampai kamu memilih wallpaper lain.';
 }
