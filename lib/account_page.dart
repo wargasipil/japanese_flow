@@ -1,57 +1,94 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-class AccountPage extends StatelessWidget {
-  const AccountPage({
-    super.key,
-    required this.themeMode,
-    required this.onThemeModeChanged,
-  });
+import 'l10n/app_localizations.dart';
+import 'settings.dart';
 
-  final ThemeMode themeMode;
-  final ValueChanged<ThemeMode> onThemeModeChanged;
+class AccountPage extends StatelessWidget {
+  const AccountPage({super.key, required this.settings});
+
+  final AppSettings settings;
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 12,
-              children: [
-                const Text('Theme'),
-                SegmentedButton<ThemeMode>(
-                  showSelectedIcon: false,
-                  segments: const [
-                    ButtonSegment(
-                      value: ThemeMode.light,
-                      icon: Icon(LucideIcons.sun),
-                      label: Text('Light'),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.dark,
-                      icon: Icon(LucideIcons.moon),
-                      label: Text('Dark'),
-                    ),
-                    ButtonSegment(
-                      value: ThemeMode.system,
-                      icon: Icon(LucideIcons.monitor),
-                      label: Text('System'),
-                    ),
-                  ],
-                  selected: {themeMode},
-                  onSelectionChanged: (modes) =>
-                      onThemeModeChanged(modes.single),
-                ),
-              ],
-            ),
+        _SettingCard(
+          title: l.themeTitle,
+          child: SegmentedButton<ThemeMode>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: ThemeMode.light,
+                icon: const Icon(LucideIcons.sun),
+                label: Text(l.themeLight),
+              ),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                icon: const Icon(LucideIcons.moon),
+                label: Text(l.themeDark),
+              ),
+              ButtonSegment(
+                value: ThemeMode.system,
+                icon: const Icon(LucideIcons.monitor),
+                label: Text(l.themeSystem),
+              ),
+            ],
+            selected: {settings.themeMode},
+            onSelectionChanged: (modes) => settings.themeMode = modes.single,
+          ),
+        ),
+        const SizedBox(height: 12),
+        _SettingCard(
+          title: l.languageTitle,
+          child: SegmentedButton<AppLanguage>(
+            showSelectedIcon: false,
+            segments: [
+              // Language names stay in their own language, so anyone can
+              // find theirs.
+              const ButtonSegment(
+                value: AppLanguage.id,
+                label: Text('Indonesia'),
+              ),
+              const ButtonSegment(
+                value: AppLanguage.en,
+                label: Text('English'),
+              ),
+              ButtonSegment(
+                value: AppLanguage.system,
+                icon: const Icon(LucideIcons.smartphone),
+                label: Text(l.languageSystem),
+              ),
+            ],
+            selected: {settings.language},
+            onSelectionChanged: (languages) =>
+                settings.language = languages.single,
           ),
         ),
       ],
+    );
+  }
+}
+
+class _SettingCard extends StatelessWidget {
+  const _SettingCard({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 12,
+          children: [Text(title), child],
+        ),
+      ),
     );
   }
 }

@@ -2,7 +2,6 @@
 /// [toKatakana] for the katakana of the same sound.
 enum KanaTable {
   basic(
-    'Basic',
     ['a', 'i', 'u', 'e', 'o'],
     [
       KanaRow('', 'あ い う え お', 'a i u e o'),
@@ -19,7 +18,6 @@ enum KanaTable {
     ],
   ),
   dakuten(
-    'Dakuten',
     ['a', 'i', 'u', 'e', 'o'],
     [
       KanaRow('g', 'が ぎ ぐ げ ご', 'ga gi gu ge go'),
@@ -30,7 +28,6 @@ enum KanaTable {
     ],
   ),
   combined(
-    'Combined',
     ['ya', 'yu', 'yo'],
     [
       KanaRow('k', 'きゃ きゅ きょ', 'kya kyu kyo'),
@@ -47,9 +44,8 @@ enum KanaTable {
     ],
   );
 
-  const KanaTable(this.label, this.columns, this.rows);
+  const KanaTable(this.columns, this.rows);
 
-  final String label;
   final List<String> columns;
   final List<KanaRow> rows;
 }

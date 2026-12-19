@@ -1,11 +1,16 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'l10n/app_localizations.dart';
 import 'theme.dart';
+
+/// A text of the app, read from the current language.
+typedef AppText = String Function(AppLocalizations l);
 
 /// A page of the menu.
 class MenuPage {
   const MenuPage({
+    required this.id,
     required this.label,
     required this.icon,
     required this.body,
@@ -13,17 +18,20 @@ class MenuPage {
     this.group,
   });
 
-  final String label;
+  /// A stable name for [AppShell.open]; never shown.
+  final String id;
+
+  final AppText label;
 
   /// Takes its size and color from the [IconTheme], like [Icon] does.
   final Widget icon;
   final Widget body;
 
   /// The top bar's title, when it is not the [label].
-  final String? title;
+  final AppText? title;
 
   /// The menu heading above this page and the pages of the same group next to it.
-  final String? group;
+  final AppText? group;
 }
 
 /// The app's frame, after San UI Kit's phone layout: a top bar with the page
@@ -33,6 +41,10 @@ class AppShell extends StatefulWidget {
 
   final List<MenuPage> pages;
   final Widget account;
+
+  /// Opens the menu page with this [MenuPage.id], from inside a page.
+  static void open(BuildContext context, String id) =>
+      context.findAncestorStateOfType<_AppShellState>()?._openId(id);
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -47,45 +59,54 @@ class _AppShellState extends State<AppShell> {
     _onAccount = false;
   });
 
+  void _openId(String id) {
+    final page = widget.pages.indexWhere((p) => p.id == id);
+    if (page >= 0) _openPage(page);
+  }
+
   Future<void> _openMenu() async {
     final page = await showModalBottomSheet<int>(
       context: context,
       showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-          children: [
-            for (final (i, page) in widget.pages.indexed) ...[
-              if (page.group != null &&
-                  (i == 0 || widget.pages[i - 1].group != page.group))
-                _MenuHeading(page.group!),
-              ListTile(
-                leading: IconTheme.merge(
-                  data: const IconThemeData(size: 20),
-                  child: page.icon,
+      builder: (context) {
+        final l = AppLocalizations.of(context);
+        return SafeArea(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+            children: [
+              for (final (i, page) in widget.pages.indexed) ...[
+                if (page.group?.call(l) case final group?
+                    when i == 0 || widget.pages[i - 1].group?.call(l) != group)
+                  _MenuHeading(group),
+                ListTile(
+                  leading: IconTheme.merge(
+                    data: const IconThemeData(size: 20),
+                    child: page.icon,
+                  ),
+                  title: Text(page.label(l)),
+                  iconColor: Theme.of(context).colorScheme.primary,
+                  selected: i == _page && !_onAccount,
+                  selectedTileColor: Theme.of(context)
+                      .colorScheme
+                      .primaryContainer,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  onTap: () => Navigator.pop(context, i),
                 ),
-                title: Text(page.label),
-                iconColor: Theme.of(context).colorScheme.primary,
-                selected: i == _page && !_onAccount,
-                selectedTileColor: Theme.of(context)
-                    .colorScheme
-                    .primaryContainer,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                onTap: () => Navigator.pop(context, i),
-              ),
+              ],
             ],
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
     if (page != null && mounted) _openPage(page);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final page = widget.pages[_page];
     return PopScope(
       // Back on the Account page returns to the page it was opened from.
@@ -95,7 +116,9 @@ class _AppShellState extends State<AppShell> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_onAccount ? 'Account' : page.title ?? page.label),
+          title: Text(
+            _onAccount ? l.navAccount : (page.title ?? page.label)(l),
+          ),
         ),
         // All pages stay alive, so each keeps its scroll position and choices.
         body: IndexedStack(
@@ -160,6 +183,7 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     return Material(
       color: colors.surface,
@@ -174,7 +198,7 @@ class _BottomBar extends StatelessWidget {
                 child: Center(
                   child: _BottomItem(
                     icon: page.icon,
-                    label: page.label,
+                    label: page.label(l),
                     selected: !onAccount,
                     onTap: onPageTap,
                   ),
@@ -182,7 +206,7 @@ class _BottomBar extends StatelessWidget {
               ),
               IconButton(
                 onPressed: onMenuTap,
-                tooltip: 'Menu',
+                tooltip: l.menuTooltip,
                 icon: const Icon(LucideIcons.menu, size: 24),
                 style: IconButton.styleFrom(
                   fixedSize: const Size.square(48),
@@ -198,7 +222,7 @@ class _BottomBar extends StatelessWidget {
                 child: Center(
                   child: _BottomItem(
                     icon: const Icon(LucideIcons.user),
-                    label: 'Account',
+                    label: l.navAccount,
                     selected: onAccount,
                     onTap: onAccountTap,
                   ),

@@ -44,6 +44,22 @@ the table.
 - Bottom bar (`lib/app_shell.dart`): exactly three items, current page | menu |
   account. New pages go in the menu (`pages` in `lib/main.dart`), not in the bar.
 
+## Language
+
+- Indonesian users first, English second. Every visible text lives in
+  `lib/l10n/app_id.arb` and `app_en.arb` (Flutter `gen_l10n`; `app_en.arb` is
+  the template), read with `AppLocalizations.of(context)`. No text literals in
+  widgets, except language names (shown in their own language) and Japanese.
+- The language follows the phone: English only when the phone prefers English
+  to Indonesian, Indonesian for every other language (`resolveLocale` in
+  `lib/settings.dart`). Akun has a switch: Indonesia / English / Sistem. The
+  choice and the theme are kept with `shared_preferences`.
+- A Japanese word inside a sentence keeps its letters together with U+2060
+  WORD JOINER between them (see `pathKatakanaText`), so it never breaks across
+  lines.
+- Brand line: id "Nyalakan apinya. Jaga alirannya.", en "Light the spark.
+  Keep the flow." (the fire kanji 火 + Flow).
+
 ## App icon
 
 - Concept: the fire kanji **火**.

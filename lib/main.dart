@@ -3,54 +3,62 @@ import 'package:material_ui/material_ui.dart';
 
 import 'account_page.dart';
 import 'app_shell.dart';
+import 'home_page.dart';
 import 'kana_page.dart';
+import 'l10n/app_localizations.dart';
+import 'settings.dart';
 import 'theme.dart';
 
-void main() {
-  runApp(const MainApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final settings = await AppSettings.load();
+  runApp(MainApp(settings: settings));
 }
 
-class MainApp extends StatefulWidget {
-  const MainApp({super.key});
+class MainApp extends StatelessWidget {
+  const MainApp({super.key, required this.settings});
 
-  @override
-  State<MainApp> createState() => _MainAppState();
-}
-
-class _MainAppState extends State<MainApp> {
-  ThemeMode _themeMode = ThemeMode.system;
+  final AppSettings settings;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Japanese Flow',
-      theme: lightTheme,
-      darkTheme: darkTheme,
-      themeMode: _themeMode,
-      home: AppShell(
-        pages: const [
-          MenuPage(
-            label: 'Home',
-            title: 'Japanese Flow',
-            icon: Icon(LucideIcons.house),
-            body: Center(child: Text('Hello World!')),
-          ),
-          MenuPage(
-            label: 'Hiragana',
-            group: 'Kana',
-            icon: KanaIcon('あ'),
-            body: KanaPage(),
-          ),
-          MenuPage(
-            label: 'Katakana',
-            group: 'Kana',
-            icon: KanaIcon('ア'),
-            body: KanaPage(katakana: true),
-          ),
-        ],
-        account: AccountPage(
-          themeMode: _themeMode,
-          onThemeModeChanged: (mode) => setState(() => _themeMode = mode),
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) => MaterialApp(
+        onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+        theme: lightTheme,
+        darkTheme: darkTheme,
+        themeMode: settings.themeMode,
+        locale: settings.locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localeListResolutionCallback: (preferred, _) =>
+            resolveLocale(preferred),
+        home: AppShell(
+          pages: [
+            MenuPage(
+              id: 'home',
+              label: (l) => l.navHome,
+              title: (l) => l.appName,
+              icon: const Icon(LucideIcons.house),
+              body: const HomePage(),
+            ),
+            MenuPage(
+              id: 'hiragana',
+              label: (l) => l.navHiragana,
+              group: (l) => l.groupKana,
+              icon: const KanaIcon('あ'),
+              body: const KanaPage(),
+            ),
+            MenuPage(
+              id: 'katakana',
+              label: (l) => l.navKatakana,
+              group: (l) => l.groupKana,
+              icon: const KanaIcon('ア'),
+              body: const KanaPage(katakana: true),
+            ),
+          ],
+          account: AccountPage(settings: settings),
         ),
       ),
     );

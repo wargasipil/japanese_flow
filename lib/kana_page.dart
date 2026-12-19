@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'kana.dart';
+import 'l10n/app_localizations.dart';
 
 const _ja = Locale('ja');
 
@@ -19,6 +20,7 @@ class _KanaPageState extends State<KanaPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final headStyle = TextStyle(
       color: colors.onSurfaceVariant,
@@ -33,7 +35,7 @@ class _KanaPageState extends State<KanaPage> {
           showSelectedIcon: false,
           segments: [
             for (final table in KanaTable.values)
-              ButtonSegment(value: table, label: Text(table.label)),
+              ButtonSegment(value: table, label: Text(_tableLabel(l, table))),
           ],
           selected: {_table},
           onSelectionChanged: (tables) =>
@@ -89,6 +91,12 @@ class _KanaPageState extends State<KanaPage> {
     );
   }
 }
+
+String _tableLabel(AppLocalizations l, KanaTable table) => switch (table) {
+  KanaTable.basic => l.kanaBasic,
+  KanaTable.dakuten => l.kanaDakuten,
+  KanaTable.combined => l.kanaCombined,
+};
 
 class _KanaCell extends StatelessWidget {
   const _KanaCell({required this.kana, required this.romaji});

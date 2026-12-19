@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "appName": "Japanese Flow",
+  "navHome": "Home",
+  "navHiragana": "Hiragana",
+  "navKatakana": "Katakana",
+  "groupKana": "Kana",
+  "navAccount": "Account",
+  "menuTooltip": "Menu",
+  "themeTitle": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "languageTitle": "Language",
+  "languageSystem": "System",
+  "kanaBasic": "Basic",
+  "kanaDakuten": "Dakuten",
+  "kanaCombined": "Combined",
+  "homeTagline": "Light the spark.\nKeep the flow.",
+  "homeIntro": "Learn Japanese a little every day, from your first kana to reading and speaking with confidence.",
+  "homeStart": "Start with Hiragana",
+  "homePath": "Your path",
+  "pathHiraganaText": "The first script. 46 sounds every learner starts with.",
+  "pathKatakanaText": "For foreign words and names, like コ⁠ー⁠ヒ⁠ー (coffee).",
+  "pathWords": "Words & phrases",
+  "pathWordsText": "Everyday Japanese you can use right away.",
+  "pathKanji": "Kanji",
+  "pathKanjiText": "The characters behind meaning, one at a time.",
+  "comingSoon": "Coming soon",
+  "@appName": {
+    "description": "The app's visible name; never translated."
+  },
+  "@pathKatakanaText": {
+    "description": "コーヒー is joined with U+2060 WORD JOINER so it never breaks across lines; keep them."
+  },
+  "@languageSystem": {
+    "description": "Follow the phone's language (English, else Indonesian)."
+  }
+}
