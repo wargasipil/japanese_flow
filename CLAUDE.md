@@ -212,3 +212,29 @@ artifacts.
   pinning, deep links, language rewrite), Kotlin `widget/*Test.kt` (file
   parsing + fallback, picks, quiz choices, daily score, state per id). The
   RemoteViews layouts can only be seen on a phone (no emulator on office-pdc).
+
+## Release (Google Play)
+
+- Version: `pubspec.yaml` `version: name+code`; raise the code (`+N`) for EVERY
+  upload to Play (Play refuses a code it has seen).
+- Upload key: `~/.japanese_flow/key.properties` + `upload-keystore.jks`
+  (PKCS12, alias `upload`), OUTSIDE the repo; `JF_KEY_PROPERTIES` can point
+  elsewhere. `android/app/build.gradle.kts` signs release with it and falls
+  back to the debug key with a Gradle warning when the file is missing (fine
+  for a local install, refused by Play). Never commit key files (`.gitignore`).
+  Play App Signing holds the real app-signing key.
+- Build: `flutter build appbundle --release` (upload this) and `flutter build
+  apk --release` (side-load). R8 on (Flutter default), native symbols in the
+  bundle (`ndk.debugSymbolLevel = "SYMBOL_TABLE"`), `mapping.txt` in
+  `build/app/outputs/mapping/release/` for Play's deobfuscation.
+- Permissions stay Play-safe: no `INTERNET` (the Data safety form says no
+  data collected), no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (the lock guide
+  opens the battery settings list instead). Adding either means updating the
+  Play declarations first. `LockKanaService` (specialUse) has a Play
+  foreground-service declaration: keep it doing only the lock-screen card.
+- Example words (`assets/kana_words.json`) feed the IARC rating answers (no
+  alcohol, tobacco or drugs).
+
+- Privacy policy: `docs/privacy.html` (GitHub Pages from /docs on main:
+  https://wargasipil.github.io/japanese_flow/privacy.html, the Play listing link).
+  Change it before shipping anything that collects data or uses the network.

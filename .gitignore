@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Google Play upload key: lives in ~/.japanese_flow, never in the repo.
+key.properties
+*.jks
+*.keystore

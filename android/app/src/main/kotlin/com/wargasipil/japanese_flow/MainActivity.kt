@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.os.PowerManager
 import android.provider.Settings
 import com.wargasipil.japanese_flow.widget.WidgetChannel
 import com.wargasipil.japanese_flow.widget.WidgetIntents
@@ -55,19 +54,15 @@ class MainActivity : FlutterActivity() {
         widgets?.sendLink(link)
     }
 
-    /** Asks to run without battery limits, or opens the list when already allowed. */
-    private fun openBatterySettings(): Boolean {
-        val power = getSystemService(PowerManager::class.java)
-        val intent = if (power?.isIgnoringBatteryOptimizations(packageName) == false) {
-            Intent(
-                Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                Uri.parse("package:$packageName"),
-            )
-        } else {
-            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-        }
-        return launch(intent)
-    }
+    /**
+     * Opens the system list of battery optimizations, where the user sets
+     * this app to no restrictions. No direct request dialog on purpose: that
+     * needs REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, which Google Play allows
+     * only for a few kinds of apps. False when the phone has no such screen
+     * (the guide then opens the app's own info page).
+     */
+    private fun openBatterySettings(): Boolean =
+        launch(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
 
     /** The app's page in Settings, where Oppo keeps "Battery usage". */
     private fun openAppSettings(): Boolean = launch(

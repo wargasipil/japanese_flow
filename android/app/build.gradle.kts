@@ -1,7 +1,28 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Google Play upload key, kept OUTSIDE the repo (never commit it):
+// $JF_KEY_PROPERTIES, else ~/.japanese_flow/key.properties, with
+// storeFile / storePassword / keyAlias / keyPassword. A relative storeFile
+// sits next to key.properties. Without the file the release build falls back
+// to the debug key (fine for a local phone install, refused by Play).
+val keyPropertiesFile: File =
+    System.getenv("JF_KEY_PROPERTIES")?.takeIf { it.isNotBlank() }?.let { File(it) }
+        ?: File(System.getProperty("user.home"), ".japanese_flow/key.properties")
+val hasUploadKey = keyPropertiesFile.isFile
+val keyProperties = Properties().apply {
+    if (hasUploadKey) keyPropertiesFile.inputStream().use { load(it) }
+}
+if (!hasUploadKey) {
+    logger.warn(
+        "Japanese Flow: no upload key at ${keyPropertiesFile.path}; " +
+            "the release build is signed with the DEBUG key (not for Google Play).",
+    )
 }
 
 android {
@@ -15,25 +36,36 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.wargasipil.japanese_flow"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
+        // From pubspec.yaml `version: name+code`; Google Play needs a higher
+        // code for every upload.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Native symbols go into the app bundle, so Play can read native
+        // crash stacks (and does not warn about missing debug symbols).
+        ndk {
+            debugSymbolLevel = "SYMBOL_TABLE"
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            if (hasUploadKey) {
+                val store = File(keyProperties.getProperty("storeFile"))
+                storeFile = if (store.isAbsolute) store else File(keyPropertiesFile.parentFile, store.path)
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // R8 shrinking stays on (the Flutter plugin's release default).
+            signingConfig = signingConfigs.getByName(if (hasUploadKey) "release" else "debug")
         }
     }
 }

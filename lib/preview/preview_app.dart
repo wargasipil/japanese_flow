@@ -23,7 +23,8 @@ import '../theme.dart';
 /// The preview build's app: the screen comes from the URL, for headless
 /// screenshots. `?shot=write|trace|akun|lock-<style>|widgets|widget-config`
 /// `&theme=light|dark` (`&lang=id|en`; without it the language follows the
-/// browser; `&kind=kana|word|quiz|pair` for widget-config).
+/// browser; `&kind=kana|word|quiz|pair` for widget-config; `&page=home|
+/// hiragana|katakana` for the app without a shot, default hiragana).
 Widget previewApp(AppSettings settings) {
   final query = Uri.base.queryParameters;
   final shot = query['shot'] ?? '';
@@ -104,7 +105,7 @@ Widget previewApp(AppSettings settings) {
   return MainApp(
     settings: settings,
     navigatorKey: navigator,
-    startPage: 'hiragana',
+    startPage: query['page'] ?? 'hiragana',
   );
 }
 
