@@ -2,7 +2,7 @@ name: japanese_flow
 description: "Japanese Flow: learn Hiragana and Katakana."
 publish_to: 'none'
 # name+code: raise the +code by one for EVERY upload to Google Play.
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.14.3
