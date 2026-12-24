@@ -579,4 +579,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get miripLikeHiragana => 'Look-alike in hiragana';
+
+  @override
+  String get lockStyleMirip => 'Look-alike';
+
+  @override
+  String lockPoolGroups(int count) {
+    return '$count groups in the shuffle';
+  }
+
+  @override
+  String lockMiripFooter(String script) {
+    return 'Look-alike kana · $script';
+  }
+
+  @override
+  String get widgetMiripName => 'Look-alike kana';
+
+  @override
+  String get widgetMiripDesc =>
+      'One group of look-alike kana, drawn to show the difference.';
+
+  @override
+  String get widgetTellApartName => 'Tell apart';
+
+  @override
+  String get widgetTellApartDesc =>
+      'Quiz: pick the right one among look-alike kana, with a daily score.';
+
+  @override
+  String get widgetMiripSetup => 'Open the widget settings';
+
+  @override
+  String get widgetMiripNext => 'Another group';
+
+  @override
+  String get widgetMiripOpen => 'Open in the Look-alike tab';
+
+  @override
+  String widgetTellApartAsk(String romaji) {
+    return 'Which one is $romaji?';
+  }
+
+  @override
+  String get widgetTellApartWhich => 'which one?';
+
+  @override
+  String get widgetTellApartNext => 'Next';
+
+  @override
+  String get widgetConfigScriptsHint =>
+      'Pick the script(s) whose look-alike groups this widget shows.';
+
+  @override
+  String widgetMiripPool(int count) {
+    return '$count look-alike groups';
+  }
+
+  @override
+  String get widgetArtPreparing => 'Preparing the pictures…';
+
+  @override
+  String get widgetTellApartSample => 'Which one is ne?';
 }

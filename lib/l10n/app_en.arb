@@ -435,5 +435,65 @@
   },
   "@miripTipK1": {
     "description": "The kana pairs are joined by a no-break space (U+00A0) so a pair never splits across lines."
+  },
+  "lockStyleMirip": "Look-alike",
+  "lockPoolGroups": "{count} groups in the shuffle",
+  "@lockPoolGroups": {
+    "description": "The shuffle line of the lock-screen card when the style is Mirip: one card per look-alike group.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lockMiripFooter": "Look-alike kana · {script}",
+  "@lockMiripFooter": {
+    "description": "Small line at the bottom of a Mirip lock card, shown in capitals. script = Hiragana or Katakana.",
+    "placeholders": {
+      "script": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetMiripName": "Look-alike kana",
+  "widgetMiripDesc": "One group of look-alike kana, drawn to show the difference.",
+  "widgetTellApartName": "Tell apart",
+  "widgetTellApartDesc": "Quiz: pick the right one among look-alike kana, with a daily score.",
+  "widgetMiripSetup": "Open the widget settings",
+  "@widgetMiripSetup": {
+    "description": "Look-alike widgets before the app wrote their file (rare)."
+  },
+  "widgetMiripNext": "Another group",
+  "widgetMiripOpen": "Open in the Look-alike tab",
+  "widgetTellApartAsk": "Which one is {romaji}?",
+  "@widgetTellApartAsk": {
+    "description": "Tell-apart widget question. Written with the literal placeholder; Kotlin fills it in.",
+    "placeholders": {
+      "romaji": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetTellApartWhich": "which one?",
+  "@widgetTellApartWhich": {
+    "description": "Under the big romaji in the Tell-apart widget's left block."
+  },
+  "widgetTellApartNext": "Next",
+  "widgetConfigScriptsHint": "Pick the script(s) whose look-alike groups this widget shows.",
+  "widgetMiripPool": "{count} look-alike groups",
+  "@widgetMiripPool": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetArtPreparing": "Preparing the pictures…",
+  "@widgetArtPreparing": {
+    "description": "On the widget setup button while the look-alike drawings are drawn (first time, or a new language)."
+  },
+  "widgetTellApartSample": "Which one is ne?",
+  "@widgetTellApartSample": {
+    "description": "The Tell-apart widget's question in the launcher's widget preview (Android string widget_tell_apart_sample)."
   }
 }

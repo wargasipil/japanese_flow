@@ -5,6 +5,7 @@ import '../section_heading.dart';
 import '../strokes/kana_strokes.dart';
 import 'mirip_card.dart';
 import 'mirip_cross_card.dart';
+import 'mirip_focus.dart';
 import 'mirip_groups.dart';
 import 'mirip_small_card.dart';
 import 'mirip_standalone_grid.dart';
@@ -19,6 +20,7 @@ class MiripTab extends StatefulWidget {
     required this.katakana,
     this.strokes,
     this.playAt,
+    this.focus,
   });
 
   final bool katakana;
@@ -30,6 +32,9 @@ class MiripTab extends StatefulWidget {
   /// Preview hook: every card held this far through its animation.
   final double? playAt;
 
+  /// A group to scroll to and play (a home-screen widget was tapped).
+  final MiripFocus? focus;
+
   @override
   State<MiripTab> createState() => _MiripTabState();
 }
@@ -38,6 +43,49 @@ class _MiripTabState extends State<MiripTab> {
   late final Future<KanaStrokes>? _load = widget.strokes == null
       ? KanaStrokes.load(DefaultAssetBundle.of(context))
       : null;
+
+  /// The cards by group id, to scroll to one.
+  final _cards = <String, GlobalKey<MiripCardState>>{};
+  MiripFocus? _shown;
+
+  @override
+  void initState() {
+    super.initState();
+    _showFocus(20);
+  }
+
+  @override
+  void didUpdateWidget(MiripTab oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.focus != oldWidget.focus) _showFocus(20);
+  }
+
+  /// Scrolls [MiripTab.focus]'s card into view and plays it, once its card
+  /// is built (the strokes load first, so try for a while).
+  void _showFocus(int tries) {
+    final focus = widget.focus;
+    if (focus == null || focus == _shown) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || widget.focus != focus) return;
+      final card = _cards[focus.id];
+      final context = card?.currentContext;
+      if (context == null) {
+        if (tries > 1) {
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+          if (mounted) _showFocus(tries - 1);
+        }
+        return;
+      }
+      _shown = focus;
+      await Scrollable.ensureVisible(
+        context,
+        alignment: 0.15,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOut,
+      );
+      card?.currentState?.play();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,9 +107,14 @@ class _MiripTabState extends State<MiripTab> {
     final colors = Theme.of(context).colorScheme;
     final script = miripOf(katakana: widget.katakana);
     const heading = EdgeInsets.fromLTRB(2, 16, 2, 6);
+    final ids = {
+      for (final e in miripEntries(katakana: widget.katakana, marks: true))
+        e.group: e.id,
+    };
     Widget card(MiripGroup group, {double size = 46}) => Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: MiripCard(
+        key: _cards.putIfAbsent(ids[group]!, GlobalKey<MiripCardState>.new),
         group: group,
         strokes: strokes,
         katakana: widget.katakana,

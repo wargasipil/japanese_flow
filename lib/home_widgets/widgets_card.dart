@@ -7,6 +7,7 @@ import '../lock/kana_pool.dart';
 import '../lock/kana_words.dart';
 import 'home_widget_channel.dart';
 import 'home_widget_kind.dart';
+import 'mirip_widget_art.dart';
 import 'widget_config_screen.dart';
 import 'widget_files.dart';
 import 'widget_manual_sheet.dart';
@@ -63,8 +64,11 @@ class _WidgetsCardState extends State<WidgetsCard> {
     );
     if (groups == null || !mounted) return;
     final folder = await HomeWidgetChannel.instance.folder();
+    if (!mounted) return;
     String? pending;
     if (folder != null) {
+      // The look-alike widgets need their pictures before they draw.
+      if (kind.scripts) await MiripWidgetArt.ensureFor(context, folder);
       final words = await KanaWords.load(bundle);
       pending = WidgetFiles(folder)
           .writePending(kind: kind, groups: groups, l: l, words: words);

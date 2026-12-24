@@ -1,14 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../kana.dart';
 import '../l10n/app_localizations.dart';
 import '../strokes/kana_strokes.dart';
 import 'kana_pool.dart';
 import 'kana_words.dart';
 import 'lock_card_classic.dart';
+import 'lock_card_mirip.dart';
 import 'lock_card_pair.dart';
 import 'lock_card_poster.dart';
 import 'lock_card_strokes.dart';
 import 'lock_style.dart';
+import 'mirip_card_text.dart';
 
 /// Everything a lock card shows, with the texts already in the app's
 /// language, so the card needs no [Localizations] (it is also drawn off
@@ -26,6 +29,7 @@ class LockCardData {
     required this.languageCode,
     this.drawing,
     this.word,
+    this.mirip,
   });
 
   factory LockCardData.of(
@@ -63,6 +67,42 @@ class LockCardData {
   final String languageCode;
   final KanaDrawing? drawing;
   final KanaWord? word;
+
+  /// The look-alike group of the Mirip style.
+  final MiripCardText? mirip;
+
+  /// A card of the Mirip style: the group's first kana fills the kana fields.
+  factory LockCardData.ofMirip(MiripCardText mirip, AppLocalizations l) {
+    final kana = mirip.group.kana.first.kana;
+    return LockCardData(
+      kana: kana,
+      romaji: romajiOf(kana) ?? '',
+      scriptLabel: '',
+      hiragana: kana,
+      katakana: kana,
+      hiraganaLabel: l.navHiragana,
+      katakanaLabel: l.navKatakana,
+      strokeLabel: '',
+      languageCode: l.localeName,
+      mirip: mirip,
+    );
+  }
+
+  /// This card with [mirip] (the style previews show one sample for all).
+  LockCardData withMirip(MiripCardText? mirip) => LockCardData(
+    kana: kana,
+    romaji: romaji,
+    scriptLabel: scriptLabel,
+    hiragana: hiragana,
+    katakana: katakana,
+    hiraganaLabel: hiraganaLabel,
+    katakanaLabel: katakanaLabel,
+    strokeLabel: strokeLabel,
+    languageCode: languageCode,
+    drawing: drawing,
+    word: word,
+    mirip: mirip,
+  );
 }
 
 /// A lock-screen card in one [style], laid out for any size: everything
@@ -103,6 +143,7 @@ class LockCard extends StatelessWidget {
                 LockStyle.strokes => StrokesLockCard(data: data, u: u),
                 LockStyle.pair => PairLockCard(data: data, u: u),
                 LockStyle.poster => PosterLockCard(data: data, u: u),
+                LockStyle.mirip => MiripLockCard(data: data, u: u),
               },
             );
           },

@@ -113,9 +113,9 @@ artifacts.
 
 - Preview build: `flutter build web --release --dart-define=JF_PREVIEW=true -o
   build/web_preview` (`lib/preview/`). The URL picks the screen:
-  `?shot=write|trace|akun|menu|settings|settings-<lock|widgets|theme|language|about>|lock-<classic|strokes|pair|poster>|mirip|mirip-end|mirip-play&theme=light|dark&lang=id|en`
-  (`&kana=kya` for a lock card; `&page=hiragana|katakana` and `&at=0.75`
-  for the Mirip shots, `lib/preview/mirip_preview.dart`). It fakes the Android side. Screenshot with
+  `?shot=write|trace|akun|menu|settings|settings-<lock|widgets|theme|language|about>|lock-<classic|strokes|pair|poster|mirip>|mirip|mirip-end|mirip-play|widget-config&theme=light|dark&lang=id|en`
+  (`&kana=kya` for a lock card, `&group=k0` for lock-mirip; `&page=hiragana|katakana` and `&at=0.75`
+  for the Mirip shots, `lib/preview/mirip_preview.dart`; `&kind=mirip|tellApart` for widget-config). It fakes the Android side. Screenshot with
   headless chromium and a fresh `--user-data-dir` each time (the snap profile
   and Flutter's service worker otherwise serve an older build).
 - Lock cards as the phone makes them: `flutter test
@@ -191,7 +191,8 @@ artifacts.
 - Pengaturan > "Layar kunci" (`lib/lock/`, hidden off Android): on/off,
   tick boxes Hiragana/Katakana x Dasar 46 / Dakuten 25 / Gabungan 33 (default
   Hiragana Dasar; the last ticked box stays on), "N kana dalam acakan", and the
-  card style: Klasik (default), Urutan goresan, Pasangan, Poster + kata.
+  card style: Klasik (default), Urutan goresan, Pasangan, Poster + kata,
+  Mirip (see "Mirip on the lock screen").
   Settings: `LockSettings` in shared_preferences (`lock_*` keys).
 - Flutter draws the cards; Kotlin only shows them. `LockCard` is ONE widget for
   the Akun thumbnails and the PNGs (everything scales with the height). When on,
@@ -217,9 +218,81 @@ artifacts.
   script and its meaning says so. Kotlin JVM test: `cd android && ./gradlew
   :app:testDebugUnitTest`.
 
+## Mirip on the lock screen
+
+- The 5th card style `LockStyle.mirip` (label "Mirip" / "Look-alike",
+  mockup jf_mirip_lock_1, San's yes): ONE card per look-alike group, not per
+  kana. `MiripLockCard` (`lib/lock/lock_card_mirip.dart`) on `LockColors.indigo`
+  like Urutan goresan: the kind in capitals, the group drawn by `MiripStill`
+  (`lib/mirip/mirip_still.dart`: the tab's drawing as a still picture with
+  colors and link words passed in, no Theme/Localizations, so it renders off
+  screen), the tip, and "HURUF MIRIP · HIRAGANA". Content sits a bit below
+  the middle; the top stays free for Android's clock.
+- Pool (`miripLockPool`, `lib/lock/mirip_lock_pool.dart`): a script's groups
+  (13 hiragana / 11 katakana) when ANY of its boxes is ticked, plus its
+  dakuten-vs-handakuten card when its Dakuten box is. Kana without a
+  look-alike make no card. The shuffle line says "N kelompok dalam acakan"
+  in this style (`KanaGroupsPicker.poolText`).
+- Same pipeline as the other styles: `LockCardData.ofMirip(MiripCardText)`
+  (texts resolved in the app's language), PNG ids `m_<group id>`, the render
+  key starts with the style name, so switching style redraws. Kotlin is
+  unchanged (random pick of a file).
+- Group ids everywhere (lock files, widget files, links): `miripEntries()` in
+  `mirip_groups.dart` = `h0`..`h12`, `k0`..`k10` in tab order, `h_marks` /
+  `k_marks` for the dakuten card; `miripById(id)`.
+- Look: `flutter test tool/render_mirip_extra_test.dart --dart-define=OUT=<dir>`
+  renders Mirip cards at the Oppo's size with Noto Sans CJK, plus the widget
+  pictures below.
+
+## Widgets E/F (look-alike kana)
+
+- San picked E and F of mockup jf_mirip_widget_1 (not G). Both 4x2, kinds
+  `HomeWidgetKind.mirip` / `tellApart` (Kotlin `KanaWidgets.MIRIP` /
+  `TELL_APART`, `MiripWidget` / `TellApartWidget` on `BaseMiripWidget`).
+  - **E Huruf mirip** (`widget_mirip.xml`): "Huruf mirip · <kind>" + gear, the
+    group's picture, light bulb + tip, round arrow = another group. Tapping
+    the picture opens the app on that group's card in the Mirip tab (scrolled
+    to and played), not the kana sheet.
+  - **F Bedakan** (`widget_tell_apart.xml`): the romaji big in the brand block
+    with "yang mana?", "Mana yang <romaji>?" (romaji in brand color), the
+    group's kana as 2-4 chips (all of the group, at most 4, answer among them:
+    `MiripPick.question`). A pick: right = green chip + check "Benar!", wrong
+    = red x and "Hampir! ね = ne" (status colors, like Kuis); the block then
+    shows the right kana's drawing with its difference, plus tip and
+    "Berikutnya ->". Footer "Hari ini: X benar dari Y" (same `WidgetState`
+    score as Kuis). The block opens the group in the Mirip tab too.
+- Pool per widget instance: scripts only (Hiragana / Katakana / both; the
+  Dasar group stands for a script, `HomeWidgetKind.scripts`), setup screen
+  says "N kelompok huruf mirip". The pool file gets `"mirip":[{id, s, kind,
+  tip, kana:[{k, r}]}]` (texts in the app language); Kotlin `MiripEntry`
+  parses, `MiripPick` picks (never the same group twice in a row).
+- Pictures: RemoteViews can't draw strokes, so `MiripWidgetArt`
+  (`lib/home_widgets/mirip_widget_art.dart`) draws EVERY group of both
+  scripts ahead into `<filesDir>/widgets/mirip/<light|dark>/`: `<id>.png`
+  (E, the group on one line, 300x84 dp at 3x) and `<id>_<n>.png` (F, one
+  kana, 120 dp at 3x): 172 PNGs, about a second on office-pdc. Redrawn when
+  `mirip/key` (`v<version>|<lang>`) differs: the setup screen (button says
+  "Menyiapkan gambar…"), "Tambah ke beranda" and `WidgetLanguageSync` (at
+  start and on a language change, only when an E/F widget exists, then
+  refresh). Kotlin `MiripArt` loads both themes and sets them with
+  `RemoteViews.setIcon(light, dark)` on 12+ (follows a dark-mode switch
+  without a redraw), the current theme before; bitmaps are recycled after
+  `updateAppWidget`. Missing pictures: the kana as text.
+- The picker preview of E is `res/drawable(-night)-nodpi/widget_mirip_sample.png`
+  = the tool's `art_id/mirip/<light|dark>/h10.png` (の め ぬ); re-copy it when
+  the picture style changes.
+- Links: `WidgetIntents.openMirip` adds extra `jf_mirip=<group id>`;
+  `KanaLink.mirip` -> `miripFocus` (`lib/mirip/mirip_focus.dart`) -> the
+  kana page of that script switches to Mirip, `AppShell.open`s itself, and
+  `MiripTab(focus:)` scrolls to the card and plays it.
+- Tests: `test/mirip_lock_widgets_test.dart` (pool, style + render key,
+  every card lays out, settings counts, pool files, all pictures + key,
+  setup screen, link -> card plays), Kotlin `MiripPickTest`.
+
 ## Home-screen widgets (Android only)
 
-- Four native widgets (`android/.../widget/`, Kotlin `AppWidgetProvider` +
+- Six native widgets (E and F: see "Widgets E/F" above). A-D:
+  (`android/.../widget/`, Kotlin `AppWidgetProvider` +
   RemoteViews XML in `res/layout/widget_*.xml`, no Flutter engine in the
   background), after the approved mockup (San: "I like all"):
   - **A Kana** 2x2 (`KanaWidget`): script label, shuffle (next kana), the kana

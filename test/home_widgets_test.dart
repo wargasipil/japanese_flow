@@ -366,16 +366,23 @@ void main() {
       return channel;
     }
 
-    testWidgets('four widgets with how many are placed', (tester) async {
+    testWidgets('six widgets with how many are placed', (tester) async {
       await pumpCard(tester);
       expect(find.text('Widget di beranda'), findsOneWidget);
-      for (final name in ['Kana', 'Kata', 'Kuis', 'Pasangan']) {
+      for (final name in [
+        'Kana',
+        'Kata',
+        'Kuis',
+        'Pasangan',
+        'Huruf mirip',
+        'Bedakan',
+      ]) {
         expect(find.textContaining(name), findsWidgets);
       }
       expect(find.text('Terpasang: 2'), findsOneWidget);
       expect(find.text('Terpasang: 1'), findsOneWidget);
-      expect(find.text('Terpasang: 0'), findsNWidgets(2));
-      expect(find.text('Tambah ke beranda'), findsNWidgets(4));
+      expect(find.text('Terpasang: 0'), findsNWidgets(4));
+      expect(find.text('Tambah ke beranda'), findsNWidgets(6));
     });
 
     testWidgets('add: pick the kana, then the pool file goes to the pin', (

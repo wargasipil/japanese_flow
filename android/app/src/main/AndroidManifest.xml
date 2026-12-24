@@ -53,7 +53,7 @@
             </intent-filter>
         </receiver>
         <!-- Home-screen widgets (lib/home_widgets/, kotlin .../widget/):
-             four RemoteViews providers, the kana-groups screen when one is
+             six RemoteViews providers, the kana-groups screen when one is
              added, and the callback of a widget pinned from Akun. -->
         <receiver
             android:name=".widget.KanaWidget"
@@ -98,6 +98,28 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_pair_info"/>
+        </receiver>
+        <receiver
+            android:name=".widget.MiripWidget"
+            android:exported="false"
+            android:label="@string/widget_mirip_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_mirip_info"/>
+        </receiver>
+        <receiver
+            android:name=".widget.TellApartWidget"
+            android:exported="false"
+            android:label="@string/widget_tell_apart_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tell_apart_info"/>
         </receiver>
         <activity
             android:name=".WidgetConfigActivity"

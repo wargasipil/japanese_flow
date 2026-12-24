@@ -13,18 +13,21 @@ class MiripLinkView extends StatelessWidget {
   final MiripLink link;
   final double height;
 
+  /// The icon of [link]: mirror, turn, or an arrow towards the added part.
+  static IconData iconOf(MiripLink link) => switch (link) {
+    // This font draws flip-vertical-2 as the left|right mirror (the mockup's
+    // flip-horizontal-2 icon).
+    MiripLink(flip: true, angle: 0) => LucideIcons.flipVertical2,
+    MiripLink(turns: true) => LucideIcons.rotateCw,
+    MiripLink(left: true) => LucideIcons.arrowLeft,
+    _ => LucideIcons.arrowRight,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final accent = Theme.of(context).colorScheme.primary;
-    final icon = switch (link) {
-      // This font draws flip-vertical-2 as the left|right mirror (the mockup's
-      // flip-horizontal-2 icon).
-      MiripLink(flip: true, angle: 0) => LucideIcons.flipVertical2,
-      MiripLink(turns: true) => LucideIcons.rotateCw,
-      MiripLink(left: true) => LucideIcons.arrowLeft,
-      _ => LucideIcons.arrowRight,
-    };
+    final icon = iconOf(link);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 2),
       child: SizedBox(

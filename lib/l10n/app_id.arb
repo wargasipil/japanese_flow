@@ -167,5 +167,22 @@
   "miripSmall": "kecil",
   "miripSmallTip": "Kecil = menempel ke huruf sebelumnya: {pair} = kya, {word} = {wordRomaji}.",
   "miripLikeKatakana": "Mirip katakana",
-  "miripLikeHiragana": "Mirip hiragana"
+  "miripLikeHiragana": "Mirip hiragana",
+  "lockStyleMirip": "Mirip",
+  "lockPoolGroups": "{count} kelompok dalam acakan",
+  "lockMiripFooter": "Huruf mirip · {script}",
+  "widgetMiripName": "Huruf mirip",
+  "widgetMiripDesc": "Satu kelompok huruf mirip, digambar dengan bedanya.",
+  "widgetTellApartName": "Bedakan",
+  "widgetTellApartDesc": "Kuis: pilih yang benar di antara huruf mirip, dengan skor harian.",
+  "widgetMiripSetup": "Buka pengaturan widget",
+  "widgetMiripNext": "Kelompok lain",
+  "widgetMiripOpen": "Buka di tab Mirip",
+  "widgetTellApartAsk": "Mana yang {romaji}?",
+  "widgetTellApartWhich": "yang mana?",
+  "widgetTellApartNext": "Berikutnya",
+  "widgetConfigScriptsHint": "Pilih huruf yang kelompok miripnya muncul di widget ini.",
+  "widgetMiripPool": "{count} kelompok huruf mirip",
+  "widgetArtPreparing": "Menyiapkan gambar…",
+  "widgetTellApartSample": "Mana yang ne?"
 }

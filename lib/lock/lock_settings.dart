@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../kana.dart';
+import '../mirip/mirip_groups.dart';
 import 'kana_pool.dart';
 import 'lock_style.dart';
+import 'mirip_lock_pool.dart';
 
 /// Where the kana card goes: the lock screen only, or lock and home.
 enum LockTarget { lock, both }
@@ -51,6 +53,9 @@ class LockSettings extends ChangeNotifier {
   Set<KanaGroup> get groups => Set.unmodifiable(_groups);
   List<PoolKana> get pool => kanaPool(_groups);
   int get poolCount => pool.length;
+
+  /// The look-alike groups of the Mirip style (one card each).
+  List<MiripEntry> get miripPool => miripLockPool(_groups);
 
   /// Whether the first-time guide was shown.
   bool get guideSeen => _prefs.getBool(_guideKey) ?? false;

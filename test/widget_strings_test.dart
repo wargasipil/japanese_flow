@@ -35,7 +35,7 @@ void main() {
         File('lib/l10n/app_$lang.arb').readAsStringSync(),
       ) as Map<String, dynamic>;
       final strings = androidStrings(folder);
-      expect(strings, hasLength(23));
+      expect(strings, hasLength(31));
       for (final MapEntry(:key, :value) in strings.entries) {
         expect(value, arb[arbKey(key)], reason: key);
       }

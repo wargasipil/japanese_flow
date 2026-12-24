@@ -6,6 +6,7 @@ import '../settings.dart';
 import '../theme.dart';
 import 'home_widget_channel.dart';
 import 'home_widget_kind.dart';
+import 'mirip_widget_art.dart';
 import 'widget_config_screen.dart';
 import 'widget_files.dart';
 
@@ -85,7 +86,12 @@ class _WidgetConfigPageState extends State<WidgetConfigPage> {
           onClose: HomeWidgetChannel.instance.configCancel,
           onSave: (groups) async {
             final l = AppLocalizations.of(context);
+            // The look-alike widgets need their pictures before they draw.
+            final art = widget.route.kind.scripts && folder != null
+                ? MiripWidgetArt.ensureFor(context, folder)
+                : null;
             final words = await KanaWords.load(DefaultAssetBundle.of(context));
+            await art;
             files?.write(
               widget.route.id,
               kind: widget.route.kind,

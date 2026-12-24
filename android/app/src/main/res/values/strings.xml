@@ -30,4 +30,12 @@
     <string name="widget_shuffle">Kana lain</string>
     <string name="widget_open">Buka cara menulis</string>
     <string name="widget_settings">Atur kana widget</string>
+    <string name="widget_mirip_name">Huruf mirip</string>
+    <string name="widget_mirip_desc">Satu kelompok huruf mirip, digambar dengan bedanya.</string>
+    <string name="widget_tell_apart_name">Bedakan</string>
+    <string name="widget_tell_apart_desc">Kuis: pilih yang benar di antara huruf mirip, dengan skor harian.</string>
+    <string name="widget_mirip_setup">Buka pengaturan widget</string>
+    <string name="widget_tell_apart_which">yang mana?</string>
+    <string name="widget_tell_apart_next">Berikutnya</string>
+    <string name="widget_tell_apart_sample">Mana yang ne?</string>
 </resources>

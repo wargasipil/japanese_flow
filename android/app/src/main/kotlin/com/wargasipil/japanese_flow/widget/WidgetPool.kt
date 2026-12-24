@@ -9,7 +9,8 @@ import org.json.JSONObject
  *
  * File: `{"v":1, "kind":"quiz", "lang":"id", "groups":[...],
  * "labels":{key: text}, "romaji":[every romaji of the tables],
- * "kana":[{"k","r","s":"h|k","o","w","wr","m"}]}`.
+ * "kana":[{"k","r","s":"h|k","o","w","wr","m"}]}`, plus for the look-alike
+ * widgets `"mirip":[{"id","s","kind","tip","kana":[{"k","r"}]}]`.
  */
 class WidgetPool(
     val entries: List<WidgetKana>,
@@ -19,6 +20,8 @@ class WidgetPool(
     val labels: Map<String, String> = emptyMap(),
     val kind: String? = null,
     val lang: String? = null,
+    /** The look-alike groups (widgets E and F); empty for the others. */
+    val mirip: List<MiripEntry> = emptyList(),
 ) {
     fun find(kana: String?): WidgetKana? = entries.firstOrNull { it.kana == kana }
 
@@ -56,6 +59,9 @@ class WidgetPool(
                         ?: emptyMap(),
                     kind = json.optString("kind").ifEmpty { null },
                     lang = json.optString("lang").ifEmpty { null },
+                    mirip = json.optJSONArray("mirip")?.let { list ->
+                        (0 until list.length()).mapNotNull { MiripEntry.parse(list.getJSONObject(it)) }
+                    } ?: emptyList(),
                 )
             }
         } catch (e: Exception) {

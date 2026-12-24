@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_shell.dart';
 import 'kana.dart';
 import 'kana_sheet/kana_sheet.dart';
 import 'l10n/app_localizations.dart';
+import 'mirip/mirip_focus.dart';
+import 'mirip/mirip_groups.dart';
 import 'mirip/mirip_tab.dart';
 
 const _ja = Locale('ja');
@@ -48,10 +51,28 @@ class _KanaPageState extends State<KanaPage> {
   late KanaTab _tab = widget.tab;
   final _scroll = ScrollController();
 
+  /// A widget asked for a group of this script's Mirip tab.
+  MiripFocus? _focus;
+
   @override
   void initState() {
     super.initState();
     if (widget.scrollToEnd) _scrollToEnd(20);
+    miripFocus.addListener(_focusChanged);
+    // A link that came before this page was built.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _focusChanged());
+  }
+
+  void _focusChanged() {
+    final focus = miripFocus.value;
+    if (!mounted) return;
+    if (focus == null || focus == _focus) return;
+    if (miripById(focus.id)?.katakana != widget.katakana) return;
+    setState(() {
+      _tab = KanaTab.mirip;
+      _focus = focus;
+    });
+    AppShell.open(context, widget.katakana ? 'katakana' : 'hiragana');
   }
 
   /// The Mirip tab loads its stroke data first, so try for a while.
@@ -68,6 +89,7 @@ class _KanaPageState extends State<KanaPage> {
 
   @override
   void dispose() {
+    miripFocus.removeListener(_focusChanged);
     _scroll.dispose();
     super.dispose();
   }
@@ -98,7 +120,7 @@ class _KanaPageState extends State<KanaPage> {
         ),
         const SizedBox(height: 8),
         if (table == null)
-          MiripTab(katakana: widget.katakana)
+          MiripTab(katakana: widget.katakana, focus: _focus)
         else
           Card(
             child: Padding(

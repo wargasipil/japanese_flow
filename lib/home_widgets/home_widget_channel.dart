@@ -10,7 +10,8 @@ import 'home_widget_kind.dart';
 /// Home-screen widgets exist on Android only (and in the preview build).
 bool get homeWidgetsAvailable => lockScreenAvailable;
 
-/// A widget tap that opens the app on a kana's sheet.
+/// A widget tap that opens the app on a kana's sheet, or (look-alike
+/// widgets) on a group's card in the Mirip tab.
 @immutable
 class KanaLink {
   const KanaLink({
@@ -18,6 +19,7 @@ class KanaLink {
     required this.romaji,
     required this.katakana,
     this.tab = KanaSheetTab.write,
+    this.mirip,
   });
 
   static KanaLink? fromMap(Object? map) {
@@ -29,6 +31,10 @@ class KanaLink {
       romaji: map['romaji'] as String? ?? '',
       katakana: map['katakana'] == true,
       tab: map['tab'] == 'trace' ? KanaSheetTab.trace : KanaSheetTab.write,
+      mirip: switch (map['mirip']) {
+        final String id when id.isNotEmpty => id,
+        _ => null,
+      },
     );
   }
 
@@ -36,6 +42,9 @@ class KanaLink {
   final String romaji;
   final bool katakana;
   final KanaSheetTab tab;
+
+  /// The Mirip group to show instead of the sheet (`h11`).
+  final String? mirip;
 }
 
 /// The Android side of the home-screen widgets (Kotlin `WidgetChannel`).

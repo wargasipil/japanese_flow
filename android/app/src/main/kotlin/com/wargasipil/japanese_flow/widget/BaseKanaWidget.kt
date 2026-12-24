@@ -23,8 +23,10 @@ class WidgetModel(
 )
 
 /**
- * The shared part of the four widgets: taps (next, reveal, answer), the
- * periodic update, removal. A subclass only builds its [views].
+ * The shared part of the widgets: taps (next, reveal, answer), the
+ * periodic update, removal. A subclass only builds its [views]; the
+ * look-alike widgets ([BaseMiripWidget]) draw groups and override [update]
+ * and [answer].
  */
 abstract class BaseKanaWidget : AppWidgetProvider() {
     abstract fun views(context: Context, model: WidgetModel, options: Bundle?): RemoteViews
@@ -68,23 +70,31 @@ abstract class BaseKanaWidget : AppWidgetProvider() {
                 update(context, manager, id, advance = false)
             }
             WidgetIntents.ACTION_ANSWER -> {
-                val pool = WidgetFiles.pool(context, id)
-                val state = WidgetFiles.state(context, id)
-                val kana = KanaPick.current(state, pool)
-                state.answer(intent.getIntExtra(WidgetIntents.EXTRA_CHOICE, -1), kana.romaji, today())
+                answer(context, id, intent.getIntExtra(WidgetIntents.EXTRA_CHOICE, -1))
                 update(context, manager, id, advance = false)
             }
         }
     }
 
+    /** Widget [id]'s quiz was answered with chip [choice]. */
+    protected open fun answer(context: Context, id: Int, choice: Int) {
+        val pool = WidgetFiles.pool(context, id)
+        val state = WidgetFiles.state(context, id)
+        val kana = KanaPick.current(state, pool)
+        state.answer(choice, kana.romaji, today())
+    }
+
     /** The gear of every layout: this widget's kana setup screen. */
-    protected fun RemoteViews.settingsButton(context: Context, model: WidgetModel) {
-        setContentDescription(R.id.w_settings, model.labels["settings"])
-        setOnClickPendingIntent(R.id.w_settings, WidgetIntents.settings(context, model.id))
+    protected fun RemoteViews.settingsButton(context: Context, model: WidgetModel) =
+        settingsButton(context, model.id, model.labels)
+
+    protected fun RemoteViews.settingsButton(context: Context, id: Int, labels: WidgetLabels) {
+        setContentDescription(R.id.w_settings, labels["settings"])
+        setOnClickPendingIntent(R.id.w_settings, WidgetIntents.settings(context, id))
     }
 
     /** Draws widget [id], on a new kana when [advance]. */
-    fun update(context: Context, manager: AppWidgetManager, id: Int, advance: Boolean) {
+    open fun update(context: Context, manager: AppWidgetManager, id: Int, advance: Boolean) {
         try {
             val pool = WidgetFiles.pool(context, id)
             val state = WidgetFiles.state(context, id)

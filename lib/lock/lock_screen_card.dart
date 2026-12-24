@@ -13,7 +13,9 @@ import 'lock_groups_section.dart';
 import 'lock_guide_sheet.dart';
 import 'lock_settings.dart';
 import 'lock_style_picker.dart';
+import 'lock_style.dart';
 import 'lock_target_section.dart';
+import 'mirip_card_text.dart';
 
 /// Pengaturan > Layar kunci (Android): on/off, which kana, which card
 /// style. When on, every change redraws the cards to PNGs for the Kotlin
@@ -102,13 +104,24 @@ class _LockScreenCardState extends State<LockScreenCard> {
       if (key != _settings.renderedKey || !LockCardsJob.hasCards(folder)) {
         final done = await _job.run(
           folder: folder,
-          cards: [
-            for (final kana in _settings.pool)
-              (
-                kana.id,
-                LockCardData.of(kana, l, strokes: strokes, words: words),
-              ),
-          ],
+          cards: _settings.style == LockStyle.mirip
+              ? [
+                  for (final entry in _settings.miripPool)
+                    (
+                      'm_${entry.id}',
+                      LockCardData.ofMirip(
+                        MiripCardText.of(entry, l, strokes: strokes),
+                        l,
+                      ),
+                    ),
+                ]
+              : [
+                  for (final kana in _settings.pool)
+                    (
+                      kana.id,
+                      LockCardData.of(kana, l, strokes: strokes, words: words),
+                    ),
+                ],
           style: _settings.style,
           view: view,
         );
@@ -141,7 +154,8 @@ class _LockScreenCardState extends State<LockScreenCard> {
     _settings.enabled = true;
   }
 
-  /// The sample of the style previews: か, or カ when only katakana is on.
+  /// The sample of the style previews: か, or カ when only katakana is on;
+  /// the Mirip preview shows ね れ わ (or the first katakana group).
   LockCardData? _sample(AppLocalizations l) {
     final loaded = _loaded;
     if (loaded == null) return null;
@@ -150,7 +164,17 @@ class _LockScreenCardState extends State<LockScreenCard> {
       (k) => k.romaji == 'ka',
       orElse: () => pool.first,
     );
-    return LockCardData.of(kana, l, strokes: loaded.$1, words: loaded.$2);
+    final groups = _settings.miripPool;
+    final group = groups.firstWhere(
+      (g) => g.id == 'h11',
+      orElse: () => groups.first,
+    );
+    return LockCardData.of(
+      kana,
+      l,
+      strokes: loaded.$1,
+      words: loaded.$2,
+    ).withMirip(MiripCardText.of(group, l, strokes: loaded.$1));
   }
 
   @override

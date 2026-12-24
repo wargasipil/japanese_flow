@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../kana.dart';
 import '../l10n/app_localizations.dart';
+import '../mirip/mirip_groups.dart';
 import 'kana_pool.dart';
 import 'lock_group_tile.dart';
 
@@ -17,7 +18,9 @@ class KanaGroupsPicker extends StatelessWidget {
     required this.groups,
     required this.onToggle,
     this.pairs = false,
+    this.scripts = false,
     this.keyPrefix = 'group-',
+    this.poolText,
   });
 
   final Set<KanaGroup> groups;
@@ -25,6 +28,13 @@ class KanaGroupsPicker extends StatelessWidget {
   /// Ticks or unticks a group; false when it refused (the last ticked one).
   final bool Function(KanaGroup group, bool on) onToggle;
   final bool pairs;
+
+  /// Only Hiragana and Katakana (their Dasar groups stand for the script),
+  /// for the look-alike widgets.
+  final bool scripts;
+
+  /// The text of the shuffle line; null = "N kana dalam acakan".
+  final String Function(AppLocalizations l, Set<KanaGroup> groups)? poolText;
 
   /// Each tile's key is `<keyPrefix><groupKey>`, for tests.
   final String keyPrefix;
@@ -41,12 +51,15 @@ class KanaGroupsPicker extends StatelessWidget {
     );
     Widget tile(KanaGroup g) => LockGroupTile(
       key: ValueKey('$keyPrefix${groupKey(g)}'),
-      label: switch (g.table) {
-        KanaTable.basic => l.kanaBasic,
-        KanaTable.dakuten => l.kanaDakuten,
-        KanaTable.combined => l.kanaCombined,
-      },
+      label: scripts
+          ? (g.script == KanaScript.hiragana ? l.navHiragana : l.navKatakana)
+          : switch (g.table) {
+              KanaTable.basic => l.kanaBasic,
+              KanaTable.dakuten => l.kanaDakuten,
+              KanaTable.combined => l.kanaCombined,
+            },
       sample: switch ((g.table, g.script, pairs)) {
+        _ when scripts => g.script == KanaScript.hiragana ? 'ね れ わ' : 'シ ツ',
         (KanaTable.basic, _, false) => null,
         (KanaTable.basic, _, true) => 'あ ア',
         (KanaTable.dakuten, _, true) => 'が ガ',
@@ -56,7 +69,9 @@ class KanaGroupsPicker extends StatelessWidget {
         (KanaTable.combined, KanaScript.hiragana, _) => 'きゃ',
         (KanaTable.combined, KanaScript.katakana, _) => 'キャ',
       },
-      count: kanaOfGroup(g).length,
+      count: scripts
+          ? miripEntries(katakana: g.script == KanaScript.katakana).length
+          : kanaOfGroup(g).length,
       value: groups.contains(g),
       // The last ticked box stays on; say why instead of greying it.
       onChanged: (on) {
@@ -70,7 +85,13 @@ class KanaGroupsPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (pairs) ...[
+        if (scripts) ...[
+          const SizedBox(height: 8),
+          for (final g in allKanaGroups.where(
+            (g) => g.table == KanaTable.basic,
+          ))
+            tile(g),
+        ] else if (pairs) ...[
           const SizedBox(height: 8),
           for (final g in allKanaGroups.where(
             (g) => g.script == KanaScript.hiragana,
@@ -107,7 +128,8 @@ class KanaGroupsPicker extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    l.lockPool(kanaPool(groups).length),
+                    poolText?.call(l, groups) ??
+                        l.lockPool(kanaPool(groups).length),
                     style: TextStyle(
                       color: colors.onPrimaryContainer,
                       fontWeight: FontWeight.w600,

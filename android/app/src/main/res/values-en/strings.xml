@@ -28,4 +28,12 @@
     <string name="widget_shuffle">Another kana</string>
     <string name="widget_open">Open how to write</string>
     <string name="widget_settings">Widget kana settings</string>
+    <string name="widget_mirip_name">Look-alike kana</string>
+    <string name="widget_mirip_desc">One group of look-alike kana, drawn to show the difference.</string>
+    <string name="widget_tell_apart_name">Tell apart</string>
+    <string name="widget_tell_apart_desc">Quiz: pick the right one among look-alike kana, with a daily score.</string>
+    <string name="widget_mirip_setup">Open the widget settings</string>
+    <string name="widget_tell_apart_which">which one?</string>
+    <string name="widget_tell_apart_next">Next</string>
+    <string name="widget_tell_apart_sample">Which one is ne?</string>
 </resources>

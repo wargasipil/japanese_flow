@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../lock/kana_groups_picker.dart';
 import '../lock/kana_pool.dart';
+import '../mirip/mirip_groups.dart';
 import 'home_widget_kind.dart';
 
 /// Which kana one home-screen widget shows: the lock card's tick boxes
@@ -76,7 +77,11 @@ class _WidgetConfigScreenState extends State<WidgetConfigScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            widget.kind.pairs ? l.widgetConfigPairHint : l.widgetConfigHint,
+            widget.kind.pairs
+                ? l.widgetConfigPairHint
+                : widget.kind.scripts
+                ? l.widgetConfigScriptsHint
+                : l.widgetConfigHint,
             style: TextStyle(color: colors.onSurfaceVariant, fontSize: 13),
           ),
           const SizedBox(height: 8),
@@ -87,7 +92,20 @@ class _WidgetConfigScreenState extends State<WidgetConfigScreen> {
                 groups: _groups,
                 onToggle: _toggle,
                 pairs: widget.kind.pairs,
+                scripts: widget.kind.scripts,
                 keyPrefix: 'widget-group-',
+                poolText: widget.kind.scripts
+                    ? (l, groups) => l.widgetMiripPool(
+                        groups.fold(
+                          0,
+                          (n, g) =>
+                              n +
+                              miripEntries(
+                                katakana: g.script == KanaScript.katakana,
+                              ).length,
+                        ),
+                      )
+                    : null,
               ),
             ),
           ),
@@ -111,7 +129,11 @@ class _WidgetConfigScreenState extends State<WidgetConfigScreen> {
               ),
             ),
             child: Text(
-              widget.saveLabel ?? l.widgetSave,
+              // The look-alike widgets draw their pictures first (once per
+              // language), which takes a few seconds.
+              _saving && widget.kind.scripts
+                  ? l.widgetArtPreparing
+                  : widget.saveLabel ?? l.widgetSave,
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
           ),

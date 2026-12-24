@@ -565,4 +565,66 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get miripLikeHiragana => 'Mirip hiragana';
+
+  @override
+  String get lockStyleMirip => 'Mirip';
+
+  @override
+  String lockPoolGroups(int count) {
+    return '$count kelompok dalam acakan';
+  }
+
+  @override
+  String lockMiripFooter(String script) {
+    return 'Huruf mirip · $script';
+  }
+
+  @override
+  String get widgetMiripName => 'Huruf mirip';
+
+  @override
+  String get widgetMiripDesc =>
+      'Satu kelompok huruf mirip, digambar dengan bedanya.';
+
+  @override
+  String get widgetTellApartName => 'Bedakan';
+
+  @override
+  String get widgetTellApartDesc =>
+      'Kuis: pilih yang benar di antara huruf mirip, dengan skor harian.';
+
+  @override
+  String get widgetMiripSetup => 'Buka pengaturan widget';
+
+  @override
+  String get widgetMiripNext => 'Kelompok lain';
+
+  @override
+  String get widgetMiripOpen => 'Buka di tab Mirip';
+
+  @override
+  String widgetTellApartAsk(String romaji) {
+    return 'Mana yang $romaji?';
+  }
+
+  @override
+  String get widgetTellApartWhich => 'yang mana?';
+
+  @override
+  String get widgetTellApartNext => 'Berikutnya';
+
+  @override
+  String get widgetConfigScriptsHint =>
+      'Pilih huruf yang kelompok miripnya muncul di widget ini.';
+
+  @override
+  String widgetMiripPool(int count) {
+    return '$count kelompok huruf mirip';
+  }
+
+  @override
+  String get widgetArtPreparing => 'Menyiapkan gambar…';
+
+  @override
+  String get widgetTellApartSample => 'Mana yang ne?';
 }

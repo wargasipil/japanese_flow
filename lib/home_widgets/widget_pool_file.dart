@@ -1,6 +1,8 @@
+import '../kana.dart';
 import '../l10n/app_localizations.dart';
 import '../lock/kana_pool.dart';
 import '../lock/kana_words.dart';
+import '../mirip/mirip_groups.dart';
 import 'home_widget_kind.dart';
 
 /// The pool file of one home-screen widget, `<filesDir>/widgets/<id>.json`.
@@ -13,6 +15,9 @@ import 'home_widget_kind.dart';
 /// "romaji":[every romaji of the tables], "kana":[{"k","r","s","o","w","wr","m"}]}`
 /// with k = kana, r = romaji, s = `h`/`k` (its script), o = the same sound in
 /// the other script, w / wr / m = example word, its romaji, its meaning.
+/// The look-alike widgets (E, F) also get `"mirip":[{"id", "s", "kind",
+/// "tip", "kana":[{"k","r"}]}]`: their groups, whose pictures are
+/// `mirip/<light|dark>/<id>.png` and `<id>_<n>.png` ([MiripWidgetArt]).
 Map<String, Object?> widgetPoolJson({
   required HomeWidgetKind kind,
   required Iterable<KanaGroup> groups,
@@ -30,6 +35,23 @@ Map<String, Object?> widgetPoolJson({
     ],
     'labels': widgetLabels(l),
     'romaji': allRomaji,
+    if (kind.scripts)
+      'mirip': [
+        for (final entry in widgetMiripEntries(fitted))
+          {
+            'id': entry.id,
+            's': entry.katakana ? 'k' : 'h',
+            'kind': entry.group.kinds
+                .map(l.miripKind)
+                .join(' · ')
+                .toLowerCase(),
+            'tip': [for (final tip in entry.group.tips) tip(l)].join(' '),
+            'kana': [
+              for (final k in entry.group.kana)
+                {'k': k.kana, 'r': romajiOf(k.kana) ?? ''},
+            ],
+          },
+      ],
     'kana': [
       for (final kana in kanaPool(fitted))
         {
@@ -71,7 +93,23 @@ Map<String, String> widgetLabels(AppLocalizations l) => {
   'shuffle': l.widgetShuffle,
   'open': l.widgetOpen,
   'settings': l.widgetSettings,
+  'miripName': l.widgetMiripName,
+  'miripNext': l.widgetMiripNext,
+  'miripOpen': l.widgetMiripOpen,
+  'miripSetup': l.widgetMiripSetup,
+  'tellApartName': l.widgetTellApartName,
+  'tellApartAsk': l.widgetTellApartAsk('{romaji}'),
+  'tellApartWhich': l.widgetTellApartWhich,
+  'tellApartNext': l.widgetTellApartNext,
 };
+
+/// The look-alike groups of a widget with [groups] (Dasar groups standing
+/// for their scripts): the Mirip tab's groups, without the dakuten card.
+List<MiripEntry> widgetMiripEntries(Set<KanaGroup> groups) => [
+  for (final script in KanaScript.values)
+    if (groups.any((g) => g.script == script))
+      ...miripEntries(katakana: script == KanaScript.katakana),
+];
 
 /// Every romaji of the three tables, once (じ and ぢ are both "ji"): the
 /// quiz takes wrong choices from here when a widget's pool is tiny.

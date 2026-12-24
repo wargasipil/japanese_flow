@@ -5,18 +5,22 @@ import android.content.ComponentName
 import android.content.Context
 import android.util.Log
 
-/** The four widget kinds, by the names Flutter uses, and calls over all widgets. */
+/** The widget kinds, by the names Flutter uses, and calls over all widgets. */
 object KanaWidgets {
     const val KANA = "kana"
     const val WORD = "word"
     const val QUIZ = "quiz"
     const val PAIR = "pair"
+    const val MIRIP = "mirip"
+    const val TELL_APART = "tellApart"
 
     val providers: Map<String, Class<out BaseKanaWidget>> = linkedMapOf(
         KANA to KanaWidget::class.java,
         WORD to WordWidget::class.java,
         QUIZ to QuizWidget::class.java,
         PAIR to PairWidget::class.java,
+        MIRIP to MiripWidget::class.java,
+        TELL_APART to TellApartWidget::class.java,
     )
 
     private fun newProvider(kind: String): BaseKanaWidget? = when (kind) {
@@ -24,6 +28,8 @@ object KanaWidgets {
         WORD -> WordWidget()
         QUIZ -> QuizWidget()
         PAIR -> PairWidget()
+        MIRIP -> MiripWidget()
+        TELL_APART -> TellApartWidget()
         else -> null
     }
 

@@ -34,6 +34,9 @@ class WidgetLabels(private val context: Context, private val labels: Map<String,
             "shuffle" to R.string.widget_shuffle,
             "open" to R.string.widget_open,
             "settings" to R.string.widget_settings,
+            "miripName" to R.string.widget_mirip_name,
+            "miripSetup" to R.string.widget_mirip_setup,
+            "tellApartName" to R.string.widget_tell_apart_name,
         )
     }
 }

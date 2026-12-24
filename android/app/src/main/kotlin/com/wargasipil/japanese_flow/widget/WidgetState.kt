@@ -26,6 +26,9 @@ class WidgetState(private val store: KeyValue, val id: Int) {
     private fun key(name: String) = "w$id.$name"
 
     val kana: String? get() = store.getString(key("kana"))
+
+    /** The look-alike group shown (widgets E and F), by its id (`h11`). */
+    val group: String? get() = store.getString(key("group"))
     val revealed: Boolean get() = store.getBoolean(key("revealed"))
     val choices: List<String>
         get() = store.getString(key("choices"))?.split("|")?.filter { it.isNotEmpty() } ?: emptyList()
@@ -43,6 +46,18 @@ class WidgetState(private val store: KeyValue, val id: Int) {
 
     /** Shows [kana]: romaji hidden, a new open question with [choices]. */
     fun show(kana: String, choices: List<String>) = store.edit {
+        putString(key("kana"), kana)
+        putBoolean(key("revealed"), false)
+        putString(key("choices"), choices.joinToString("|"))
+        putInt(key("picked"), -1)
+    }
+
+    /**
+     * Shows look-alike group [group]: a new open question whose answer is
+     * [kana] and whose [choices] are the group's kana.
+     */
+    fun showGroup(group: String, kana: String, choices: List<String>) = store.edit {
+        putString(key("group"), group)
         putString(key("kana"), kana)
         putBoolean(key("revealed"), false)
         putString(key("choices"), choices.joinToString("|"))

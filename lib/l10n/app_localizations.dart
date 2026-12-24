@@ -1102,6 +1102,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look-alike in hiragana'**
   String get miripLikeHiragana;
+
+  /// No description provided for @lockStyleMirip.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike'**
+  String get lockStyleMirip;
+
+  /// The shuffle line of the lock-screen card when the style is Mirip: one card per look-alike group.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} groups in the shuffle'**
+  String lockPoolGroups(int count);
+
+  /// Small line at the bottom of a Mirip lock card, shown in capitals. script = Hiragana or Katakana.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike kana · {script}'**
+  String lockMiripFooter(String script);
+
+  /// No description provided for @widgetMiripName.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike kana'**
+  String get widgetMiripName;
+
+  /// No description provided for @widgetMiripDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One group of look-alike kana, drawn to show the difference.'**
+  String get widgetMiripDesc;
+
+  /// No description provided for @widgetTellApartName.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell apart'**
+  String get widgetTellApartName;
+
+  /// No description provided for @widgetTellApartDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz: pick the right one among look-alike kana, with a daily score.'**
+  String get widgetTellApartDesc;
+
+  /// Look-alike widgets before the app wrote their file (rare).
+  ///
+  /// In en, this message translates to:
+  /// **'Open the widget settings'**
+  String get widgetMiripSetup;
+
+  /// No description provided for @widgetMiripNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Another group'**
+  String get widgetMiripNext;
+
+  /// No description provided for @widgetMiripOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the Look-alike tab'**
+  String get widgetMiripOpen;
+
+  /// Tell-apart widget question. Written with the literal placeholder; Kotlin fills it in.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is {romaji}?'**
+  String widgetTellApartAsk(String romaji);
+
+  /// Under the big romaji in the Tell-apart widget's left block.
+  ///
+  /// In en, this message translates to:
+  /// **'which one?'**
+  String get widgetTellApartWhich;
+
+  /// No description provided for @widgetTellApartNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get widgetTellApartNext;
+
+  /// No description provided for @widgetConfigScriptsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the script(s) whose look-alike groups this widget shows.'**
+  String get widgetConfigScriptsHint;
+
+  /// No description provided for @widgetMiripPool.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} look-alike groups'**
+  String widgetMiripPool(int count);
+
+  /// On the widget setup button while the look-alike drawings are drawn (first time, or a new language).
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the pictures…'**
+  String get widgetArtPreparing;
+
+  /// The Tell-apart widget's question in the launcher's widget preview (Android string widget_tell_apart_sample).
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is ne?'**
+  String get widgetTellApartSample;
 }
 
 class _AppLocalizationsDelegate

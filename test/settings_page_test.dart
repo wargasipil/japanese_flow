@@ -122,7 +122,7 @@ void main() {
       expect(find.text(heading), findsOneWidget);
     }
     expect(_value(tester, 'lock'), 'Mati');
-    expect(_value(tester, 'widgets'), '4 jenis · terpasang 3');
+    expect(_value(tester, 'widgets'), '6 jenis · terpasang 3');
     expect(_value(tester, 'theme'), 'Sistem');
     expect(_value(tester, 'language'), 'Indonesia');
     expect(_value(tester, 'about'), 'Versi $appVersion · data goresan KanjiVG');
@@ -255,7 +255,7 @@ void main() {
       expect(find.text(title), findsOneWidget, reason: title);
     }
     expect(_value(tester, 'lock'), 'Off');
-    expect(_value(tester, 'widgets'), '4 kinds · 3 placed');
+    expect(_value(tester, 'widgets'), '6 kinds · 3 placed');
     expect(_value(tester, 'language'), 'English');
   });
 

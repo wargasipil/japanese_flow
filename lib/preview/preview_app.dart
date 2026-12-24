@@ -14,6 +14,8 @@ import '../lock/kana_words.dart';
 import '../lock/lock_card.dart';
 import '../lock/lock_channel.dart';
 import '../lock/lock_style.dart';
+import '../lock/mirip_card_text.dart';
+import '../mirip/mirip_groups.dart';
 import '../main.dart';
 import '../settings.dart';
 import '../strokes/kana_strokes.dart';
@@ -24,9 +26,11 @@ import 'mirip_preview.dart';
 /// The preview build's app: the screen comes from the URL, for headless
 /// screenshots. `?shot=write|trace|akun|menu|settings|widgets|widget-config`,
 /// `settings-TOPIC` (TOPIC: lock, widgets, theme, language, about),
-/// `lock-STYLE`, `mirip|mirip-end|mirip-play` (see [miripPreview]);
+/// `lock-STYLE` (`&group=h11` for lock-mirip), `mirip|mirip-end|mirip-play`
+/// (see [miripPreview]);
 /// `&theme=light|dark` (`&lang=id|en`; without it the language follows the
-/// browser; `&kind=kana|word|quiz|pair` for widget-config; `&page=home|
+/// browser; `&kind=kana|word|quiz|pair|mirip|tellApart` for
+/// widget-config; `&page=home|
 /// hiragana|katakana` for the app without a shot, default hiragana).
 Widget previewApp(AppSettings settings) {
   final query = Uri.base.queryParameters;
@@ -75,7 +79,11 @@ Widget previewApp(AppSettings settings) {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         localeListResolutionCallback: (preferred, _) =>
             resolveLocale(preferred),
-        home: _LockPreview(style: style, kana: query['kana'] ?? 'ka'),
+        home: _LockPreview(
+          style: style,
+          kana: query['kana'] ?? 'ka',
+          group: query['group'] ?? 'h11',
+        ),
       ),
     );
   }
@@ -150,10 +158,17 @@ List<List<Offset>> _fingerStrokes(KanaStrokes data, String kana, int count) {
 }
 
 class _LockPreview extends StatelessWidget {
-  const _LockPreview({required this.style, required this.kana});
+  const _LockPreview({
+    required this.style,
+    required this.kana,
+    required this.group,
+  });
 
   final LockStyle style;
   final String kana;
+
+  /// The Mirip style's group.
+  final String group;
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +198,14 @@ class _LockPreview extends StatelessWidget {
               ),
             LockCard(
               style: style,
-              data: LockCardData.of(pick, l, strokes: data.$1, words: data.$2),
+              data: LockCardData.of(pick, l, strokes: data.$1, words: data.$2)
+                  .withMirip(
+                    MiripCardText.of(
+                      miripById(group) ?? miripById('h11')!,
+                      l,
+                      strokes: data.$1,
+                    ),
+                  ),
             ),
           ],
         );

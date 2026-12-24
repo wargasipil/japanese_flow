@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget E "Huruf mirip" 4x2. The configure activity asks for the scripts
+     (Hiragana / Katakana / both) when the widget is added and from the
+     long-press "Setelan" (reconfigurable); the gear on the widget too. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.wargasipil.japanese_flow.WidgetConfigActivity"
+    android:description="@string/widget_mirip_desc"
+    android:initialLayout="@layout/widget_mirip"
+    android:minHeight="110dp"
+    android:minResizeHeight="110dp"
+    android:minResizeWidth="250dp"
+    android:minWidth="250dp"
+    android:previewLayout="@layout/widget_mirip"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />

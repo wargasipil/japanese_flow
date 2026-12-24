@@ -23,6 +23,9 @@ object WidgetIntents {
     const val TAB_WRITE = "write"
     const val TAB_TRACE = "trace"
 
+    /** MainActivity extra of the look-alike widgets: show this Mirip group's card instead. */
+    const val EXTRA_MIRIP = "jf_mirip"
+
     /** A broadcast to [provider] for widget [id]; the data URI keeps each one distinct. */
     fun action(
         context: Context,
@@ -80,6 +83,27 @@ object WidgetIntents {
         )
     }
 
+    /**
+     * Opens the app on look-alike [group]'s card in the Mirip tab (its
+     * first kana's sheet on an app without that tab).
+     */
+    fun openMirip(context: Context, id: Int, slot: Int, group: MiripEntry): PendingIntent {
+        val first = group.kana.first()
+        val intent = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra(EXTRA_KANA, first.kana)
+            .putExtra(EXTRA_ROMAJI, first.romaji)
+            .putExtra(EXTRA_KATAKANA, group.katakana)
+            .putExtra(EXTRA_TAB, TAB_WRITE)
+            .putExtra(EXTRA_MIRIP, group.id)
+        return PendingIntent.getActivity(
+            context,
+            id * 8 + slot,
+            intent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+    }
+
     /** [openKana] slots are 0-1; the gear's request code uses this one. */
     private const val SLOT_SETTINGS = 7
 
@@ -94,11 +118,13 @@ object WidgetIntents {
             "romaji" to (intent.getStringExtra(EXTRA_ROMAJI) ?: ""),
             "katakana" to intent.getBooleanExtra(EXTRA_KATAKANA, false),
             "tab" to (intent.getStringExtra(EXTRA_TAB) ?: TAB_WRITE),
+            "mirip" to (intent.getStringExtra(EXTRA_MIRIP) ?: ""),
         )
     }
 
     /** Forgets the link, so a rotation or a return does not open it again. */
     fun clearLink(intent: Intent?) {
         intent?.removeExtra(EXTRA_KANA)
+        intent?.removeExtra(EXTRA_MIRIP)
     }
 }
