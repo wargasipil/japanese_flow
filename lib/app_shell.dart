@@ -1,8 +1,9 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'app_bottom_bar.dart';
 import 'l10n/app_localizations.dart';
-import 'theme.dart';
+import 'section_heading.dart';
+import 'sub_pages.dart';
 
 /// A text of the app, read from the current language.
 typedef AppText = String Function(AppLocalizations l);
@@ -16,6 +17,7 @@ class MenuPage {
     required this.body,
     this.title,
     this.group,
+    this.subPages,
   });
 
   /// A stable name for [AppShell.open]; never shown.
@@ -32,6 +34,10 @@ class MenuPage {
 
   /// The menu heading above this page and the pages of the same group next to it.
   final AppText? group;
+
+  /// Pages inside this one (Pengaturan > Tema): the top bar shows their title
+  /// and a Back arrow, the bottom bar keeps showing this page.
+  final SubPages? subPages;
 }
 
 /// The app's frame, after San UI Kit's phone layout: a top bar with the page
@@ -42,6 +48,8 @@ class AppShell extends StatefulWidget {
     required this.pages,
     required this.account,
     this.startPage,
+    this.startSub,
+    this.startMenu = false,
     this.startOnAccount = false,
   });
 
@@ -50,11 +58,18 @@ class AppShell extends StatefulWidget {
 
   /// The [MenuPage.id] to open first; null opens the first page.
   final String? startPage;
+
+  /// The sub-page of [startPage] to open first (see [MenuPage.subPages]).
+  final String? startSub;
+
+  /// Opens the menu sheet at start (previews).
+  final bool startMenu;
   final bool startOnAccount;
 
-  /// Opens the menu page with this [MenuPage.id], from inside a page.
-  static void open(BuildContext context, String id) =>
-      context.findAncestorStateOfType<_AppShellState>()?._openId(id);
+  /// Opens the menu page with this [MenuPage.id] from inside a page, on its
+  /// sub-page [sub] when given (else the page itself).
+  static void open(BuildContext context, String id, {String? sub}) =>
+      context.findAncestorStateOfType<_AppShellState>()?._openId(id, sub: sub);
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -69,15 +84,42 @@ class _AppShellState extends State<AppShell> {
   };
   late bool _onAccount = widget.startOnAccount;
 
-  void _openPage(int page) => setState(() {
-    _page = page;
-    _onAccount = false;
-  });
-
-  void _openId(String id) {
-    final page = widget.pages.indexWhere((p) => p.id == id);
-    if (page >= 0) _openPage(page);
+  @override
+  void initState() {
+    super.initState();
+    if (widget.startSub case final sub?) {
+      widget.pages[_page].subPages?.show(sub);
+    }
+    if (widget.startMenu) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openMenu();
+      });
+    }
   }
+
+  SubPages? get _subPages => widget.pages[_page].subPages;
+
+  /// A page picked in the menu (or [AppShell.open]): it shows from its top,
+  /// or on [sub].
+  void _openPage(int page, {String? sub}) {
+    setState(() {
+      _page = page;
+      _onAccount = false;
+    });
+    widget.pages[page].subPages?.show(sub);
+  }
+
+  void _openId(String id, {String? sub}) {
+    final page = widget.pages.indexWhere((p) => p.id == id);
+    if (page >= 0) _openPage(page, sub: sub);
+  }
+
+  /// Back to the current page as it was (an open sub-page stays open).
+  void _leaveAccount() => setState(() => _onAccount = false);
+
+  /// The current page's bar item: from Akun back to the page as it was; on
+  /// the page, from a sub-page back to the page's top.
+  void _pageTap() => _onAccount ? _leaveAccount() : _subPages?.show(null);
 
   Future<void> _openMenu() async {
     final page = await showModalBottomSheet<int>(
@@ -93,8 +135,9 @@ class _AppShellState extends State<AppShell> {
               for (final (i, page) in widget.pages.indexed) ...[
                 if (page.group?.call(l) case final group?
                     when i == 0 || widget.pages[i - 1].group?.call(l) != group)
-                  _MenuHeading(group),
+                  SectionHeading(group),
                 ListTile(
+                  key: ValueKey('menu-${page.id}'),
                   leading: IconTheme.merge(
                     data: const IconThemeData(size: 20),
                     child: page.icon,
@@ -121,18 +164,37 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    // A sub-page opening or closing changes the top bar.
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        for (final page in widget.pages) page.subPages,
+      ]),
+      builder: (context, _) => _frame(context),
+    );
+  }
+
+  Widget _frame(BuildContext context) {
     final l = AppLocalizations.of(context);
     final page = widget.pages[_page];
+    final sub = _onAccount ? null : page.subPages?.title;
     return PopScope(
-      // Back on the Account page returns to the page it was opened from.
-      canPop: !_onAccount,
+      // Back on the Account page returns to the page it was opened from; on
+      // a sub-page, to its menu page.
+      canPop: !_onAccount && sub == null,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _openPage(_page);
+        if (didPop) return;
+        _onAccount ? _leaveAccount() : page.subPages?.back();
       },
       child: Scaffold(
         appBar: AppBar(
+          leading: sub == null
+              ? null
+              : BackButton(
+                  key: const ValueKey('sub-page-back'),
+                  onPressed: page.subPages?.back,
+                ),
           title: Text(
-            _onAccount ? l.navAccount : (page.title ?? page.label)(l),
+            _onAccount ? l.navAccount : (sub ?? page.title ?? page.label)(l),
           ),
         ),
         // All pages stay alive, so each keeps its scroll position and choices.
@@ -143,164 +205,12 @@ class _AppShellState extends State<AppShell> {
             widget.account,
           ],
         ),
-        bottomNavigationBar: _BottomBar(
+        bottomNavigationBar: AppBottomBar(
           page: page,
           onAccount: _onAccount,
-          onPageTap: () => _openPage(_page),
+          onPageTap: _pageTap,
           onMenuTap: _openMenu,
           onAccountTap: () => setState(() => _onAccount = true),
-        ),
-      ),
-    );
-  }
-}
-
-class _MenuHeading extends StatelessWidget {
-  const _MenuHeading(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      header: true,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-        child: Text(
-          label.toUpperCase(),
-          semanticsLabel: label,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.3,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BottomBar extends StatelessWidget {
-  const _BottomBar({
-    required this.page,
-    required this.onAccount,
-    required this.onPageTap,
-    required this.onMenuTap,
-    required this.onAccountTap,
-  });
-
-  final MenuPage page;
-  final bool onAccount;
-  final VoidCallback onPageTap;
-  final VoidCallback onMenuTap;
-  final VoidCallback onAccountTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    return Material(
-      color: colors.surface,
-      shape: Border(top: BorderSide(color: colors.outlineVariant)),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            children: [
-              Expanded(
-                child: Center(
-                  child: _BottomItem(
-                    icon: page.icon,
-                    label: page.label(l),
-                    selected: !onAccount,
-                    onTap: onPageTap,
-                  ),
-                ),
-              ),
-              IconButton(
-                onPressed: onMenuTap,
-                tooltip: l.menuTooltip,
-                icon: const Icon(LucideIcons.menu, size: 24),
-                style: IconButton.styleFrom(
-                  fixedSize: const Size.square(48),
-                  backgroundColor: colors.brandSolid,
-                  foregroundColor: colors.onBrandSolid,
-                  overlayColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Center(
-                  child: _BottomItem(
-                    icon: const Icon(LucideIcons.user),
-                    label: l.navAccount,
-                    selected: onAccount,
-                    onTap: onAccountTap,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BottomItem extends StatelessWidget {
-  const _BottomItem({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final Widget icon;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final color = selected ? colors.primary : colors.onSurfaceVariant;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(6),
-        child: SizedBox(
-          width: 96,
-          height: 48,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 2,
-            children: [
-              IconTheme.merge(
-                data: IconThemeData(size: 22, color: color),
-                child: icon,
-              ),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                // The bar has a fixed height, so large text stops growing here.
-                textScaler: MediaQuery.textScalerOf(context)
-                    .clamp(maxScaleFactor: 1.3),
-                style: TextStyle(
-                  color: color,
-                  fontSize: 12,
-                  height: 1.33,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

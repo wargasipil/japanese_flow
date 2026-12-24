@@ -210,5 +210,73 @@
   "widgetSettings": "Widget kana settings",
   "@widgetSettings": {
     "description": "The gear on each home-screen widget (screen readers): opens that widget's kana setup."
+  },
+  "groupApp": "App",
+  "@groupApp": {
+    "description": "Menu heading above Settings."
+  },
+  "navSettings": "Settings",
+  "settingsOutside": "Learning outside the app",
+  "@settingsOutside": {
+    "description": "Settings section: lock screen and home-screen widgets."
+  },
+  "settingsLook": "Appearance",
+  "@settingsLook": {
+    "description": "Settings section: theme and language."
+  },
+  "settingsLock": "Lock screen",
+  "@settingsLock": {
+    "description": "Settings row and page title for the lock-screen kana."
+  },
+  "settingsLockOff": "Off",
+  "settingsLockOn": "On · {style} style",
+  "@settingsLockOn": {
+    "description": "Value under the Lock screen row while it is on; style is the card style name.",
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsWidgetsValue": "{kinds} kinds · {count} placed",
+  "@settingsWidgetsValue": {
+    "description": "Value under the Home-screen widgets row: how many widget kinds there are and how many are on the home screen.",
+    "placeholders": {
+      "kinds": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAboutRow": "About Japanese Flow",
+  "settingsAboutValue": "Version {version} · stroke data KanjiVG",
+  "@settingsAboutValue": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutTitle": "About",
+  "@aboutTitle": {
+    "description": "Settings section and page title, and the card on the Account page."
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyPolicy": "Privacy policy",
+  "@privacyPolicy": {
+    "description": "Link to the privacy policy web page (opens the browser)."
+  },
+  "accountSettingsHint": "Lock screen, widgets, theme, language",
+  "@accountSettingsHint": {
+    "description": "Under the Settings row on the Account page: what is in Settings."
   }
 }

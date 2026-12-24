@@ -15,7 +15,7 @@ import 'lock_settings.dart';
 import 'lock_style_picker.dart';
 import 'lock_target_section.dart';
 
-/// Akun > "Kana di layar kunci" (Android): on/off, which kana, which card
+/// Pengaturan > Layar kunci (Android): on/off, which kana, which card
 /// style. When on, every change redraws the cards to PNGs for the Kotlin
 /// service, which shows a random one each time the screen turns off.
 class LockScreenCard extends StatefulWidget {

@@ -66,7 +66,7 @@ class LockCardData {
 }
 
 /// A lock-screen card in one [style], laid out for any size: everything
-/// scales with the height, so the Akun thumbnails and the full-screen PNG
+/// scales with the height, so the settings thumbnails and the full-screen PNG
 /// come from this same widget.
 class LockCard extends StatelessWidget {
   const LockCard({

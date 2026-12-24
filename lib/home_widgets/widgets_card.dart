@@ -12,11 +12,14 @@ import 'widget_files.dart';
 import 'widget_manual_sheet.dart';
 import 'widget_row.dart';
 
-/// Akun > Widget (Android): the four home-screen widgets with how many are
+/// Pengaturan > Widget di beranda (Android): the four home-screen widgets with how many are
 /// placed, and "Tambah ke beranda" (pick the kana, then ask the launcher to
 /// pin it).
 class WidgetsCard extends StatefulWidget {
-  const WidgetsCard({super.key});
+  const WidgetsCard({super.key, this.showTitle = true});
+
+  /// False on Pengaturan's own Widget page, whose top bar has the title.
+  final bool showTitle;
 
   @override
   State<WidgetsCard> createState() => _WidgetsCardState();
@@ -90,15 +93,17 @@ class _WidgetsCardState extends State<WidgetsCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l.widgetsTitle,
-              style: TextStyle(
-                color: colors.onSurface,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
+            if (widget.showTitle) ...[
+              Text(
+                l.widgetsTitle,
+                style: TextStyle(
+                  color: colors.onSurface,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-            const SizedBox(height: 2),
+              const SizedBox(height: 2),
+            ],
             Text(
               l.widgetsSubtitle,
               style: TextStyle(color: colors.onSurfaceVariant, fontSize: 13),

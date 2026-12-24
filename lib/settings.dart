@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'lock/lock_settings.dart';
 
-/// The language picked in Akun; [system] follows the phone.
+/// The language picked in Pengaturan > Bahasa; [system] follows the phone.
 enum AppLanguage { system, id, en }
 
 /// The theme and the language, kept across restarts.

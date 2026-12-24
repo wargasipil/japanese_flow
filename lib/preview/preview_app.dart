@@ -21,8 +21,9 @@ import '../strokes/stroke_playback.dart';
 import '../theme.dart';
 
 /// The preview build's app: the screen comes from the URL, for headless
-/// screenshots. `?shot=write|trace|akun|lock-<style>|widgets|widget-config`
-/// `&theme=light|dark` (`&lang=id|en`; without it the language follows the
+/// screenshots. `?shot=write|trace|akun|menu|settings|widgets|widget-config`,
+/// `settings-TOPIC` (TOPIC: lock, widgets, theme, language, about),
+/// `lock-STYLE`; `&theme=light|dark` (`&lang=id|en`; without it the language follows the
 /// browser; `&kind=kana|word|quiz|pair` for widget-config; `&page=home|
 /// hiragana|katakana` for the app without a shot, default hiragana).
 Widget previewApp(AppSettings settings) {
@@ -80,6 +81,18 @@ Widget previewApp(AppSettings settings) {
   if (shot == 'akun') {
     settings.lock.enabled = true;
     return MainApp(settings: settings, startOnAccount: true);
+  }
+
+  // Pengaturan: the list (`settings`), a topic page (`settings-lock|widgets|
+  // theme|language|about`), or the menu open on it (`menu`).
+  if (shot == 'settings' || shot == 'menu' || shot.startsWith('settings-')) {
+    settings.lock.enabled = true;
+    return MainApp(
+      settings: settings,
+      startPage: 'settings',
+      startSub: shot.startsWith('settings-') ? shot.substring(9) : null,
+      startMenu: shot == 'menu',
+    );
   }
 
   final navigator = GlobalKey<NavigatorState>();

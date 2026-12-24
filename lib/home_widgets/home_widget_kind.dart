@@ -42,7 +42,7 @@ enum HomeWidgetKind {
     pair => (l) => l.widgetSizePair,
   };
 
-  /// A sample for the Akun row (Japanese only).
+  /// A sample for the widget row (Japanese only).
   String get sample => switch (this) {
     kana => 'か',
     word => 'かさ',

@@ -346,4 +346,54 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get widgetSettings => 'Atur kana widget';
+
+  @override
+  String get groupApp => 'Aplikasi';
+
+  @override
+  String get navSettings => 'Pengaturan';
+
+  @override
+  String get settingsOutside => 'Belajar di luar aplikasi';
+
+  @override
+  String get settingsLook => 'Tampilan';
+
+  @override
+  String get settingsLock => 'Layar kunci';
+
+  @override
+  String get settingsLockOff => 'Mati';
+
+  @override
+  String settingsLockOn(String style) {
+    return 'Aktif · gaya $style';
+  }
+
+  @override
+  String settingsWidgetsValue(int kinds, int count) {
+    return '$kinds jenis · terpasang $count';
+  }
+
+  @override
+  String get settingsAboutRow => 'Tentang Japanese Flow';
+
+  @override
+  String settingsAboutValue(String version) {
+    return 'Versi $version · data goresan KanjiVG';
+  }
+
+  @override
+  String get aboutTitle => 'Tentang';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Versi $version';
+  }
+
+  @override
+  String get privacyPolicy => 'Kebijakan privasi';
+
+  @override
+  String get accountSettingsHint => 'Layar kunci, widget, tema, bahasa';
 }

@@ -1,13 +1,7 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'account_page.dart';
-import 'app_shell.dart';
-import 'home_page.dart';
-import 'home_widgets/kana_link_listener.dart';
+import 'app_home.dart';
 import 'home_widgets/widget_config_app.dart';
-import 'home_widgets/widget_language_sync.dart';
-import 'kana_page.dart';
 import 'l10n/app_localizations.dart';
 import 'preview/preview_app.dart';
 import 'preview/preview_mode.dart';
@@ -37,14 +31,19 @@ class MainApp extends StatelessWidget {
     required this.settings,
     this.navigatorKey,
     this.startPage,
+    this.startSub,
+    this.startMenu = false,
     this.startOnAccount = false,
   });
 
   final AppSettings settings;
   final GlobalKey<NavigatorState>? navigatorKey;
 
-  /// Where the app opens (previews): a menu page id, or the Akun page.
+  /// Where the app opens (previews, tests): a menu page id and its sub-page
+  /// (`settings` + `lock`), or the Akun page; [startMenu] opens the menu.
   final String? startPage;
+  final String? startSub;
+  final bool startMenu;
   final bool startOnAccount;
 
   @override
@@ -62,39 +61,12 @@ class MainApp extends StatelessWidget {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         localeListResolutionCallback: (preferred, _) =>
             resolveLocale(preferred),
-        // Home-screen widgets: their files follow the app's language, and
-        // a widget tap opens that kana's sheet.
-        home: WidgetLanguageSync(
-          child: KanaLinkListener(
-            child: AppShell(
-              startPage: startPage,
-              startOnAccount: startOnAccount,
-              pages: [
-                MenuPage(
-                  id: 'home',
-                  label: (l) => l.navHome,
-                  title: (l) => l.appName,
-                  icon: const Icon(LucideIcons.house),
-                  body: const HomePage(),
-                ),
-                MenuPage(
-                  id: 'hiragana',
-                  label: (l) => l.navHiragana,
-                  group: (l) => l.groupKana,
-                  icon: const KanaIcon('あ'),
-                  body: const KanaPage(),
-                ),
-                MenuPage(
-                  id: 'katakana',
-                  label: (l) => l.navKatakana,
-                  group: (l) => l.groupKana,
-                  icon: const KanaIcon('ア'),
-                  body: const KanaPage(katakana: true),
-                ),
-              ],
-              account: AccountPage(settings: settings),
-            ),
-          ),
+        home: AppHome(
+          settings: settings,
+          startPage: startPage,
+          startSub: startSub,
+          startMenu: startMenu,
+          startOnAccount: startOnAccount,
         ),
       ),
     );

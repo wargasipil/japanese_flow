@@ -8,7 +8,7 @@ import 'home_widget_kind.dart';
 
 /// Which kana one home-screen widget shows: the lock card's tick boxes
 /// (Pasangan: tables only), at least one ticked, Hiragana Dasar at first.
-/// Opens when a widget is added (launcher or Akun) and from the widget's
+/// Opens when a widget is added (launcher or Pengaturan) and from the widget's
 /// long-press settings.
 class WidgetConfigScreen extends StatefulWidget {
   const WidgetConfigScreen({

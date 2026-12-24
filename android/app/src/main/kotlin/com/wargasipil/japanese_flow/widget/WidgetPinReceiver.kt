@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 
 /**
- * Called when a widget pinned from Akun lands on the home screen: the pool
+ * Called when a widget pinned from Pengaturan lands on the home screen: the pool
  * file Flutter prepared becomes the new widget's file. (Pinned widgets do
  * not get the launcher's configure screen.)
  */

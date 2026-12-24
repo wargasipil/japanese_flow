@@ -344,7 +344,7 @@ void main() {
     });
   });
 
-  group('Akun widget card', () {
+  group('Pengaturan > Widget di beranda', () {
     Future<FakeWidgetChannel> pumpCard(
       WidgetTester tester, {
       bool canPin = true,

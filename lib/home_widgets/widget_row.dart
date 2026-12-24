@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import 'home_widget_kind.dart';
 
-/// One widget in Akun > Widget: a sample, the name and size, what it does,
+/// One widget in Pengaturan > Widget di beranda: a sample, the name and size, what it does,
 /// how many are on the home screen, and "Tambah ke beranda".
 class WidgetRow extends StatelessWidget {
   const WidgetRow({

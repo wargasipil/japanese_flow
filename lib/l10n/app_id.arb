@@ -101,5 +101,19 @@
   "widgetQuizScore": "Hari ini: {right} benar dari {total}",
   "widgetShuffle": "Kana lain",
   "widgetOpen": "Buka cara menulis",
-  "widgetSettings": "Atur kana widget"
+  "widgetSettings": "Atur kana widget",
+  "groupApp": "Aplikasi",
+  "navSettings": "Pengaturan",
+  "settingsOutside": "Belajar di luar aplikasi",
+  "settingsLook": "Tampilan",
+  "settingsLock": "Layar kunci",
+  "settingsLockOff": "Mati",
+  "settingsLockOn": "Aktif · gaya {style}",
+  "settingsWidgetsValue": "{kinds} jenis · terpasang {count}",
+  "settingsAboutRow": "Tentang Japanese Flow",
+  "settingsAboutValue": "Versi {version} · data goresan KanjiVG",
+  "aboutTitle": "Tentang",
+  "aboutVersion": "Versi {version}",
+  "privacyPolicy": "Kebijakan privasi",
+  "accountSettingsHint": "Layar kunci, widget, tema, bahasa"
 }

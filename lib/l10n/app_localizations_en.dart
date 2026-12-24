@@ -358,4 +358,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetSettings => 'Widget kana settings';
+
+  @override
+  String get groupApp => 'App';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get settingsOutside => 'Learning outside the app';
+
+  @override
+  String get settingsLook => 'Appearance';
+
+  @override
+  String get settingsLock => 'Lock screen';
+
+  @override
+  String get settingsLockOff => 'Off';
+
+  @override
+  String settingsLockOn(String style) {
+    return 'On · $style style';
+  }
+
+  @override
+  String settingsWidgetsValue(int kinds, int count) {
+    return '$kinds kinds · $count placed';
+  }
+
+  @override
+  String get settingsAboutRow => 'About Japanese Flow';
+
+  @override
+  String settingsAboutValue(String version) {
+    return 'Version $version · stroke data KanjiVG';
+  }
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get accountSettingsHint => 'Lock screen, widgets, theme, language';
 }

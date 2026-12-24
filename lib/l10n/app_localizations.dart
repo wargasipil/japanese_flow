@@ -706,6 +706,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Widget kana settings'**
   String get widgetSettings;
+
+  /// Menu heading above Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get groupApp;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// Settings section: lock screen and home-screen widgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning outside the app'**
+  String get settingsOutside;
+
+  /// Settings section: theme and language.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsLook;
+
+  /// Settings row and page title for the lock-screen kana.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen'**
+  String get settingsLock;
+
+  /// No description provided for @settingsLockOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settingsLockOff;
+
+  /// Value under the Lock screen row while it is on; style is the card style name.
+  ///
+  /// In en, this message translates to:
+  /// **'On · {style} style'**
+  String settingsLockOn(String style);
+
+  /// Value under the Home-screen widgets row: how many widget kinds there are and how many are on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{kinds} kinds · {count} placed'**
+  String settingsWidgetsValue(int kinds, int count);
+
+  /// No description provided for @settingsAboutRow.
+  ///
+  /// In en, this message translates to:
+  /// **'About Japanese Flow'**
+  String get settingsAboutRow;
+
+  /// No description provided for @settingsAboutValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · stroke data KanjiVG'**
+  String settingsAboutValue(String version);
+
+  /// Settings section and page title, and the card on the Account page.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// Link to the privacy policy web page (opens the browser).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// Under the Settings row on the Account page: what is in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock screen, widgets, theme, language'**
+  String get accountSettingsHint;
 }
 
 class _AppLocalizationsDelegate

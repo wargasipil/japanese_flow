@@ -41,8 +41,38 @@ the table.
 - UI icons are Lucide (`lucide_icons_flutter`), flat outline style. No filled or
   gradient icons, no emoji as icons. One exception: the Hiragana and Katakana
   pages use the letters あ and ア (`KanaIcon`).
-- Bottom bar (`lib/app_shell.dart`): exactly three items, current page | menu |
-  account. New pages go in the menu (`pages` in `lib/main.dart`), not in the bar.
+- Bottom bar (`lib/app_shell.dart`, `lib/app_bottom_bar.dart`): exactly three
+  items, current page | menu | account. New pages go in the menu (`pages` in
+  `lib/app_home.dart`), not in the bar. Menu groups: Beranda, "Kana"
+  (Hiragana, Katakana), "Aplikasi" (Pengaturan).
+- A menu page can have sub-pages (`MenuPage.subPages`, `lib/sub_pages.dart`):
+  the top bar shows the sub-page's title with a Back arrow, system Back and
+  the arrow return to the page, the bottom bar keeps showing the menu page.
+  Tapping the page's bar item or picking it in the menu shows its top again.
+  `AppShell.open(context, 'settings', sub: 'theme')` opens a sub-page.
+
+## Pengaturan and Akun
+
+- Every setting lives in the menu page **Pengaturan** (`lib/settings_page/`,
+  San's pick B: a short list, one page per topic). The list
+  (`SettingsList`): "Belajar di luar aplikasi" = Layar kunci ("Mati" /
+  "Aktif · gaya <style>") and Widget di beranda ("<n> jenis · terpasang <N>"),
+  both Android only; "Tampilan" = Tema and Bahasa; "Tentang" = Tentang
+  Japanese Flow ("Versi <v> · data goresan KanjiVG"). The values follow the
+  settings live. Topics are `SettingsTopic` (their names are the sub-page
+  ids); `SettingsNav` (kept by `AppHome`) says which page shows.
+- Each topic page holds the card that used to be on Akun, unchanged:
+  `LockScreenCard`, `WidgetsCard`, `ThemeCard`, `LanguageCard`, `AboutCard`.
+  All of them stay alive in an `IndexedStack` while another shows, so the
+  lock cards still redraw on a language change and a running redraw goes on
+  after Back.
+- **Akun** (San's pick a) is small: the Tentang card (`lib/about/`: name,
+  version, KanjiVG credit, "Kebijakan privasi" opening the policy in the
+  browser through `url_launcher`; no INTERNET permission needed) and a
+  "Pengaturan" row that opens the menu page. Learning progress on Akun is a
+  later feature.
+- The version shown is `appVersion` in `lib/about/app_version.dart`; raise it
+  with `version:` in pubspec.yaml (a test checks they match).
 
 ## Language
 
@@ -52,8 +82,8 @@ the table.
   widgets, except language names (shown in their own language) and Japanese.
 - The language follows the phone: English only when the phone prefers English
   to Indonesian, Indonesian for every other language (`resolveLocale` in
-  `lib/settings.dart`). Akun has a switch: Indonesia / English / Sistem. The
-  choice and the theme are kept with `shared_preferences`.
+  `lib/settings.dart`). Pengaturan > Bahasa has a switch: Indonesia / English /
+  Sistem. The choice and the theme are kept with `shared_preferences`.
 - A Japanese word inside a sentence keeps its letters together with U+2060
   WORD JOINER between them (see `pathKatakanaText`), so it never breaks across
   lines.
@@ -83,7 +113,7 @@ artifacts.
 
 - Preview build: `flutter build web --release --dart-define=JF_PREVIEW=true -o
   build/web_preview` (`lib/preview/`). The URL picks the screen:
-  `?shot=write|trace|akun|lock-<classic|strokes|pair|poster>&theme=light|dark&lang=id|en`
+  `?shot=write|trace|akun|menu|settings|settings-<lock|widgets|theme|language|about>|lock-<classic|strokes|pair|poster>&theme=light|dark&lang=id|en`
   (`&kana=kya` for a lock card). It fakes the Android side. Screenshot with
   headless chromium and a fresh `--user-data-dir` each time (the snap profile
   and Flutter's service worker otherwise serve an older build).
@@ -108,11 +138,12 @@ artifacts.
 - Stroke data: `assets/kana_strokes.json` = `{kana: [svg path d, ...]}` from
   KanjiVG (CC BY-SA 3.0, `assets/KANJIVG-LICENSE.txt`), 148 kana, 109 x 109
   box, parsed by `lib/strokes/svg_path.dart` (M/L/C/S, absolute and relative).
-  Keep the credit line "Data goresan: KanjiVG (CC BY-SA 3.0)" in Akun.
+  Keep the credit line "Data goresan: KanjiVG (CC BY-SA 3.0)" in Tentang (Akun
+  and Pengaturan > Tentang).
 
 ## Lock screen (Android only)
 
-- Akun > "Kana di layar kunci" (`lib/lock/`, hidden off Android): on/off,
+- Pengaturan > "Layar kunci" (`lib/lock/`, hidden off Android): on/off,
   tick boxes Hiragana/Katakana x Dasar 46 / Dakuten 25 / Gabungan 33 (default
   Hiragana Dasar; the last ticked box stays on), "N kana dalam acakan", and the
   card style: Klasik (default), Urutan goresan, Pasangan, Poster + kata.
@@ -195,7 +226,7 @@ artifacts.
   lock-screen kana service runs (its receiver calls `KanaWidgets.advanceAll`:
   new kana, romaji hidden, new quiz question); `updatePeriodMillis` 30 min as
   the fallback.
-- Akun > "Widget di beranda" (`WidgetsCard`): the four widgets with a sample,
+- Pengaturan > "Widget di beranda" (`WidgetsCard`): the four widgets with a sample,
   size, description, "Terpasang: N" (counted again on resume) and "Tambah ke
   beranda" -> the same setup screen -> `requestPinAppWidget`. Pinned widgets
   get no configure screen, so Flutter writes `widgets/pending/<kind>_<t>.json`
@@ -207,7 +238,7 @@ artifacts.
   `KanaLinkListener` closes open sheets and opens the kana sheet on that tab.
 - Channel `com.wargasipil.japanese_flow/widgets`: folder, refresh, counts, pin,
   initialLink, configDone, configCancel; Kotlin -> Dart: openKana. Previews:
-  `?shot=widgets` (the Akun card) and `?shot=widget-config&kind=pair`.
+  `?shot=widgets` (the Pengaturan > Widget di beranda card) and `?shot=widget-config&kind=pair`.
 - Tests: `test/home_widgets_test.dart` (pool files, setup screen, Akun card +
   pinning, deep links, language rewrite), Kotlin `widget/*Test.kt` (file
   parsing + fallback, picks, quiz choices, daily score, state per id). The

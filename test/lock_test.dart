@@ -214,23 +214,23 @@ void main() {
     });
   });
 
-  group('Akun card', () {
+  group('Pengaturan > Layar kunci', () {
     testWidgets('ticks, pool count, style choice', (tester) async {
       SharedPreferences.setMockInitialValues({'language': 'id'});
       await tester.runAsync(() => (KanaStrokes.load(), KanaWords.load()).wait);
-      // Tall enough for the whole Akun page, widgets card included.
+      // Tall enough for the whole lock-screen card.
       tester.view.physicalSize = const Size(390, 2800) * 2;
       tester.view.devicePixelRatio = 2;
       addTearDown(tester.view.reset);
       final settings = await AppSettings.load();
       await tester.pumpWidget(
-        MainApp(settings: settings, startOnAccount: true),
+        MainApp(settings: settings, startPage: 'settings', startSub: 'lock'),
       );
       await tester.pumpAndSettle();
 
+      expect(find.widgetWithText(AppBar, 'Layar kunci'), findsOneWidget);
       expect(find.text('Kana di layar kunci'), findsOneWidget);
       expect(find.text('46 kana dalam acakan'), findsOneWidget);
-      expect(find.text('Data goresan: KanjiVG (CC BY-SA 3.0)'), findsOneWidget);
 
       // The only ticked box cannot be unticked.
       final basic = find.byKey(const ValueKey('lock-group-hiragana.basic'));

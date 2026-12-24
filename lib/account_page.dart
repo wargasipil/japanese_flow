@@ -1,117 +1,38 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'home_widgets/home_widget_channel.dart';
-import 'home_widgets/widgets_card.dart';
+import 'about/about_card.dart';
+import 'app_shell.dart';
 import 'l10n/app_localizations.dart';
-import 'lock/lock_platform.dart';
-import 'lock/lock_screen_card.dart';
-import 'settings.dart';
+import 'section_heading.dart';
+import 'settings_page/settings_row.dart';
 
+/// Akun (San's pick a): Tentang and a shortcut to Pengaturan. The settings
+/// themselves live in the menu (Aplikasi > Pengaturan).
 class AccountPage extends StatelessWidget {
-  const AccountPage({super.key, required this.settings});
-
-  final AppSettings settings;
+  const AccountPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    const heading = EdgeInsets.fromLTRB(4, 12, 4, 8);
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       children: [
-        // The mockup puts the lock-screen card first (Android only).
-        if (lockScreenAvailable) ...[
-          LockScreenCard(settings: settings.lock),
-          const SizedBox(height: 12),
-        ],
-        // Home-screen widgets (Android only).
-        if (homeWidgetsAvailable) ...[
-          const WidgetsCard(),
-          const SizedBox(height: 12),
-        ],
-        _SettingCard(
-          title: l.themeTitle,
-          child: SegmentedButton<ThemeMode>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: ThemeMode.light,
-                icon: const Icon(LucideIcons.sun),
-                label: Text(l.themeLight),
-              ),
-              ButtonSegment(
-                value: ThemeMode.dark,
-                icon: const Icon(LucideIcons.moon),
-                label: Text(l.themeDark),
-              ),
-              ButtonSegment(
-                value: ThemeMode.system,
-                icon: const Icon(LucideIcons.monitor),
-                label: Text(l.themeSystem),
-              ),
-            ],
-            selected: {settings.themeMode},
-            onSelectionChanged: (modes) => settings.themeMode = modes.single,
-          ),
-        ),
+        SectionHeading(l.aboutTitle, padding: heading),
+        const AboutCard(),
         const SizedBox(height: 12),
-        _SettingCard(
-          title: l.languageTitle,
-          child: SegmentedButton<AppLanguage>(
-            showSelectedIcon: false,
-            segments: [
-              // Language names stay in their own language, so anyone can
-              // find theirs.
-              const ButtonSegment(
-                value: AppLanguage.id,
-                label: Text('Indonesia'),
-              ),
-              const ButtonSegment(
-                value: AppLanguage.en,
-                label: Text('English'),
-              ),
-              ButtonSegment(
-                value: AppLanguage.system,
-                icon: const Icon(LucideIcons.smartphone),
-                label: Text(l.languageSystem),
-              ),
-            ],
-            selected: {settings.language},
-            onSelectionChanged: (languages) =>
-                settings.language = languages.single,
-          ),
-        ),
-        const SizedBox(height: 20),
-        Text(
-          l.creditKanjiVG,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            fontSize: 12,
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: SettingsRow(
+            key: const ValueKey('account-settings'),
+            icon: LucideIcons.settings,
+            title: l.navSettings,
+            value: l.accountSettingsHint,
+            onTap: () => AppShell.open(context, 'settings'),
           ),
         ),
       ],
-    );
-  }
-}
-
-class _SettingCard extends StatelessWidget {
-  const _SettingCard({required this.title, required this.child});
-
-  final String title;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 12,
-          children: [Text(title), child],
-        ),
-      ),
     );
   }
 }
