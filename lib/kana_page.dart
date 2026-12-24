@@ -3,21 +3,74 @@ import 'package:material_ui/material_ui.dart';
 import 'kana.dart';
 import 'kana_sheet/kana_sheet.dart';
 import 'l10n/app_localizations.dart';
+import 'mirip/mirip_tab.dart';
 
 const _ja = Locale('ja');
 
-/// The hiragana or katakana tables, one at a time.
+/// The tabs of a kana page: the three tables, then Mirip (look-alikes).
+enum KanaTab {
+  basic,
+  dakuten,
+  combined,
+  mirip;
+
+  /// The tab's table; null for Mirip.
+  KanaTable? get table => switch (this) {
+    basic => KanaTable.basic,
+    dakuten => KanaTable.dakuten,
+    combined => KanaTable.combined,
+    mirip => null,
+  };
+}
+
+/// The hiragana or katakana tables, one at a time, or the look-alikes.
 class KanaPage extends StatefulWidget {
-  const KanaPage({super.key, this.katakana = false});
+  const KanaPage({
+    super.key,
+    this.katakana = false,
+    this.tab = KanaTab.basic,
+    this.scrollToEnd = false,
+  });
 
   final bool katakana;
+
+  /// The tab shown first.
+  final KanaTab tab;
+
+  /// Preview hook: scroll to the bottom once the content is there.
+  final bool scrollToEnd;
 
   @override
   State<KanaPage> createState() => _KanaPageState();
 }
 
 class _KanaPageState extends State<KanaPage> {
-  KanaTable _table = KanaTable.basic;
+  late KanaTab _tab = widget.tab;
+  final _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.scrollToEnd) _scrollToEnd(20);
+  }
+
+  /// The Mirip tab loads its stroke data first, so try for a while.
+  void _scrollToEnd(int tries) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      if (!mounted) return;
+      if (_scroll.hasClients) {
+        _scroll.jumpTo(_scroll.position.maxScrollExtent);
+      }
+      if (tries > 1) _scrollToEnd(tries - 1);
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,76 +81,81 @@ class _KanaPageState extends State<KanaPage> {
       fontSize: 12,
       fontWeight: FontWeight.w600,
     );
+    final table = _tab.table;
     return ListView(
+      controller: _scroll,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       children: [
-        SegmentedButton<KanaTable>(
+        SegmentedButton<KanaTab>(
           expandedInsets: EdgeInsets.zero,
           showSelectedIcon: false,
           segments: [
-            for (final table in KanaTable.values)
-              ButtonSegment(value: table, label: Text(_tableLabel(l, table))),
+            for (final tab in KanaTab.values)
+              ButtonSegment(value: tab, label: Text(_tabLabel(l, tab))),
           ],
-          selected: {_table},
-          onSelectionChanged: (tables) =>
-              setState(() => _table = tables.single),
+          selected: {_tab},
+          onSelectionChanged: (tabs) => setState(() => _tab = tabs.single),
         ),
         const SizedBox(height: 8),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Table(
-              columnWidths: const {0: FixedColumnWidth(30)},
-              defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-              border: TableBorder(
-                horizontalInside: BorderSide(color: colors.outlineVariant),
-              ),
-              children: [
-                TableRow(
-                  children: [
-                    const SizedBox(height: 28),
-                    for (final column in _table.columns)
-                      Text(
-                        column,
-                        textAlign: TextAlign.center,
-                        style: headStyle,
-                      ),
-                  ],
+        if (table == null)
+          MiripTab(katakana: widget.katakana)
+        else
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Table(
+                columnWidths: const {0: FixedColumnWidth(30)},
+                defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+                border: TableBorder(
+                  horizontalInside: BorderSide(color: colors.outlineVariant),
                 ),
-                for (final row in _table.rows)
+                children: [
                   TableRow(
                     children: [
-                      Text(
-                        row.label,
-                        textAlign: TextAlign.center,
-                        style: headStyle,
-                      ),
-                      for (final cell in row.cells)
-                        if (cell == null)
-                          const SizedBox()
-                        else
-                          _KanaCell(
-                            kana: widget.katakana
-                                ? toKatakana(cell.kana)
-                                : cell.kana,
-                            romaji: cell.romaji,
-                            katakana: widget.katakana,
-                          ),
+                      const SizedBox(height: 28),
+                      for (final column in table.columns)
+                        Text(
+                          column,
+                          textAlign: TextAlign.center,
+                          style: headStyle,
+                        ),
                     ],
                   ),
-              ],
+                  for (final row in table.rows)
+                    TableRow(
+                      children: [
+                        Text(
+                          row.label,
+                          textAlign: TextAlign.center,
+                          style: headStyle,
+                        ),
+                        for (final cell in row.cells)
+                          if (cell == null)
+                            const SizedBox()
+                          else
+                            _KanaCell(
+                              kana: widget.katakana
+                                  ? toKatakana(cell.kana)
+                                  : cell.kana,
+                              romaji: cell.romaji,
+                              katakana: widget.katakana,
+                            ),
+                      ],
+                    ),
+                ],
+              ),
             ),
           ),
-        ),
       ],
     );
   }
 }
 
-String _tableLabel(AppLocalizations l, KanaTable table) => switch (table) {
-  KanaTable.basic => l.kanaBasic,
-  KanaTable.dakuten => l.kanaDakuten,
-  KanaTable.combined => l.kanaCombined,
+String _tabLabel(AppLocalizations l, KanaTab tab) => switch (tab) {
+  KanaTab.basic => l.kanaBasic,
+  KanaTab.dakuten => l.kanaDakuten,
+  KanaTab.combined => l.kanaCombined,
+  KanaTab.mirip => l.kanaMirip,
 };
 
 /// One kana of the table; a tap opens its sheet (how to write it).

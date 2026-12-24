@@ -278,5 +278,162 @@
   "accountSettingsHint": "Lock screen, widgets, theme, language",
   "@accountSettingsHint": {
     "description": "Under the Settings row on the Account page: what is in Settings."
+  },
+  "kanaMirip": "Look-alike",
+  "@kanaMirip": {
+    "description": "Fourth tab of the Hiragana/Katakana pages: kana that look alike."
+  },
+  "miripHintIntro": "Look-alike kana are grouped.",
+  "@miripHintIntro": {
+    "description": "Top of the Look-alike tab, first sentence."
+  },
+  "miripHintBlue": "Blue",
+  "@miripHintBlue": {
+    "description": "Top of the Look-alike tab: the accent color word, shown bold in that color before miripHintRest."
+  },
+  "miripHintRest": "= the added or different stroke.",
+  "@miripHintRest": {
+    "description": "Follows miripHintBlue."
+  },
+  "miripKindAdded": "Added stroke",
+  "@miripKindAdded": {
+    "description": "Card label: one kana is another plus a stroke."
+  },
+  "miripKindSameBody": "Same body, different here",
+  "@miripKindSameBody": {
+    "description": "Card label: same body, the blue part differs."
+  },
+  "miripKindTurned": "Turned / mirrored",
+  "@miripKindTurned": {
+    "description": "Card label: one kana turned or mirrored is the other."
+  },
+  "miripKindDirection": "Stroke direction",
+  "@miripKindDirection": {
+    "description": "Card label: only the direction of the long stroke differs."
+  },
+  "miripPlayHint": "Tap to play",
+  "@miripPlayHint": {
+    "description": "Screen readers: tapping a Look-alike card plays its drawing."
+  },
+  "miripPartStroke": "+ slash",
+  "@miripPartStroke": {
+    "description": "Short label on the arrow between two look-alike kana: the added part."
+  },
+  "miripPartLoop": "+ loop",
+  "miripPartLine": "+ line",
+  "miripPartPost": "+ post",
+  "@miripPartPost": {
+    "description": "A vertical stroke on the left."
+  },
+  "miripPartDot": "+ dot",
+  "miripPartTop": "+ top",
+  "@miripPartTop": {
+    "description": "A line added on top."
+  },
+  "miripPartMiddle": "+ middle",
+  "@miripPartMiddle": {
+    "description": "A line added in the middle."
+  },
+  "miripPartFlat": "+ flat",
+  "@miripPartFlat": {
+    "description": "A flat line added."
+  },
+  "miripPartMirror": "mirror",
+  "@miripPartMirror": {
+    "description": "Between two kana: the second is the first mirrored."
+  },
+  "miripPartTurn": "turn",
+  "@miripPartTurn": {
+    "description": "Between two kana: the second is the first turned."
+  },
+  "miripTipH1": "お has a dot at the top right, あ doesn't.",
+  "miripTipH2": "り: the right line is much longer.",
+  "miripTipH3": "に = こ + a post on the left.",
+  "miripTipH4": "The tops differ: う a dot, ら a slanted dash.",
+  "miripTipH5": "き = さ + a flat line. ち = さ mirrored.",
+  "miripTipH6": "へ = く turned.",
+  "miripTipH7": "ほ = は + a top line. ほ = ま + a post on the left.",
+  "miripTipH8": "つ = し turned.",
+  "miripTipH9": "む is like す, plus a tail and a dot.",
+  "miripTipH10": "Same left side. Right: た a small こ, な a dot + a loop.",
+  "miripTipH11": "め = の + a slash. ぬ = め + a small loop.",
+  "miripTipH12": "Same body. The right end: ね loops, れ kicks out, わ curves.",
+  "miripTipH13": "る = ろ + a loop at the bottom.",
+  "miripTipK1": "シ ン: the long stroke goes up from the bottom. ツ ソ: down from the top.",
+  "miripTipK2": "ア: a long leg to the bottom left. マ: its end turns into the middle. ム: a corner at the bottom left + a dot.",
+  "miripTipK3": "ウ = ワ + a dot on top.",
+  "miripTipK4": "From フ: a line on top = ラ, a line in the middle = ヲ.",
+  "miripTipK5": "タ = ク + a small line inside. ケ: the flat line sticks out to the right.",
+  "miripTipK6": "ロ = コ + a post on the left. ヨ = コ + a middle line. ユ: the bottom line sticks out.",
+  "miripTipK7": "メ and ナ both start from ノ.",
+  "miripTipK8": "ハ: two separate legs. ル: the right leg hooks up. レ: one stroke.",
+  "miripTipK9": "チ: slanted top. テ: flat top.",
+  "miripTipK10": "ヌ = ス + a slash through the middle.",
+  "miripTipK11": "Same middle. オ: one leg on the left. ホ: two dots at the sides.",
+  "miripStandalone": "No look-alike ({count})",
+  "@miripStandalone": {
+    "description": "Look-alike tab section: the kana that look like no other.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "miripMarks": "Dakuten and handakuten",
+  "@miripMarks": {
+    "description": "Look-alike tab section: ba vs pa."
+  },
+  "miripMarksTip": "Two lines = b. Small circle = p.",
+  "miripSameSound": "{ji1}/{ji2} and {zu1}/{zu2} sound the same: ji and zu.",
+  "@miripSameSound": {
+    "description": "Under the dakuten card; the placeholders are the kana of the page's script.",
+    "placeholders": {
+      "ji1": {
+        "type": "String"
+      },
+      "ji2": {
+        "type": "String"
+      },
+      "zu1": {
+        "type": "String"
+      },
+      "zu2": {
+        "type": "String"
+      }
+    }
+  },
+  "miripSize": "Big and small",
+  "@miripSize": {
+    "description": "Look-alike tab section: big vs small kana (ya / small ya)."
+  },
+  "miripSmall": "small",
+  "@miripSmall": {
+    "description": "Under a small kana instead of its romaji."
+  },
+  "miripSmallTip": "Small = joins the kana before it: {pair} = kya, {word} = {wordRomaji}.",
+  "@miripSmallTip": {
+    "description": "pair and word are Japanese (letters joined by U+2060 WORD JOINER in the data).",
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      },
+      "wordRomaji": {
+        "type": "String"
+      }
+    }
+  },
+  "miripLikeKatakana": "Look-alike in katakana",
+  "@miripLikeKatakana": {
+    "description": "Look-alike tab section on the Hiragana page: hiragana that look like their katakana."
+  },
+  "miripLikeHiragana": "Look-alike in hiragana",
+  "@miripLikeHiragana": {
+    "description": "Same section on the Katakana page."
+  },
+  "@miripTipK1": {
+    "description": "The kana pairs are joined by a no-break space (U+00A0) so a pair never splits across lines."
   }
 }

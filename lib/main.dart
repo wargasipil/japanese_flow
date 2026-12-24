@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_home.dart';
 import 'home_widgets/widget_config_app.dart';
+import 'kana_page.dart';
 import 'l10n/app_localizations.dart';
 import 'preview/preview_app.dart';
 import 'preview/preview_mode.dart';
@@ -34,6 +35,8 @@ class MainApp extends StatelessWidget {
     this.startSub,
     this.startMenu = false,
     this.startOnAccount = false,
+    this.kanaTab = KanaTab.basic,
+    this.kanaAtEnd = false,
   });
 
   final AppSettings settings;
@@ -45,6 +48,10 @@ class MainApp extends StatelessWidget {
   final String? startSub;
   final bool startMenu;
   final bool startOnAccount;
+
+  /// The kana pages' first tab, and whether they start scrolled to the end.
+  final KanaTab kanaTab;
+  final bool kanaAtEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +74,8 @@ class MainApp extends StatelessWidget {
           startSub: startSub,
           startMenu: startMenu,
           startOnAccount: startOnAccount,
+          kanaTab: kanaTab,
+          kanaAtEnd: kanaAtEnd,
         ),
       ),
     );

@@ -790,6 +790,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lock screen, widgets, theme, language'**
   String get accountSettingsHint;
+
+  /// Fourth tab of the Hiragana/Katakana pages: kana that look alike.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike'**
+  String get kanaMirip;
+
+  /// Top of the Look-alike tab, first sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike kana are grouped.'**
+  String get miripHintIntro;
+
+  /// Top of the Look-alike tab: the accent color word, shown bold in that color before miripHintRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get miripHintBlue;
+
+  /// Follows miripHintBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'= the added or different stroke.'**
+  String get miripHintRest;
+
+  /// Card label: one kana is another plus a stroke.
+  ///
+  /// In en, this message translates to:
+  /// **'Added stroke'**
+  String get miripKindAdded;
+
+  /// Card label: same body, the blue part differs.
+  ///
+  /// In en, this message translates to:
+  /// **'Same body, different here'**
+  String get miripKindSameBody;
+
+  /// Card label: one kana turned or mirrored is the other.
+  ///
+  /// In en, this message translates to:
+  /// **'Turned / mirrored'**
+  String get miripKindTurned;
+
+  /// Card label: only the direction of the long stroke differs.
+  ///
+  /// In en, this message translates to:
+  /// **'Stroke direction'**
+  String get miripKindDirection;
+
+  /// Screen readers: tapping a Look-alike card plays its drawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to play'**
+  String get miripPlayHint;
+
+  /// Short label on the arrow between two look-alike kana: the added part.
+  ///
+  /// In en, this message translates to:
+  /// **'+ slash'**
+  String get miripPartStroke;
+
+  /// No description provided for @miripPartLoop.
+  ///
+  /// In en, this message translates to:
+  /// **'+ loop'**
+  String get miripPartLoop;
+
+  /// No description provided for @miripPartLine.
+  ///
+  /// In en, this message translates to:
+  /// **'+ line'**
+  String get miripPartLine;
+
+  /// A vertical stroke on the left.
+  ///
+  /// In en, this message translates to:
+  /// **'+ post'**
+  String get miripPartPost;
+
+  /// No description provided for @miripPartDot.
+  ///
+  /// In en, this message translates to:
+  /// **'+ dot'**
+  String get miripPartDot;
+
+  /// A line added on top.
+  ///
+  /// In en, this message translates to:
+  /// **'+ top'**
+  String get miripPartTop;
+
+  /// A line added in the middle.
+  ///
+  /// In en, this message translates to:
+  /// **'+ middle'**
+  String get miripPartMiddle;
+
+  /// A flat line added.
+  ///
+  /// In en, this message translates to:
+  /// **'+ flat'**
+  String get miripPartFlat;
+
+  /// Between two kana: the second is the first mirrored.
+  ///
+  /// In en, this message translates to:
+  /// **'mirror'**
+  String get miripPartMirror;
+
+  /// Between two kana: the second is the first turned.
+  ///
+  /// In en, this message translates to:
+  /// **'turn'**
+  String get miripPartTurn;
+
+  /// No description provided for @miripTipH1.
+  ///
+  /// In en, this message translates to:
+  /// **'お has a dot at the top right, あ doesn\'t.'**
+  String get miripTipH1;
+
+  /// No description provided for @miripTipH2.
+  ///
+  /// In en, this message translates to:
+  /// **'り: the right line is much longer.'**
+  String get miripTipH2;
+
+  /// No description provided for @miripTipH3.
+  ///
+  /// In en, this message translates to:
+  /// **'に = こ + a post on the left.'**
+  String get miripTipH3;
+
+  /// No description provided for @miripTipH4.
+  ///
+  /// In en, this message translates to:
+  /// **'The tops differ: う a dot, ら a slanted dash.'**
+  String get miripTipH4;
+
+  /// No description provided for @miripTipH5.
+  ///
+  /// In en, this message translates to:
+  /// **'き = さ + a flat line. ち = さ mirrored.'**
+  String get miripTipH5;
+
+  /// No description provided for @miripTipH6.
+  ///
+  /// In en, this message translates to:
+  /// **'へ = く turned.'**
+  String get miripTipH6;
+
+  /// No description provided for @miripTipH7.
+  ///
+  /// In en, this message translates to:
+  /// **'ほ = は + a top line. ほ = ま + a post on the left.'**
+  String get miripTipH7;
+
+  /// No description provided for @miripTipH8.
+  ///
+  /// In en, this message translates to:
+  /// **'つ = し turned.'**
+  String get miripTipH8;
+
+  /// No description provided for @miripTipH9.
+  ///
+  /// In en, this message translates to:
+  /// **'む is like す, plus a tail and a dot.'**
+  String get miripTipH9;
+
+  /// No description provided for @miripTipH10.
+  ///
+  /// In en, this message translates to:
+  /// **'Same left side. Right: た a small こ, な a dot + a loop.'**
+  String get miripTipH10;
+
+  /// No description provided for @miripTipH11.
+  ///
+  /// In en, this message translates to:
+  /// **'め = の + a slash. ぬ = め + a small loop.'**
+  String get miripTipH11;
+
+  /// No description provided for @miripTipH12.
+  ///
+  /// In en, this message translates to:
+  /// **'Same body. The right end: ね loops, れ kicks out, わ curves.'**
+  String get miripTipH12;
+
+  /// No description provided for @miripTipH13.
+  ///
+  /// In en, this message translates to:
+  /// **'る = ろ + a loop at the bottom.'**
+  String get miripTipH13;
+
+  /// The kana pairs are joined by a no-break space (U+00A0) so a pair never splits across lines.
+  ///
+  /// In en, this message translates to:
+  /// **'シ ン: the long stroke goes up from the bottom. ツ ソ: down from the top.'**
+  String get miripTipK1;
+
+  /// No description provided for @miripTipK2.
+  ///
+  /// In en, this message translates to:
+  /// **'ア: a long leg to the bottom left. マ: its end turns into the middle. ム: a corner at the bottom left + a dot.'**
+  String get miripTipK2;
+
+  /// No description provided for @miripTipK3.
+  ///
+  /// In en, this message translates to:
+  /// **'ウ = ワ + a dot on top.'**
+  String get miripTipK3;
+
+  /// No description provided for @miripTipK4.
+  ///
+  /// In en, this message translates to:
+  /// **'From フ: a line on top = ラ, a line in the middle = ヲ.'**
+  String get miripTipK4;
+
+  /// No description provided for @miripTipK5.
+  ///
+  /// In en, this message translates to:
+  /// **'タ = ク + a small line inside. ケ: the flat line sticks out to the right.'**
+  String get miripTipK5;
+
+  /// No description provided for @miripTipK6.
+  ///
+  /// In en, this message translates to:
+  /// **'ロ = コ + a post on the left. ヨ = コ + a middle line. ユ: the bottom line sticks out.'**
+  String get miripTipK6;
+
+  /// No description provided for @miripTipK7.
+  ///
+  /// In en, this message translates to:
+  /// **'メ and ナ both start from ノ.'**
+  String get miripTipK7;
+
+  /// No description provided for @miripTipK8.
+  ///
+  /// In en, this message translates to:
+  /// **'ハ: two separate legs. ル: the right leg hooks up. レ: one stroke.'**
+  String get miripTipK8;
+
+  /// No description provided for @miripTipK9.
+  ///
+  /// In en, this message translates to:
+  /// **'チ: slanted top. テ: flat top.'**
+  String get miripTipK9;
+
+  /// No description provided for @miripTipK10.
+  ///
+  /// In en, this message translates to:
+  /// **'ヌ = ス + a slash through the middle.'**
+  String get miripTipK10;
+
+  /// No description provided for @miripTipK11.
+  ///
+  /// In en, this message translates to:
+  /// **'Same middle. オ: one leg on the left. ホ: two dots at the sides.'**
+  String get miripTipK11;
+
+  /// Look-alike tab section: the kana that look like no other.
+  ///
+  /// In en, this message translates to:
+  /// **'No look-alike ({count})'**
+  String miripStandalone(int count);
+
+  /// Look-alike tab section: ba vs pa.
+  ///
+  /// In en, this message translates to:
+  /// **'Dakuten and handakuten'**
+  String get miripMarks;
+
+  /// No description provided for @miripMarksTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Two lines = b. Small circle = p.'**
+  String get miripMarksTip;
+
+  /// Under the dakuten card; the placeholders are the kana of the page's script.
+  ///
+  /// In en, this message translates to:
+  /// **'{ji1}/{ji2} and {zu1}/{zu2} sound the same: ji and zu.'**
+  String miripSameSound(String ji1, String ji2, String zu1, String zu2);
+
+  /// Look-alike tab section: big vs small kana (ya / small ya).
+  ///
+  /// In en, this message translates to:
+  /// **'Big and small'**
+  String get miripSize;
+
+  /// Under a small kana instead of its romaji.
+  ///
+  /// In en, this message translates to:
+  /// **'small'**
+  String get miripSmall;
+
+  /// pair and word are Japanese (letters joined by U+2060 WORD JOINER in the data).
+  ///
+  /// In en, this message translates to:
+  /// **'Small = joins the kana before it: {pair} = kya, {word} = {wordRomaji}.'**
+  String miripSmallTip(String pair, String word, String wordRomaji);
+
+  /// Look-alike tab section on the Hiragana page: hiragana that look like their katakana.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike in katakana'**
+  String get miripLikeKatakana;
+
+  /// Same section on the Katakana page.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike in hiragana'**
+  String get miripLikeHiragana;
 }
 
 class _AppLocalizationsDelegate

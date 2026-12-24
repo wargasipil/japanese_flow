@@ -19,11 +19,13 @@ import '../settings.dart';
 import '../strokes/kana_strokes.dart';
 import '../strokes/stroke_playback.dart';
 import '../theme.dart';
+import 'mirip_preview.dart';
 
 /// The preview build's app: the screen comes from the URL, for headless
 /// screenshots. `?shot=write|trace|akun|menu|settings|widgets|widget-config`,
 /// `settings-TOPIC` (TOPIC: lock, widgets, theme, language, about),
-/// `lock-STYLE`; `&theme=light|dark` (`&lang=id|en`; without it the language follows the
+/// `lock-STYLE`, `mirip|mirip-end|mirip-play` (see [miripPreview]);
+/// `&theme=light|dark` (`&lang=id|en`; without it the language follows the
 /// browser; `&kind=kana|word|quiz|pair` for widget-config; `&page=home|
 /// hiragana|katakana` for the app without a shot, default hiragana).
 Widget previewApp(AppSettings settings) {
@@ -94,6 +96,8 @@ Widget previewApp(AppSettings settings) {
       startMenu: shot == 'menu',
     );
   }
+
+  if (miripPreview(shot, query, settings) case final app?) return app;
 
   final navigator = GlobalKey<NavigatorState>();
   if (shot == 'write' || shot == 'trace') {

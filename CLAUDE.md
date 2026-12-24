@@ -113,8 +113,9 @@ artifacts.
 
 - Preview build: `flutter build web --release --dart-define=JF_PREVIEW=true -o
   build/web_preview` (`lib/preview/`). The URL picks the screen:
-  `?shot=write|trace|akun|menu|settings|settings-<lock|widgets|theme|language|about>|lock-<classic|strokes|pair|poster>&theme=light|dark&lang=id|en`
-  (`&kana=kya` for a lock card). It fakes the Android side. Screenshot with
+  `?shot=write|trace|akun|menu|settings|settings-<lock|widgets|theme|language|about>|lock-<classic|strokes|pair|poster>|mirip|mirip-end|mirip-play&theme=light|dark&lang=id|en`
+  (`&kana=kya` for a lock card; `&page=hiragana|katakana` and `&at=0.75`
+  for the Mirip shots, `lib/preview/mirip_preview.dart`). It fakes the Android side. Screenshot with
   headless chromium and a fresh `--user-data-dir` each time (the snap profile
   and Flutter's service worker otherwise serve an older build).
 - Lock cards as the phone makes them: `flutter test
@@ -140,6 +141,50 @@ artifacts.
   box, parsed by `lib/strokes/svg_path.dart` (M/L/C/S, absolute and relative).
   Keep the credit line "Data goresan: KanjiVG (CC BY-SA 3.0)" in Tentang (Akun
   and Pengaturan > Tentang).
+
+## Mirip (look-alike kana)
+
+- The 4th tab of the Hiragana and Katakana pages (`KanaTab.mirip` in
+  `lib/kana_page.dart`, label "Mirip" / "Look-alike"), after the approved
+  mockup (San's pick B). Code in `lib/mirip/`, made to be reused (lock-screen
+  style, widgets):
+  - Data: `mirip_groups.dart` (exports the model `mirip_group.dart` and the
+    lists `mirip_hiragana.dart`, `mirip_katakana.dart`; `miripOf(katakana:)`,
+    `miripCross`, the `MiripTexts` labels). A `MiripScript` = the groups,
+    the 15 kana without a look-alike, the dakuten card, big/small pairs and
+    the cross-script look-alikes.
+  - Drawing: `MiripPainter` (one kana from the KanjiVG strokes; `MiripMark`
+    = stroke index from 0 in writing order + `from` fraction (0 = whole
+    stroke) + `arrow` head at its end, drawn in `primary` = brand.fg; the
+    rest in `onSurface`). `MiripKanaView` = one kana + romaji (+ the turn
+    ghost), `MiripLinkView` = arrow/turn/mirror icon + word, `MiripCard` =
+    a whole group, `MiripTab` = the tab.
+  - Animation: `MiripTimeline` turns a group into steps for the existing
+    `StrokePlayback` (900 ms per step): every kana's body stroke by stroke,
+    then the accent parts (one by one along the chain for "Tambah goresan",
+    all kana together otherwise), then each turn (the kana on the left,
+    in accent, rotates/flips into the one on the right and fades into it).
+    Tapping a card plays it; tapping a kana opens its sheet.
+- Kinds (`MiripKind`, the card label): `added` Tambah goresan (a chain with
+  arrow links "+ coret"), `sameBody` Badan sama, beda di sini, `turned`
+  Diputar / dicermin (`MiripLink(angle:, flip:)`: rotate clockwise, then
+  mirror left-right), `direction` Arah goresan (marks with `arrow: true`).
+  A card can have two kinds (き ← さ → ち).
+- Add a group: a `MiripGroup` in the script's list with its kinds, rows of
+  `MiripKana(kana, [MiripMark(...)])` and `MiripLink(MiripPart.x)` (a link
+  always between two kana; `left: true` when the base is on the right), and
+  a tip: new ARB keys `miripTip...` in both files (Indonesian first). Find
+  the stroke index on a KanjiVG sheet (render the strokes numbered and
+  look; do not guess), then run `flutter test test/mirip_test.dart`: every
+  basic kana exactly once per script (groups + standalone = 46), every mark
+  on a real stroke, dakuten marks = the strokes after the plain kana. Then
+  look at it: `flutter test tool/render_mirip_test.dart
+  --dart-define=OUT=<dir>` draws the whole tab (light/dark, id/en, both
+  scripts, mid-animation frames) with Noto Sans CJK.
+- The Lucide font in this package draws `flipVertical2` as the left|right
+  mirror (two triangles at a vertical dashed line): that one is the mirror
+  link's icon.
+- Small kana (ゃ, っ, ッ) are text only: っ/ッ are not in the stroke data.
 
 ## Lock screen (Android only)
 

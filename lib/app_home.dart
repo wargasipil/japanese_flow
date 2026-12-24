@@ -22,6 +22,8 @@ class AppHome extends StatefulWidget {
     this.startSub,
     this.startMenu = false,
     this.startOnAccount = false,
+    this.kanaTab = KanaTab.basic,
+    this.kanaAtEnd = false,
   });
 
   final AppSettings settings;
@@ -29,6 +31,11 @@ class AppHome extends StatefulWidget {
   final String? startSub;
   final bool startMenu;
   final bool startOnAccount;
+
+  /// The kana pages' first tab, and whether they start scrolled to the end
+  /// (previews).
+  final KanaTab kanaTab;
+  final bool kanaAtEnd;
 
   @override
   State<AppHome> createState() => _AppHomeState();
@@ -67,14 +74,21 @@ class _AppHomeState extends State<AppHome> {
               label: (l) => l.navHiragana,
               group: (l) => l.groupKana,
               icon: const KanaIcon('あ'),
-              body: const KanaPage(),
+              body: KanaPage(
+                tab: widget.kanaTab,
+                scrollToEnd: widget.kanaAtEnd,
+              ),
             ),
             MenuPage(
               id: 'katakana',
               label: (l) => l.navKatakana,
               group: (l) => l.groupKana,
               icon: const KanaIcon('ア'),
-              body: const KanaPage(katakana: true),
+              body: KanaPage(
+                katakana: true,
+                tab: widget.kanaTab,
+                scrollToEnd: widget.kanaAtEnd,
+              ),
             ),
             MenuPage(
               id: 'settings',

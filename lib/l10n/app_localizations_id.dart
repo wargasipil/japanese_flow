@@ -396,4 +396,173 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get accountSettingsHint => 'Layar kunci, widget, tema, bahasa';
+
+  @override
+  String get kanaMirip => 'Mirip';
+
+  @override
+  String get miripHintIntro => 'Huruf mirip dikelompokkan.';
+
+  @override
+  String get miripHintBlue => 'Biru';
+
+  @override
+  String get miripHintRest => '= goresan yang ditambah atau yang berbeda.';
+
+  @override
+  String get miripKindAdded => 'Tambah goresan';
+
+  @override
+  String get miripKindSameBody => 'Badan sama, beda di sini';
+
+  @override
+  String get miripKindTurned => 'Diputar / dicermin';
+
+  @override
+  String get miripKindDirection => 'Arah goresan';
+
+  @override
+  String get miripPlayHint => 'Ketuk untuk memutar';
+
+  @override
+  String get miripPartStroke => '+ coret';
+
+  @override
+  String get miripPartLoop => '+ ikal';
+
+  @override
+  String get miripPartLine => '+ garis';
+
+  @override
+  String get miripPartPost => '+ tiang';
+
+  @override
+  String get miripPartDot => '+ titik';
+
+  @override
+  String get miripPartTop => '+ atas';
+
+  @override
+  String get miripPartMiddle => '+ tengah';
+
+  @override
+  String get miripPartFlat => '+ datar';
+
+  @override
+  String get miripPartMirror => 'cermin';
+
+  @override
+  String get miripPartTurn => 'putar';
+
+  @override
+  String get miripTipH1 => 'お punya titik di kanan atas, あ tidak.';
+
+  @override
+  String get miripTipH2 => 'り: garis kanan jauh lebih panjang.';
+
+  @override
+  String get miripTipH3 => 'に = こ + tiang kiri.';
+
+  @override
+  String get miripTipH4 => 'Atasnya beda: う titik, ら garis miring.';
+
+  @override
+  String get miripTipH5 => 'き = さ + garis datar. ち = さ dibalik.';
+
+  @override
+  String get miripTipH6 => 'へ = く diputar.';
+
+  @override
+  String get miripTipH7 => 'ほ = は + garis atas. ほ = ま + tiang kiri.';
+
+  @override
+  String get miripTipH8 => 'つ = し diputar.';
+
+  @override
+  String get miripTipH9 => 'む seperti す, ditambah ekor dan titik.';
+
+  @override
+  String get miripTipH10 => 'Kiri sama. Kanan: た こ kecil, な titik + ikal.';
+
+  @override
+  String get miripTipH11 => 'め = の + coret. ぬ = め + ikal kecil.';
+
+  @override
+  String get miripTipH12 =>
+      'Badannya sama. Ujung kanan: ね ikal, れ keluar, わ melengkung.';
+
+  @override
+  String get miripTipH13 => 'る = ろ + ikal di bawah.';
+
+  @override
+  String get miripTipK1 =>
+      'シ ン: goresan panjang naik dari bawah. ツ ソ: turun dari atas.';
+
+  @override
+  String get miripTipK2 =>
+      'ア: kaki panjang ke kiri bawah. マ: ujungnya masuk ke tengah. ム: sudut di kiri bawah + titik.';
+
+  @override
+  String get miripTipK3 => 'ウ = ワ + titik di atas.';
+
+  @override
+  String get miripTipK4 => 'Dari フ: garis di atas = ラ, garis di tengah = ヲ.';
+
+  @override
+  String get miripTipK5 =>
+      'タ = ク + garis kecil di dalam. ケ: garis datar keluar ke kanan.';
+
+  @override
+  String get miripTipK6 =>
+      'ロ = コ + tiang kiri. ヨ = コ + garis tengah. ユ: garis bawah keluar.';
+
+  @override
+  String get miripTipK7 => 'メ dan ナ sama-sama dari ノ.';
+
+  @override
+  String get miripTipK8 =>
+      'ハ: dua kaki terpisah. ル: kaki kanan berkait. レ: satu goresan.';
+
+  @override
+  String get miripTipK9 => 'チ: atas miring. テ: atas datar.';
+
+  @override
+  String get miripTipK10 => 'ヌ = ス + coret di tengah.';
+
+  @override
+  String get miripTipK11 =>
+      'Tengahnya sama. オ: satu kaki kiri. ホ: dua titik di samping.';
+
+  @override
+  String miripStandalone(int count) {
+    return 'Tanpa kembaran ($count)';
+  }
+
+  @override
+  String get miripMarks => 'Dakuten dan handakuten';
+
+  @override
+  String get miripMarksTip => 'Dua garis = b. Lingkaran kecil = p.';
+
+  @override
+  String miripSameSound(String ji1, String ji2, String zu1, String zu2) {
+    return '$ji1/$ji2 dan $zu1/$zu2 bunyinya sama: ji dan zu.';
+  }
+
+  @override
+  String get miripSize => 'Besar dan kecil';
+
+  @override
+  String get miripSmall => 'kecil';
+
+  @override
+  String miripSmallTip(String pair, String word, String wordRomaji) {
+    return 'Kecil = menempel ke huruf sebelumnya: $pair = kya, $word = $wordRomaji.';
+  }
+
+  @override
+  String get miripLikeKatakana => 'Mirip katakana';
+
+  @override
+  String get miripLikeHiragana => 'Mirip hiragana';
 }

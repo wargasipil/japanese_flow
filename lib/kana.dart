@@ -71,3 +71,17 @@ class KanaRow {
 /// In Unicode every katakana sits 0x60 after its hiragana.
 String toKatakana(String hiragana) =>
     String.fromCharCodes(hiragana.codeUnits.map((c) => c + 0x60));
+
+/// The romaji of a hiragana or katakana of the tables; null for any other
+/// text (small kana).
+String? romajiOf(String kana) =>
+    _romaji[String.fromCharCodes(
+      kana.codeUnits.map((c) => c >= 0x30A1 && c <= 0x30F6 ? c - 0x60 : c),
+    )];
+
+final _romaji = {
+  for (final table in KanaTable.values)
+    for (final row in table.rows)
+      for (final cell in row.cells)
+        if (cell != null) cell.kana: cell.romaji,
+};

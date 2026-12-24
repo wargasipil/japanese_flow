@@ -408,4 +408,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountSettingsHint => 'Lock screen, widgets, theme, language';
+
+  @override
+  String get kanaMirip => 'Look-alike';
+
+  @override
+  String get miripHintIntro => 'Look-alike kana are grouped.';
+
+  @override
+  String get miripHintBlue => 'Blue';
+
+  @override
+  String get miripHintRest => '= the added or different stroke.';
+
+  @override
+  String get miripKindAdded => 'Added stroke';
+
+  @override
+  String get miripKindSameBody => 'Same body, different here';
+
+  @override
+  String get miripKindTurned => 'Turned / mirrored';
+
+  @override
+  String get miripKindDirection => 'Stroke direction';
+
+  @override
+  String get miripPlayHint => 'Tap to play';
+
+  @override
+  String get miripPartStroke => '+ slash';
+
+  @override
+  String get miripPartLoop => '+ loop';
+
+  @override
+  String get miripPartLine => '+ line';
+
+  @override
+  String get miripPartPost => '+ post';
+
+  @override
+  String get miripPartDot => '+ dot';
+
+  @override
+  String get miripPartTop => '+ top';
+
+  @override
+  String get miripPartMiddle => '+ middle';
+
+  @override
+  String get miripPartFlat => '+ flat';
+
+  @override
+  String get miripPartMirror => 'mirror';
+
+  @override
+  String get miripPartTurn => 'turn';
+
+  @override
+  String get miripTipH1 => 'お has a dot at the top right, あ doesn\'t.';
+
+  @override
+  String get miripTipH2 => 'り: the right line is much longer.';
+
+  @override
+  String get miripTipH3 => 'に = こ + a post on the left.';
+
+  @override
+  String get miripTipH4 => 'The tops differ: う a dot, ら a slanted dash.';
+
+  @override
+  String get miripTipH5 => 'き = さ + a flat line. ち = さ mirrored.';
+
+  @override
+  String get miripTipH6 => 'へ = く turned.';
+
+  @override
+  String get miripTipH7 => 'ほ = は + a top line. ほ = ま + a post on the left.';
+
+  @override
+  String get miripTipH8 => 'つ = し turned.';
+
+  @override
+  String get miripTipH9 => 'む is like す, plus a tail and a dot.';
+
+  @override
+  String get miripTipH10 =>
+      'Same left side. Right: た a small こ, な a dot + a loop.';
+
+  @override
+  String get miripTipH11 => 'め = の + a slash. ぬ = め + a small loop.';
+
+  @override
+  String get miripTipH12 =>
+      'Same body. The right end: ね loops, れ kicks out, わ curves.';
+
+  @override
+  String get miripTipH13 => 'る = ろ + a loop at the bottom.';
+
+  @override
+  String get miripTipK1 =>
+      'シ ン: the long stroke goes up from the bottom. ツ ソ: down from the top.';
+
+  @override
+  String get miripTipK2 =>
+      'ア: a long leg to the bottom left. マ: its end turns into the middle. ム: a corner at the bottom left + a dot.';
+
+  @override
+  String get miripTipK3 => 'ウ = ワ + a dot on top.';
+
+  @override
+  String get miripTipK4 =>
+      'From フ: a line on top = ラ, a line in the middle = ヲ.';
+
+  @override
+  String get miripTipK5 =>
+      'タ = ク + a small line inside. ケ: the flat line sticks out to the right.';
+
+  @override
+  String get miripTipK6 =>
+      'ロ = コ + a post on the left. ヨ = コ + a middle line. ユ: the bottom line sticks out.';
+
+  @override
+  String get miripTipK7 => 'メ and ナ both start from ノ.';
+
+  @override
+  String get miripTipK8 =>
+      'ハ: two separate legs. ル: the right leg hooks up. レ: one stroke.';
+
+  @override
+  String get miripTipK9 => 'チ: slanted top. テ: flat top.';
+
+  @override
+  String get miripTipK10 => 'ヌ = ス + a slash through the middle.';
+
+  @override
+  String get miripTipK11 =>
+      'Same middle. オ: one leg on the left. ホ: two dots at the sides.';
+
+  @override
+  String miripStandalone(int count) {
+    return 'No look-alike ($count)';
+  }
+
+  @override
+  String get miripMarks => 'Dakuten and handakuten';
+
+  @override
+  String get miripMarksTip => 'Two lines = b. Small circle = p.';
+
+  @override
+  String miripSameSound(String ji1, String ji2, String zu1, String zu2) {
+    return '$ji1/$ji2 and $zu1/$zu2 sound the same: ji and zu.';
+  }
+
+  @override
+  String get miripSize => 'Big and small';
+
+  @override
+  String get miripSmall => 'small';
+
+  @override
+  String miripSmallTip(String pair, String word, String wordRomaji) {
+    return 'Small = joins the kana before it: $pair = kya, $word = $wordRomaji.';
+  }
+
+  @override
+  String get miripLikeKatakana => 'Look-alike in katakana';
+
+  @override
+  String get miripLikeHiragana => 'Look-alike in hiragana';
 }
