@@ -808,6 +808,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get n5TopicKeterangan => 'Adverbs & others';
 
   @override
+  String get n5TopicHubungan => 'People & relationships';
+
+  @override
+  String get n5TopicPerasaan => 'Feelings';
+
+  @override
+  String get n5TopicKomunikasi => 'Communication & plans';
+
+  @override
+  String get n5TopicHarian => 'Daily life';
+
+  @override
+  String get n5TopicKendaraan => 'Vehicles & traffic';
+
+  @override
+  String get n5TopicWisata => 'Travel & holidays';
+
+  @override
+  String get n5TopicOlahraga => 'Hobbies & sports';
+
+  @override
+  String get n5TopicDunia => 'World & news';
+
+  @override
+  String get n5TopicMasalah => 'Trouble & mishaps';
+
+  @override
   String get n5Start => 'Start studying';
 
   @override

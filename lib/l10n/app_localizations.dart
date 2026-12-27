@@ -1505,6 +1505,60 @@ abstract class AppLocalizations {
   /// **'Adverbs & others'**
   String get n5TopicKeterangan;
 
+  /// N4 topic: 彼女, 先輩, 結婚, デート.
+  ///
+  /// In en, this message translates to:
+  /// **'People & relationships'**
+  String get n5TopicHubungan;
+
+  /// N4 topic: 嬉しい, 悲しい, 心配.
+  ///
+  /// In en, this message translates to:
+  /// **'Feelings'**
+  String get n5TopicPerasaan;
+
+  /// N4 topic: 相談, 約束, 予定, 贈り物.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication & plans'**
+  String get n5TopicKomunikasi;
+
+  /// N4 topic: from morning to night (起きる, ごみ, 洗濯).
+  ///
+  /// In en, this message translates to:
+  /// **'Daily life'**
+  String get n5TopicHarian;
+
+  /// N4 topic: 新幹線, 事故, 信号.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles & traffic'**
+  String get n5TopicKendaraan;
+
+  /// N4 topic: 旅館, 予約, お正月.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel & holidays'**
+  String get n5TopicWisata;
+
+  /// N4 topic: 漫画, 試合, 選手.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies & sports'**
+  String get n5TopicOlahraga;
+
+  /// N4 topic: 経済, 政治, 情報, 放送.
+  ///
+  /// In en, this message translates to:
+  /// **'World & news'**
+  String get n5TopicDunia;
+
+  /// N4 topic: 壊れる, 泥棒, 忘れ物.
+  ///
+  /// In en, this message translates to:
+  /// **'Trouble & mishaps'**
+  String get n5TopicMasalah;
+
   /// The solid button of the N5 page.
   ///
   /// In en, this message translates to:

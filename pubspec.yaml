@@ -2,7 +2,7 @@ name: japanese_flow
 description: "Japanese Flow: learn Hiragana and Katakana."
 publish_to: 'none'
 # name+code: raise the +code by one for EVERY upload to Google Play.
-version: 1.2.0+6
+version: 1.3.0+7
 
 environment:
   sdk: ^3.14.3
@@ -38,3 +38,5 @@ flutter:
     # letters no easier level has (tool/n5/build_n5.py deck --level <l>).
     - assets/n5/deck.json
     - assets/n5/strokes.json
+    - assets/n4/deck.json
+    - assets/n4/strokes.json

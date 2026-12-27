@@ -44,7 +44,7 @@ the table.
 - Bottom bar (`lib/app_shell.dart`, `lib/app_bottom_bar.dart`): exactly three
   items, current page | menu | account. New pages go in the menu (`pages` in
   `lib/app_home.dart`), not in the bar. Menu groups: Beranda, "Kana"
-  (Hiragana, Katakana), "Kosakata" (N5 Flashcard, then N4, N3), "Aplikasi" (Pengaturan).
+  (Hiragana, Katakana), "Kosakata" (N5 Flashcard, N4 Flashcard, then N3), "Aplikasi" (Pengaturan).
   `MenuPage.badge` puts a small tag after a label ("Baru").
 - A menu page can have sub-pages (`MenuPage.subPages`, `lib/sub_pages.dart`):
   the top bar shows the sub-page's title with a Back arrow, system Back and
@@ -598,3 +598,61 @@ kana, kanji, romaji, meaning_id, example}]}`). Built in three cards: JTL5
   pronoun/expression; counters by their counter (時/分/日 -> waktu, 個/台/
   人/歳/階 -> angka); hand choices in `_TOPIC_LISTS`. 1.1's topic ids
   kegiatan and lainnya are gone (a saved one = Semua).
+
+### N4 (1.3.0, `tool/n5/jtc_level.py --level n4`)
+
+- **JTC data only** (San: "N4 and N3 decks = JTC data only, deduplicated"):
+  `tool/n5/jtc_level.py` builds any JTC-only level from
+  `tool/n5/sources/<level>_dictionary.json` and the level's settings file
+  `tool/n5/<level>_config.py` (topics, theme mapping, hand moves, JTC
+  fixes, hand English, phrase romaji) -> `tool/n5/<level>_words.tsv` +
+  `<level>_report.md`; then `build_n5.py deck --level <level>` (its
+  `level_topics` reads `<level>_config.TOPICS`). N3 (JTL3) adds
+  `n3_config.py` and runs the same two commands.
+- Rules (same as the N5 merge): `jtc.clean_entry`, a trailing する/な
+  dropped when JMdict knows the short word (訪問する -> 訪問; `KEEP_FORM`
+  keeps 大きな/小さな), romaji generated from the kana (`ROMAJI` for
+  phrases, particles を = o, は = wa), English = `EN` by hand or JMdict's
+  first sense (lookup kanji + kana, then a JMdict spelling holding the JTC
+  spelling's kanji: せんたく機 -> 洗濯機, then the kana), shown in kana when
+  JMdict says "usually written in kana". JTC's own repeats (whole themes
+  are listed twice) are one card; a different meaning is joined with "; ".
+- Examples: about a third of the N4 list uses a second format, the
+  sentence with readings in brackets (相手(あいて)) + a line break + the
+  translation: `example_of` turns it into the N5 format and drops the
+  readings (the card shows the sentence like the N5 ones).
+- JTC fixes (`FIX` by row order): 名詞 -> 名刺 (kartu nama), 味か薄い ->
+  味が薄い, お茶入れる -> お茶を入れる, しめ切 -> 締め切り, るす留守 -> 留守,
+  知らせ (not しらせる), 離婚します -> 離婚, 110番 (kana ひゃくとおばん),
+  しっかりとする/はっきりとする -> しっかり/はっきり, じゃま (no "juga: する");
+  `ID_FIX`: 人口 "jumlah penduduk" (JTC had "pintu masuk").
+- Result: 1076 JTC rows -> **913 cards** (163 repeats dropped), 910 with an
+  example (国際結婚, 国際電話, 日本中 have none), 0 without English (69
+  written by hand: phrases, and where JMdict's first entry is another word:
+  おじ "grandfather", やかん "night", はる "spring"), 225 also in the N5
+  deck (JTC lists them for N4 too; kept, N4 has its own progress). Strokes:
+  `assets/n4/strokes.json` = 238 kanji no easier level has.
+- **23 N4 topics** in chip order (JTC theme -> topic): keluarga (Keluarga),
+  hubungan Orang & hubungan (Pacaran/Hubungan + people words: 先輩, 大人,
+  女性...), perasaan Perasaan, komunikasi Komunikasi & janji (Komunikasi +
+  Janji), tubuh (Badan + Penyakit), makanan (Masakan＆Makanan), rumah
+  (Rumah + Ruangan), harian Kegiatan sehari-hari (Dari waktu pagi hingga
+  malam), tempat (Tempat), kendaraan Kendaraan & lalu lintas (Kendaraan +
+  Mengemudi), wisata Wisata & liburan (Wisata), belanja (Berbelanja),
+  sekolah (Sekolah + Kampus + Belajar), pekerjaan (Pekerjaan), olahraga
+  Hobi & olahraga (Hobi + Olahraga), pakaian (Fashion), alam (Cuaca +
+  Alam), dunia Dunia & berita (Dunia + Berita), masalah Masalah & kejadian
+  (Masalah), waktu (Waktu), then the word types kataKerja, kataSifat,
+  keterangan (Adverbia + Konjugasi; Penampilan/Tampilan goes by word
+  type). Shared ids keep their N5 label. Words that don't belong to their
+  theme's situation (立つ in Rumah, 食べる in Penyakit, 赤ちゃん in Mengemudi)
+  move by hand (`MOVE`) to another situation or their word type.
+- App: `JlptLevel.shipped = [n5, n4]`, menu item "N4 Flashcard" (page id
+  `n4`), progress `n4_progress.json`, topic `n4_topic`, "Baru" `n4_seen`.
+  Tests: `test/n4_deck_test.dart` (deck integrity, topics, fixes, examples,
+  strokes), `test/n4_page_test.dart` (menu -> N4 with its count, an N4
+  session with the example in id/en and its own progress, an N4-only
+  kanji's sheet). Renders: `flutter test tool/render_n5_test.dart
+  --dart-define=OUT=<dir> --dart-define=JTL4_ONLY=true` (n4_deck,
+  n4_deck_topics, n4_back, n4_back_parts, n4_back_juga, n4_back_long,
+  n4_sheet_kanji).

@@ -19,6 +19,10 @@ Steps:
   python3 tool/n5/merge_n5.py --src ~/jfn5_data
       -> tool/n5/n5_words.tsv: our 690 words + the JTC N5 list (1.2.0,
          see its docstring and tool/n5/n5_merge_report.md).
+  python3 tool/n5/jtc_level.py --level n4 --src ~/jfn5_data
+      -> tool/n5/n4_words.tsv: the JTC N4 list only (1.3.0; topics, fixes
+         and hand English in tool/n5/n4_config.py, see
+         tool/n5/n4_report.md).
   python3 tool/n5/build_n5.py deck --level n5 --src ~/jfn5_data
       -> assets/<level>/deck.json (from tool/n5/<level>_words.tsv) +
          assets/<level>/strokes.json (KanjiVG strokes of every kanji and
@@ -305,7 +309,11 @@ def level_topics(level):
     if level == 'n5':
         from merge_n5 import TOPICS as n5_topics
         return n5_topics
-    raise SystemExit(f'no topic list for {level} yet')
+    try:
+        cfg = __import__(f'{level}_config')
+    except ImportError:
+        raise SystemExit(f'no topic list for {level} yet')
+    return cfg.TOPICS
 
 
 def read_words(level):

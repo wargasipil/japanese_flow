@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:japanese_flow/main.dart';
 import 'package:japanese_flow/n5/char_strokes.dart';
+import 'package:japanese_flow/n5/jlpt_level.dart';
 import 'package:japanese_flow/n5/n5_controller.dart';
 import 'package:japanese_flow/n5/n5_deck.dart';
 import 'package:japanese_flow/n5/n5_progress.dart';
@@ -27,11 +28,12 @@ class FakeVoice implements N5Voice {
   }
 }
 
-/// The app on the N5 page (or the menu), on a 390 x 844 phone. In list
-/// order the deck starts with ああ; topic Kata kerja starts with 会う / あう.
-/// Sessions run in Urutan daftar (list order) so they are predictable;
-/// `order: null` leaves the choice unset (Acak semua). [progress] is the
-/// saved progress JSON to start with.
+/// The app on the N5 page (or the menu, or [level]'s page), on a 390 x 844
+/// phone. In list order the deck starts with ああ; topic Kata kerja starts
+/// with 会う / あう. Sessions run in Urutan daftar (list order) so they are
+/// predictable; `order: null` leaves the choice unset (Acak semua).
+/// [progress] is the saved N5 progress JSON to start with; [n4Store] holds
+/// N4's.
 Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   WidgetTester tester, {
   String language = 'id',
@@ -40,6 +42,8 @@ Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   bool voiceInstalled = true,
   String? order = 'notYetFirst',
   String? progress,
+  JlptLevel level = JlptLevel.n5,
+  MemoryN5Store? n4Store,
 }) async {
   SharedPreferences.setMockInitialValues({
     'language': language,
@@ -47,7 +51,9 @@ Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
     ...prefs,
   });
   await tester.runAsync(() async {
-    await N5Deck.load();
+    for (final l in JlptLevel.shipped) {
+      await N5Deck.load(null, l);
+    }
     await CharStrokes.load();
   });
   tester.view.physicalSize = const Size(390, 844) * 3;
@@ -59,10 +65,11 @@ Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   await tester.pumpWidget(
     MainApp(
       settings: settings,
-      startPage: menu ? null : 'n5',
+      startPage: menu ? null : level.name,
       startMenu: menu,
       n5Services: N5Services(
         store: store,
+        stores: {JlptLevel.n4: n4Store ?? MemoryN5Store()},
         voice: voice,
         clock: () => DateTime(2027, 1, 10, 9),
       ),
@@ -81,12 +88,14 @@ String frontText(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const ValueKey('n5-front-text'))).data!;
 
 void main() {
-  testWidgets('the menu has N5 Flashcard under Kosakata, marked Baru', (
+  testWidgets('the menu has N5 and N4 Flashcard under Kosakata, marked Baru', (
     tester,
   ) async {
     await openN5(tester, menu: true);
     expect(find.text('KOSAKATA'), findsOneWidget);
-    expect(find.text('Baru'), findsOneWidget);
+    expect(find.text('N5 Flashcard'), findsOneWidget);
+    expect(find.text('N4 Flashcard'), findsOneWidget);
+    expect(find.text('Baru'), findsNWidgets(2));
     await tapKey(tester, 'menu-n5');
     expect(find.widgetWithText(AppBar, 'N5 Flashcard'), findsOneWidget);
     expect(find.byKey(const ValueKey('n5-progress')), findsOneWidget);

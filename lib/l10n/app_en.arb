@@ -711,6 +711,42 @@
   "@n5TopicKeterangan": {
     "description": "Topic: とても, もう, そして, でも."
   },
+  "n5TopicHubungan": "People & relationships",
+  "@n5TopicHubungan": {
+    "description": "N4 topic: 彼女, 先輩, 結婚, デート."
+  },
+  "n5TopicPerasaan": "Feelings",
+  "@n5TopicPerasaan": {
+    "description": "N4 topic: 嬉しい, 悲しい, 心配."
+  },
+  "n5TopicKomunikasi": "Communication & plans",
+  "@n5TopicKomunikasi": {
+    "description": "N4 topic: 相談, 約束, 予定, 贈り物."
+  },
+  "n5TopicHarian": "Daily life",
+  "@n5TopicHarian": {
+    "description": "N4 topic: from morning to night (起きる, ごみ, 洗濯)."
+  },
+  "n5TopicKendaraan": "Vehicles & traffic",
+  "@n5TopicKendaraan": {
+    "description": "N4 topic: 新幹線, 事故, 信号."
+  },
+  "n5TopicWisata": "Travel & holidays",
+  "@n5TopicWisata": {
+    "description": "N4 topic: 旅館, 予約, お正月."
+  },
+  "n5TopicOlahraga": "Hobbies & sports",
+  "@n5TopicOlahraga": {
+    "description": "N4 topic: 漫画, 試合, 選手."
+  },
+  "n5TopicDunia": "World & news",
+  "@n5TopicDunia": {
+    "description": "N4 topic: 経済, 政治, 情報, 放送."
+  },
+  "n5TopicMasalah": "Trouble & mishaps",
+  "@n5TopicMasalah": {
+    "description": "N4 topic: 壊れる, 泥棒, 忘れ物."
+  },
   "n5Start": "Start studying",
   "@n5Start": {
     "description": "The solid button of the N5 page."

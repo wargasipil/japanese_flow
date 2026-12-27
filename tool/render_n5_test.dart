@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:japanese_flow/app_home.dart';
 import 'package:japanese_flow/l10n/app_localizations.dart';
 import 'package:japanese_flow/n5/char_strokes.dart';
+import 'package:japanese_flow/n5/jlpt_level.dart';
 import 'package:japanese_flow/n5/n5_controller.dart';
 import 'package:japanese_flow/n5/n5_deck.dart';
 import 'package:japanese_flow/n5/n5_progress.dart';
@@ -68,6 +69,8 @@ void main() {
     const out = String.fromEnvironment('OUT', defaultValue: '/tmp');
     // --dart-define=JTL5_ONLY=true: only the menu, deck and card backs.
     const jtl5Only = bool.fromEnvironment('JTL5_ONLY');
+    // --dart-define=JTL4_ONLY=true: only the menu and the N4 screens.
+    const jtl4Only = bool.fromEnvironment('JTL4_ONLY');
     await tester.runAsync(() async {
       // Ahem: text styles without a family (the app bar title).
       for (final family in [
@@ -92,10 +95,13 @@ void main() {
         'MaterialIcons',
       )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
       await N5Deck.load();
+      await N5Deck.load(null, JlptLevel.n4);
       await CharStrokes.load();
     });
     final deck = N5Deck.loaded!;
+    final n4Deck = N5Deck.loadedOf(JlptLevel.n4)!;
     N5Word word(String w) => deck.words.firstWhere((x) => x.word == w);
+    N5Word n4Word(String w) => n4Deck.words.firstWhere((x) => x.word == w);
     WidgetsApp.debugAllowBannerOverride = false;
     // flutter test draws elevation as a black outline; real shadows here
     // (the ⋯ menu, the dialog, the message). Set back before the end.
@@ -131,7 +137,11 @@ void main() {
             AppSettings settings,
           })
         >
-        app({Map<String, Object> prefs = const {}, bool menu = false}) async {
+        app({
+          Map<String, Object> prefs = const {},
+          bool menu = false,
+          JlptLevel level = JlptLevel.n5,
+        }) async {
           // A tool run by `flutter test`: the mock preferences are fine here.
           // ignore: invalid_use_of_visible_for_testing_member
           SharedPreferences.setMockInitialValues({
@@ -142,6 +152,7 @@ void main() {
           final settings = await AppSettings.load();
           final services = N5Services(
             store: MemoryN5Store(_seed(deck)),
+            stores: {JlptLevel.n4: MemoryN5Store(_seed(n4Deck))},
             voice: _Silent(),
             clock: () => _now,
           );
@@ -162,7 +173,7 @@ void main() {
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 home: AppHome(
                   settings: settings,
-                  startPage: menu ? null : 'n5',
+                  startPage: menu ? null : level.name,
                   startMenu: menu,
                   n5Services: services,
                 ),
@@ -170,7 +181,11 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          final c = N5Controller(settings: settings.n5, services: services);
+          final c = N5Controller(
+            settings: settings.n5,
+            services: services,
+            level: level,
+          );
           await tester.runAsync(() => c.load(rootBundle));
           return (nav: nav, c: c, settings: settings);
         }
@@ -179,16 +194,15 @@ void main() {
           N5Word w, {
           Map<String, Object> prefs = const {},
           bool flipped = false,
+          JlptLevel level = JlptLevel.n5,
         }) async {
-          final a = await app(prefs: prefs);
+          final a = await app(prefs: prefs, level: level);
+          final words = level == JlptLevel.n4 ? n4Deck.words : deck.words;
           a.nav.currentState!.push(
             MaterialPageRoute<void>(
               builder: (_) => N5StudyPage(
                 controller: a.c,
-                session: N5Session([
-                  w,
-                  ...deck.words.where((x) => x != w).take(23),
-                ]),
+                session: N5Session([w, ...words.where((x) => x != w).take(23)]),
                 flipped: flipped,
               ),
             ),
@@ -198,6 +212,41 @@ void main() {
 
         await app(menu: true);
         await shot('n5_menu_$tag');
+
+        // N4 (1.3.0): its deck page, its 23 topics, card backs.
+        await app(level: JlptLevel.n4);
+        await shot('n4_deck_$tag');
+        await tester.ensureVisible(find.byKey(const ValueKey('n5-topic-more')));
+        await tester.tap(find.byKey(const ValueKey('n5-topic-more')));
+        await tester.pumpAndSettle();
+        await tester.drag(
+          find.byKey(const ValueKey('n5-page')),
+          const Offset(0, -300),
+        );
+        await tester.pumpAndSettle();
+        await shot('n4_deck_topics_$tag');
+        await study(n4Word('諦める'), flipped: true, level: JlptLevel.n4);
+        await shot('n4_back_$tag');
+        await study(n4Word('今度'), flipped: true, level: JlptLevel.n4);
+        await shot('n4_back_parts_$tag');
+        await study(n4Word('硬い'), flipped: true, level: JlptLevel.n4);
+        await shot('n4_back_juga_$tag');
+        final n4Longest = n4Deck.words.reduce(
+          (a, b) =>
+              (a.example ?? '').length + (a.exampleId ?? '').length >=
+                  (b.example ?? '').length + (b.exampleId ?? '').length
+              ? a
+              : b,
+        );
+        await study(n4Longest, flipped: true, level: JlptLevel.n4);
+        await shot('n4_back_long_$tag');
+        await study(n4Word('諦める'), flipped: true, level: JlptLevel.n4);
+        await tester.tap(find.byKey(const ValueKey('n5-kanji-0')));
+        for (var i = 0; i < 42; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        await shot('n4_sheet_kanji_$tag');
+        if (jtl4Only) continue;
 
         await app();
         await shot('n5_deck_$tag');
