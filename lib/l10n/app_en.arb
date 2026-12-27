@@ -747,6 +747,18 @@
   "@n5TopicMasalah": {
     "description": "N4 topic: 壊れる, 泥棒, 忘れ物."
   },
+  "n5TopicKepribadian": "Personality & looks",
+  "@n5TopicKepribadian": {
+    "description": "N3 topic: 素直, 派手, 印象, 第一印象."
+  },
+  "n5TopicKarier": "Job hunting",
+  "@n5TopicKarier": {
+    "description": "N3 topic: 面接, 履歴書, 応募, 正社員."
+  },
+  "n5TopicKomputer": "Computers & internet",
+  "@n5TopicKomputer": {
+    "description": "N3 topic: 保存, 削除, 添付, ダウンロード."
+  },
   "n5Start": "Start studying",
   "@n5Start": {
     "description": "The solid button of the N5 page."

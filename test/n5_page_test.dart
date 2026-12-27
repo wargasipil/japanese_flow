@@ -32,8 +32,8 @@ class FakeVoice implements N5Voice {
 /// phone. In list order the deck starts with ああ; topic Kata kerja starts
 /// with 会う / あう. Sessions run in Urutan daftar (list order) so they are
 /// predictable; `order: null` leaves the choice unset (Acak semua).
-/// [progress] is the saved N5 progress JSON to start with; [n4Store] holds
-/// N4's.
+/// [progress] is the saved N5 progress JSON to start with; [n4Store] and
+/// [n3Store] hold N4's and N3's.
 Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   WidgetTester tester, {
   String language = 'id',
@@ -44,6 +44,7 @@ Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   String? progress,
   JlptLevel level = JlptLevel.n5,
   MemoryN5Store? n4Store,
+  MemoryN5Store? n3Store,
 }) async {
   SharedPreferences.setMockInitialValues({
     'language': language,
@@ -69,7 +70,10 @@ Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
       startMenu: menu,
       n5Services: N5Services(
         store: store,
-        stores: {JlptLevel.n4: n4Store ?? MemoryN5Store()},
+        stores: {
+          JlptLevel.n4: n4Store ?? MemoryN5Store(),
+          JlptLevel.n3: n3Store ?? MemoryN5Store(),
+        },
         voice: voice,
         clock: () => DateTime(2027, 1, 10, 9),
       ),
@@ -88,23 +92,25 @@ String frontText(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const ValueKey('n5-front-text'))).data!;
 
 void main() {
-  testWidgets('the menu has N5 and N4 Flashcard under Kosakata, marked Baru', (
-    tester,
-  ) async {
-    await openN5(tester, menu: true);
-    expect(find.text('KOSAKATA'), findsOneWidget);
-    expect(find.text('N5 Flashcard'), findsOneWidget);
-    expect(find.text('N4 Flashcard'), findsOneWidget);
-    expect(find.text('Baru'), findsNWidgets(2));
-    await tapKey(tester, 'menu-n5');
-    expect(find.widgetWithText(AppBar, 'N5 Flashcard'), findsOneWidget);
-    expect(find.byKey(const ValueKey('n5-progress')), findsOneWidget);
-    expect(find.text('Mulai belajar'), findsOneWidget);
-    expect(
-      find.text('0 / ${N5Deck.loaded!.words.length} hafal'),
-      findsOneWidget,
-    );
-  });
+  testWidgets(
+    'the menu has N5, N4 and N3 Flashcard under Kosakata, marked Baru',
+    (tester) async {
+      await openN5(tester, menu: true);
+      expect(find.text('KOSAKATA'), findsOneWidget);
+      expect(find.text('N5 Flashcard'), findsOneWidget);
+      expect(find.text('N4 Flashcard'), findsOneWidget);
+      expect(find.text('N3 Flashcard'), findsOneWidget);
+      expect(find.text('Baru'), findsNWidgets(3));
+      await tapKey(tester, 'menu-n5');
+      expect(find.widgetWithText(AppBar, 'N5 Flashcard'), findsOneWidget);
+      expect(find.byKey(const ValueKey('n5-progress')), findsOneWidget);
+      expect(find.text('Mulai belajar'), findsOneWidget);
+      expect(
+        find.text('0 / ${N5Deck.loaded!.words.length} hafal'),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('the deck page: progress, defaults, topics with counts', (
     tester,

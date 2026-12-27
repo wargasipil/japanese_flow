@@ -1559,6 +1559,24 @@ abstract class AppLocalizations {
   /// **'Trouble & mishaps'**
   String get n5TopicMasalah;
 
+  /// N3 topic: 素直, 派手, 印象, 第一印象.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality & looks'**
+  String get n5TopicKepribadian;
+
+  /// N3 topic: 面接, 履歴書, 応募, 正社員.
+  ///
+  /// In en, this message translates to:
+  /// **'Job hunting'**
+  String get n5TopicKarier;
+
+  /// N3 topic: 保存, 削除, 添付, ダウンロード.
+  ///
+  /// In en, this message translates to:
+  /// **'Computers & internet'**
+  String get n5TopicKomputer;
+
   /// The solid button of the N5 page.
   ///
   /// In en, this message translates to:

@@ -44,7 +44,7 @@ the table.
 - Bottom bar (`lib/app_shell.dart`, `lib/app_bottom_bar.dart`): exactly three
   items, current page | menu | account. New pages go in the menu (`pages` in
   `lib/app_home.dart`), not in the bar. Menu groups: Beranda, "Kana"
-  (Hiragana, Katakana), "Kosakata" (N5 Flashcard, N4 Flashcard, then N3), "Aplikasi" (Pengaturan).
+  (Hiragana, Katakana), "Kosakata" (N5 Flashcard, N4 Flashcard, N3 Flashcard), "Aplikasi" (Pengaturan).
   `MenuPage.badge` puts a small tag after a label ("Baru").
 - A menu page can have sub-pages (`MenuPage.subPages`, `lib/sub_pages.dart`):
   the top bar shows the sub-page's title with a Back arrow, system Back and
@@ -607,8 +607,8 @@ kana, kanji, romaji, meaning_id, example}]}`). Built in three cards: JTL5
   `tool/n5/<level>_config.py` (topics, theme mapping, hand moves, JTC
   fixes, hand English, phrase romaji) -> `tool/n5/<level>_words.tsv` +
   `<level>_report.md`; then `build_n5.py deck --level <level>` (its
-  `level_topics` reads `<level>_config.TOPICS`). N3 (JTL3) adds
-  `n3_config.py` and runs the same two commands.
+  `level_topics` reads `<level>_config.TOPICS`). N3 adds
+  `n3_config.py` and runs the same two commands (see "N3" below).
 - Rules (same as the N5 merge): `jtc.clean_entry`, a trailing する/な
   dropped when JMdict knows the short word (訪問する -> 訪問; `KEEP_FORM`
   keeps 大きな/小さな), romaji generated from the kana (`ROMAJI` for
@@ -647,7 +647,7 @@ kana, kanji, romaji, meaning_id, example}]}`). Built in three cards: JTL5
   type). Shared ids keep their N5 label. Words that don't belong to their
   theme's situation (立つ in Rumah, 食べる in Penyakit, 赤ちゃん in Mengemudi)
   move by hand (`MOVE`) to another situation or their word type.
-- App: `JlptLevel.shipped = [n5, n4]`, menu item "N4 Flashcard" (page id
+- App: `JlptLevel.shipped` gained n4, menu item "N4 Flashcard" (page id
   `n4`), progress `n4_progress.json`, topic `n4_topic`, "Baru" `n4_seen`.
   Tests: `test/n4_deck_test.dart` (deck integrity, topics, fixes, examples,
   strokes), `test/n4_page_test.dart` (menu -> N4 with its count, an N4
@@ -656,3 +656,56 @@ kana, kanji, romaji, meaning_id, example}]}`). Built in three cards: JTL5
   --dart-define=OUT=<dir> --dart-define=JTL4_ONLY=true` (n4_deck,
   n4_deck_topics, n4_back, n4_back_parts, n4_back_juga, n4_back_long,
   n4_sheet_kanji).
+
+### N3 (1.4.0, `tool/n5/jtc_level.py --level n3`)
+
+- JTC data only, built like N4: `tool/n5/n3_config.py` + the same two
+  commands (`jtc_level.py --level n3`, then `build_n5.py deck --level
+  n3`). `example_of` also takes N3's third example format: the sentence, a
+  line break, then the translation IN brackets (about half of N3).
+- JTC fixes (`FIX` by row order): kana typos (れんない -> れんあい 恋愛,
+  こどつみ -> こづつみ, ておくる -> みおくる 見送る, じゅっけんせい, ずうずうし,
+  るすでんわ for 留守番電話, うらかえす, いっかいはらい), kana fields with kanji
+  (あて名, 建つ, JR（ジェイアール）, ミーテｲング, 一人ひとり), 指しあげる ->
+  差し上げる, 見方する -> 味方する (kept with する, `KEEP_FORM`), and the
+  ～とする / ～な forms -> the word (うとうと, すっきり, にっこり, 生き生き,
+  ぼんやり, たっぷり, しっかり, だんだん, けち, カウンセリング). `ID_FIX`: 明日
+  "besok", full-width 、 in meanings, °C. `EX_FIX`: sentence typos
+  (起こる -> 怒る, 降られて -> 振られて, 名詞 -> 名刺, 彼女の卒業して, 根は);
+  `XI_FIX`: 18 sentences of the Komunikasi theme that JTC left without a
+  translation (Indonesian written by us).
+- Result: 1439 JTC rows -> **1377 cards** (62 repeats dropped), every card
+  with an example and its Indonesian, 0 without English (68 written by
+  hand: phrases, and where JMdict's first entry is another word: おい
+  "hey" -> nephew, ほこり "pride" -> dust, かび, ほうき, あわ, もてる,
+  オーバー, 上がる "to get nervous"), 51 also in the N5 deck (kept).
+  Strokes: `assets/n3/strokes.json` = 308 kanji no easier level has.
+- **24 N3 topics** in chip order (JTC theme -> topic). N3's themes are
+  looser than N4's, so more words move by hand (`MOVE`): keluarga
+  (Keluarga), hubungan Orang & hubungan (Komunikasi = love and friendship
+  + Karakter = a person's profile), kepribadian **Kepribadian &
+  penampilan** (new: Kepribadian + Citra Seseorang), perasaan (Perasaan +
+  feelings from Kepribadian), tubuh (Tanda dan Gejala + Rumah Sakit's
+  medical words + Hobi dan Tubuh's body words), makanan (Memasak + Alat
+  Masak + Kebiasaan, which is eating), rumah (Rumah + Pekerjaan Rumah),
+  tempat Kota & tempat (Kota + Kegiatan, which is town and post),
+  kendaraan (Kereta Cepat Jepang + Bus), wisata (Wisata + Liburan),
+  olahraga Hobi & olahraga (Hobi dan Tubuh + Wisata's sport words),
+  belanja (Berbelanja + Uang dan Bank), sekolah (Sekolah & Belajar +
+  Universitas Jepang), karier **Mencari kerja** (new: Usaha / Upaya =
+  interviews, CV, internships), pekerjaan (Pekerjaan + Perusahaan),
+  komputer **Komputer & internet** (new: the computer and e-mail words of
+  Pekerjaan), pakaian (Fashion + Desain), alam (Cuaca + Rumah Sakit's
+  nature words: 火山, 岩, 太陽), dunia (Media Massa + Masyarakat + Data),
+  masalah (Peristiwa + Masalah), waktu (Waktu), then kataKerja, kataSifat,
+  keterangan (adverbs and abstract nouns from every theme).
+- App: `JlptLevel.shipped = [n5, n4, n3]`, menu item "N3 Flashcard" (page
+  id `n3`), progress `n3_progress.json`, topic `n3_topic`, "Baru"
+  `n3_seen`; new `N5Topic` ids kepribadian, karier, komputer (ARB
+  `n5TopicKepribadian/Karier/Komputer`). Tests: `test/n3_deck_test.dart`,
+  `test/n3_page_test.dart` (menu -> N3 with its count, a session on 曖昧
+  with the example in id/en writing only N3's store and `n3_seen`, the
+  N3-only kanji 曖's 17-stroke sheet). Renders: `flutter test
+  tool/render_n5_test.dart --dart-define=OUT=<dir>
+  --dart-define=JTL3_ONLY=true` (n5_menu, n3_deck, n3_deck_topics, n3_back,
+  n3_back_karier, n3_back_juga, n3_back_long, n3_sheet_kanji).

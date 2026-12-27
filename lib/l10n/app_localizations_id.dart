@@ -814,6 +814,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get n5TopicMasalah => 'Masalah & kejadian';
 
   @override
+  String get n5TopicKepribadian => 'Kepribadian & penampilan';
+
+  @override
+  String get n5TopicKarier => 'Mencari kerja';
+
+  @override
+  String get n5TopicKomputer => 'Komputer & internet';
+
+  @override
   String get n5Start => 'Mulai belajar';
 
   @override

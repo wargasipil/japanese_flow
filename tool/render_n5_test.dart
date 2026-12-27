@@ -71,6 +71,8 @@ void main() {
     const jtl5Only = bool.fromEnvironment('JTL5_ONLY');
     // --dart-define=JTL4_ONLY=true: only the menu and the N4 screens.
     const jtl4Only = bool.fromEnvironment('JTL4_ONLY');
+    // --dart-define=JTL3_ONLY=true: only the menu and the N3 screens.
+    const jtl3Only = bool.fromEnvironment('JTL3_ONLY');
     await tester.runAsync(() async {
       // Ahem: text styles without a family (the app bar title).
       for (final family in [
@@ -96,12 +98,15 @@ void main() {
       )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
       await N5Deck.load();
       await N5Deck.load(null, JlptLevel.n4);
+      await N5Deck.load(null, JlptLevel.n3);
       await CharStrokes.load();
     });
     final deck = N5Deck.loaded!;
     final n4Deck = N5Deck.loadedOf(JlptLevel.n4)!;
     N5Word word(String w) => deck.words.firstWhere((x) => x.word == w);
     N5Word n4Word(String w) => n4Deck.words.firstWhere((x) => x.word == w);
+    final n3Deck = N5Deck.loadedOf(JlptLevel.n3)!;
+    N5Word n3Word(String w) => n3Deck.words.firstWhere((x) => x.word == w);
     WidgetsApp.debugAllowBannerOverride = false;
     // flutter test draws elevation as a black outline; real shadows here
     // (the ⋯ menu, the dialog, the message). Set back before the end.
@@ -152,7 +157,10 @@ void main() {
           final settings = await AppSettings.load();
           final services = N5Services(
             store: MemoryN5Store(_seed(deck)),
-            stores: {JlptLevel.n4: MemoryN5Store(_seed(n4Deck))},
+            stores: {
+              JlptLevel.n4: MemoryN5Store(_seed(n4Deck)),
+              JlptLevel.n3: MemoryN5Store(_seed(n3Deck)),
+            },
             voice: _Silent(),
             clock: () => _now,
           );
@@ -197,7 +205,11 @@ void main() {
           JlptLevel level = JlptLevel.n5,
         }) async {
           final a = await app(prefs: prefs, level: level);
-          final words = level == JlptLevel.n4 ? n4Deck.words : deck.words;
+          final words = switch (level) {
+            JlptLevel.n4 => n4Deck.words,
+            JlptLevel.n3 => n3Deck.words,
+            JlptLevel.n5 => deck.words,
+          };
           a.nav.currentState!.push(
             MaterialPageRoute<void>(
               builder: (_) => N5StudyPage(
@@ -212,6 +224,41 @@ void main() {
 
         await app(menu: true);
         await shot('n5_menu_$tag');
+
+        // N3 (1.4.0): its deck page, its 24 topics, card backs.
+        await app(level: JlptLevel.n3);
+        await shot('n3_deck_$tag');
+        await tester.ensureVisible(find.byKey(const ValueKey('n5-topic-more')));
+        await tester.tap(find.byKey(const ValueKey('n5-topic-more')));
+        await tester.pumpAndSettle();
+        await tester.drag(
+          find.byKey(const ValueKey('n5-page')),
+          const Offset(0, -300),
+        );
+        await tester.pumpAndSettle();
+        await shot('n3_deck_topics_$tag');
+        await study(n3Word('曖昧'), flipped: true, level: JlptLevel.n3);
+        await shot('n3_back_$tag');
+        await study(n3Word('面接'), flipped: true, level: JlptLevel.n3);
+        await shot('n3_back_karier_$tag');
+        await study(n3Word('測る'), flipped: true, level: JlptLevel.n3);
+        await shot('n3_back_juga_$tag');
+        final n3Longest = n3Deck.words.reduce(
+          (a, b) =>
+              (a.example ?? '').length + (a.exampleId ?? '').length >=
+                  (b.example ?? '').length + (b.exampleId ?? '').length
+              ? a
+              : b,
+        );
+        await study(n3Longest, flipped: true, level: JlptLevel.n3);
+        await shot('n3_back_long_$tag');
+        await study(n3Word('曖昧'), flipped: true, level: JlptLevel.n3);
+        await tester.tap(find.byKey(const ValueKey('n5-kanji-0')));
+        for (var i = 0; i < 42; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        await shot('n3_sheet_kanji_$tag');
+        if (jtl3Only) continue;
 
         // N4 (1.3.0): its deck page, its 23 topics, card backs.
         await app(level: JlptLevel.n4);

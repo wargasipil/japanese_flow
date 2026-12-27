@@ -85,12 +85,17 @@ def example_of(example):
     """(japanese, indonesian) of a JTC example. Two formats: the N5 one,
     "<sentence>（<translation>）", and about a third of the N4 list,
     "<sentence with readings: 相手(あいて)>", a line break, then the
-    translation. Readings in brackets are dropped (the card shows the
+    translation (in brackets or not: N3 has both). Readings in brackets
+    are dropped (the card shows the
     sentence like the N5 ones; tapping the letters teaches them)."""
     e = (example or '').strip()
     if NL in e:
         ja, idn = e.split(NL, 1)
-        e = f'{ja.strip()}（{idn.strip()}）'
+        idn = idn.strip()
+        # N3: the translation on its own line keeps its brackets.
+        if idn[:1] in '（(' and idn[-1:] in '）)':
+            idn = idn[1:-1].strip()
+        e = f'{ja.strip()}（{idn}）'
     e = _FURIGANA.sub(r'\1', e)
     x, xi = split_example(e)
     return x, xi.rstrip('（( ')

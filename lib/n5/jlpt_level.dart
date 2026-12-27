@@ -10,7 +10,7 @@ enum JlptLevel {
 
   /// The levels in the menu, easiest first: their decks are built into
   /// `assets/<name>/` (`tool/n5/build_n5.py deck --level <name>`).
-  static const shipped = [n5, n4];
+  static const shipped = [n5, n4, n3];
 
   /// The deck: `{level, topics, words}`.
   String get deckAsset => 'assets/$name/deck.json';

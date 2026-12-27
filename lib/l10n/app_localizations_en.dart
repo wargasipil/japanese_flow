@@ -835,6 +835,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get n5TopicMasalah => 'Trouble & mishaps';
 
   @override
+  String get n5TopicKepribadian => 'Personality & looks';
+
+  @override
+  String get n5TopicKarier => 'Job hunting';
+
+  @override
+  String get n5TopicKomputer => 'Computers & internet';
+
+  @override
   String get n5Start => 'Start studying';
 
   @override

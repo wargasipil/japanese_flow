@@ -4,7 +4,7 @@ import '../l10n/app_localizations.dart';
 /// topics in chip order (`assets/<level>/deck.json` "topics"); every word
 /// is in exactly one. The names are the stored ids (deck files, the saved
 /// topic choice): never rename one. N5 (1.2.0, merged with the JTC list)
-/// uses the first 21; N4 (1.3.0) adds 9; N3 adds its own below.
+/// uses the first 21; N4 (1.3.0) adds 9; N3 (1.4.0) adds 3.
 enum N5Topic {
   ungkapan,
   orang,
@@ -39,7 +39,14 @@ enum N5Topic {
   wisata,
   olahraga,
   dunia,
-  masalah;
+  masalah,
+
+  // N3 (1.4.0): its JTC N3 themes folded like N4's, sharing N4's
+  // situations; new are a person's character and looks, job hunting and
+  // computers.
+  kepribadian,
+  karier,
+  komputer;
 
   String label(AppLocalizations l) => switch (this) {
     ungkapan => l.n5TopicUngkapan,
@@ -72,6 +79,9 @@ enum N5Topic {
     olahraga => l.n5TopicOlahraga,
     dunia => l.n5TopicDunia,
     masalah => l.n5TopicMasalah,
+    kepribadian => l.n5TopicKepribadian,
+    karier => l.n5TopicKarier,
+    komputer => l.n5TopicKomputer,
   };
 }
 

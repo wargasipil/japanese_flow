@@ -26,7 +26,7 @@ void main() {
   N5Word card(String key) => deck.words.firstWhere((w) => w.key == key);
 
   test('the N4 deck: the JTC N4 list, each word once and complete', () {
-    expect(JlptLevel.shipped, [JlptLevel.n5, JlptLevel.n4]);
+    expect(JlptLevel.shipped.take(2), [JlptLevel.n5, JlptLevel.n4]);
     // 1076 JTC rows, 163 of them repeats.
     expect(deck.words.length, inInclusiveRange(880, 950));
     final keys = deck.words.map((w) => w.key).toSet();
