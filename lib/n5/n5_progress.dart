@@ -80,6 +80,19 @@ class N5Progress {
     }
   }
 
+  /// Forgets [words]: they are new again (Belum, no review day, step 0).
+  void reset(Iterable<N5Word> words) {
+    for (final w in words) {
+      _cards.remove(w.key);
+    }
+  }
+
+  /// Forgets every saved card, also keys of words no longer in the deck.
+  void resetAll() => _cards.clear();
+
+  /// Whether nothing is saved.
+  bool get isEmpty => _cards.isEmpty;
+
   /// Words whose last answer was Hafal.
   int knownCount(Iterable<N5Word> words) =>
       words.where((w) => of(w)?.known ?? false).length;

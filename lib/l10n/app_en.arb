@@ -796,5 +796,70 @@
   "creditJmdict": "Readings and English meanings: JMdict, EDRDG (CC BY-SA 4.0)",
   "@creditJmdict": {
     "description": "Credit line in Tentang."
+  },
+  "n5MoreActions": "More",
+  "@n5MoreActions": {
+    "description": "Tooltip of the ⋯ button on the N5 progress card."
+  },
+  "n5ResetMenu": "Reset progress…",
+  "@n5ResetMenu": {
+    "description": "The one item of the ⋯ menu on the N5 progress card (danger color)."
+  },
+  "n5ResetTitle": "Reset progress?",
+  "@n5ResetTitle": {
+    "description": "Title of the reset dialog."
+  },
+  "n5ResetBody": "The chosen cards go back to Not yet and their review dates are cleared. Your card settings stay the same. This can't be undone.",
+  "@n5ResetBody": {
+    "description": "Reset dialog text. Only flashcard progress is cleared; Tulisan/Arah/Urutan stay."
+  },
+  "n5ResetTopic": "This topic: {topic}",
+  "@n5ResetTopic": {
+    "description": "Reset option for the topic chosen on the page.",
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "n5ResetAll": "All cards",
+  "@n5ResetAll": {
+    "description": "Reset option for the whole deck."
+  },
+  "n5ResetCounts": "{count, plural, =1{1 card} other{{count} cards}} · {known} known",
+  "@n5ResetCounts": {
+    "description": "Under a reset option: words in it, and how many are Hafal now.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "known": {
+        "type": "int"
+      }
+    }
+  },
+  "n5ResetCancel": "Cancel",
+  "@n5ResetCancel": {
+    "description": "Reset dialog: close without changes."
+  },
+  "n5ResetConfirm": "Reset",
+  "@n5ResetConfirm": {
+    "description": "Reset dialog: the red button that resets."
+  },
+  "n5ResetDone": "Progress reset for {scope} ({count, plural, =1{1 card} other{{count} cards}})",
+  "@n5ResetDone": {
+    "description": "Message after a reset. scope = a topic name or n5ResetScopeAll.",
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "n5ResetScopeAll": "all cards",
+  "@n5ResetScopeAll": {
+    "description": "The scope inside n5ResetDone when every card was reset (lower case, mid-sentence)."
   }
 }

@@ -460,3 +460,21 @@ artifacts.
   visibility for flutter_tts). No new permission (no INTERNET).
 - Not in this release (San): N5 lock-screen style, N5 widget, kanji deck,
   grammar.
+- **Atur ulang progres** (1.1.1, mockup jf_n5_reset_1, San's "a"): a muted
+  Lucide `ellipsis` button (40 dp) at the top right of the progress card
+  (`N5ProgressMenu`, laid over the card's padding so the card keeps its
+  height) opens a menu with one item, "Atur ulang progres…" in the theme's
+  `error` color with `rotateCcw`. It opens `N5ResetDialog`
+  (`showN5ResetDialog`): the text that only the chosen cards go back to
+  Belum, radio options "Topik ini: <topic>" (default, only when a topic
+  chip is chosen) and "Semua kartu", each "<n> kartu · <h> hafal"; Batal and
+  a red filled "Atur ulang" (`error`/`onError`). Then
+  `N5Controller.resetProgress(topic|null)`: `N5Progress.reset(words)` /
+  `resetAll()` (all also drops keys of words no longer in the deck) on the
+  one progress object every page and open session writes through, saved
+  through the same queued atomic store write as the answers, so an open
+  session can't bring old state back. Tulisan/Arah/Urutan/topic, the lock
+  screen and widgets stay. The card updates at once and `n5ResetSnackBar`
+  says "Progres <topic|semua kartu> diatur ulang (<n> kartu)" (floating
+  above the footer). Tests: `test/n5_reset_test.dart`; renders
+  `n5_reset_menu|dialog_all|dialog_topic|done_*` in `tool/render_n5_test.dart`.

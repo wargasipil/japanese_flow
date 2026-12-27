@@ -6,8 +6,12 @@ import '../section_heading.dart';
 import 'n5_controller.dart';
 import 'n5_options_card.dart';
 import 'n5_progress_card.dart';
+import 'n5_progress_menu.dart';
+import 'n5_reset_dialog.dart';
+import 'n5_reset_snack_bar.dart';
 import 'n5_study_page.dart';
 import 'n5_topic_chips.dart';
+import 'n5_word.dart';
 
 /// Menu > Kosakata > N5 Flashcard: progress, the card choices (Tulisan,
 /// Arah, Urutan), the topics, and Mulai belajar (after the approved mockup
@@ -34,6 +38,34 @@ class _N5PageState extends State<N5Page> {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => N5StudyPage(controller: c, session: c.newSession()),
+      ),
+    );
+  }
+
+  /// ⋯ > Atur ulang progres…: asks topic or all, resets, says so.
+  Future<void> _reset() async {
+    final c = widget.controller;
+    final l = AppLocalizations.of(context);
+    final topic = c.settings.topic;
+    final progress = c.progress!;
+    N5ResetCounts counts(List<N5Word> words) =>
+        (cards: words.length, known: progress.knownCount(words));
+    final scope = await showN5ResetDialog(
+      context,
+      topicLabel: topic?.label(l),
+      topicCounts: topic == null ? null : counts(c.deck!.of(topic)),
+      allCounts: counts(c.deck!.words),
+    );
+    if (scope == null || !mounted) return;
+    final resetTopic = scope == N5ResetScope.topic ? topic : null;
+    final cards = await c.resetProgress(resetTopic);
+    if (!mounted) return;
+    final l2 = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    messenger.showSnackBar(
+      n5ResetSnackBar(
+        context,
+        l2.n5ResetDone(resetTopic?.label(l2) ?? l2.n5ResetScopeAll, cards),
       ),
     );
   }
@@ -66,6 +98,7 @@ class _N5PageState extends State<N5Page> {
                       known: progress.knownCount(c.deck!.words),
                       total: c.deck!.words.length,
                       waiting: progress.waiting(c.deck!.words, c.today),
+                      action: N5ProgressMenu(onReset: _reset),
                     ),
                     const SizedBox(height: 8),
                     SectionHeading(

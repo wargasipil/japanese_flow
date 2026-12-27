@@ -95,6 +95,9 @@ void main() {
     final deck = N5Deck.loaded!;
     N5Word word(String w) => deck.words.firstWhere((x) => x.word == w);
     WidgetsApp.debugAllowBannerOverride = false;
+    // flutter test draws elevation as a black outline; real shadows here
+    // (the ⋯ menu, the dialog, the message). Set back before the end.
+    debugDisableShadows = false;
     tester.view.physicalSize = const Size(390, 844) * 2;
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
@@ -204,6 +207,33 @@ void main() {
         await tester.pumpAndSettle();
         await shot('n5_deck_end_$tag');
 
+        // Reset progress (JFN6): the ⋯ menu, the dialog with Semua and with
+        // a topic, then the page after the topic reset with its message.
+        Future<void> openReset() async {
+          await tester.tap(find.byKey(const ValueKey('n5-progress-menu')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const ValueKey('n5-reset-item')));
+          await tester.pumpAndSettle();
+        }
+
+        await app();
+        await tester.tap(find.byKey(const ValueKey('n5-progress-menu')));
+        await tester.pumpAndSettle();
+        await shot('n5_reset_menu_$tag');
+        await tester.tap(find.byKey(const ValueKey('n5-reset-item')));
+        await tester.pumpAndSettle();
+        await shot('n5_reset_dialog_all_$tag');
+        await app(prefs: {'n5_topic': 'kataKerja'});
+        await openReset();
+        await shot('n5_reset_dialog_topic_$tag');
+        await tester.tap(find.byKey(const ValueKey('n5-reset-confirm')));
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        await tester.pumpAndSettle();
+        await shot('n5_reset_done_$tag');
+        // Let the message time out (no timer left behind).
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+
         await study(word('学校'));
         await shot('n5_front_kana_$tag');
         await study(word('学校'), prefs: {'n5_front': 'kanji'});
@@ -263,5 +293,6 @@ void main() {
       }
     }
     await tester.pumpWidget(const SizedBox());
+    debugDisableShadows = true;
   });
 }

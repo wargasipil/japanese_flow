@@ -842,4 +842,44 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get creditJmdict =>
       'Bacaan dan arti Inggris: JMdict, EDRDG (CC BY-SA 4.0)';
+
+  @override
+  String get n5MoreActions => 'Lainnya';
+
+  @override
+  String get n5ResetMenu => 'Atur ulang progres…';
+
+  @override
+  String get n5ResetTitle => 'Atur ulang progres?';
+
+  @override
+  String get n5ResetBody =>
+      'Kartu yang dipilih kembali menjadi Belum dan jadwal ulangnya dihapus. Pengaturan kartu tidak berubah. Tidak bisa dibatalkan.';
+
+  @override
+  String n5ResetTopic(String topic) {
+    return 'Topik ini: $topic';
+  }
+
+  @override
+  String get n5ResetAll => 'Semua kartu';
+
+  @override
+  String n5ResetCounts(int count, int known) {
+    return '$count kartu · $known hafal';
+  }
+
+  @override
+  String get n5ResetCancel => 'Batal';
+
+  @override
+  String get n5ResetConfirm => 'Atur ulang';
+
+  @override
+  String n5ResetDone(String scope, int count) {
+    return 'Progres $scope diatur ulang ($count kartu)';
+  }
+
+  @override
+  String get n5ResetScopeAll => 'semua kartu';
 }

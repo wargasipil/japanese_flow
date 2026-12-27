@@ -874,4 +874,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get creditJmdict =>
       'Readings and English meanings: JMdict, EDRDG (CC BY-SA 4.0)';
+
+  @override
+  String get n5MoreActions => 'More';
+
+  @override
+  String get n5ResetMenu => 'Reset progress…';
+
+  @override
+  String get n5ResetTitle => 'Reset progress?';
+
+  @override
+  String get n5ResetBody =>
+      'The chosen cards go back to Not yet and their review dates are cleared. Your card settings stay the same. This can\'t be undone.';
+
+  @override
+  String n5ResetTopic(String topic) {
+    return 'This topic: $topic';
+  }
+
+  @override
+  String get n5ResetAll => 'All cards';
+
+  @override
+  String n5ResetCounts(int count, int known) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards',
+      one: '1 card',
+    );
+    return '$_temp0 · $known known';
+  }
+
+  @override
+  String get n5ResetCancel => 'Cancel';
+
+  @override
+  String get n5ResetConfirm => 'Reset';
+
+  @override
+  String n5ResetDone(String scope, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards',
+      one: '1 card',
+    );
+    return 'Progress reset for $scope ($_temp0)';
+  }
+
+  @override
+  String get n5ResetScopeAll => 'all cards';
 }

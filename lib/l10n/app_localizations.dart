@@ -1594,6 +1594,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Readings and English meanings: JMdict, EDRDG (CC BY-SA 4.0)'**
   String get creditJmdict;
+
+  /// Tooltip of the ⋯ button on the N5 progress card.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get n5MoreActions;
+
+  /// The one item of the ⋯ menu on the N5 progress card (danger color).
+  ///
+  /// In en, this message translates to:
+  /// **'Reset progress…'**
+  String get n5ResetMenu;
+
+  /// Title of the reset dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset progress?'**
+  String get n5ResetTitle;
+
+  /// Reset dialog text. Only flashcard progress is cleared; Tulisan/Arah/Urutan stay.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen cards go back to Not yet and their review dates are cleared. Your card settings stay the same. This can\'t be undone.'**
+  String get n5ResetBody;
+
+  /// Reset option for the topic chosen on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'This topic: {topic}'**
+  String n5ResetTopic(String topic);
+
+  /// Reset option for the whole deck.
+  ///
+  /// In en, this message translates to:
+  /// **'All cards'**
+  String get n5ResetAll;
+
+  /// Under a reset option: words in it, and how many are Hafal now.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 card} other{{count} cards}} · {known} known'**
+  String n5ResetCounts(int count, int known);
+
+  /// Reset dialog: close without changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get n5ResetCancel;
+
+  /// Reset dialog: the red button that resets.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get n5ResetConfirm;
+
+  /// Message after a reset. scope = a topic name or n5ResetScopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress reset for {scope} ({count, plural, =1{1 card} other{{count} cards}})'**
+  String n5ResetDone(String scope, int count);
+
+  /// The scope inside n5ResetDone when every card was reset (lower case, mid-sentence).
+  ///
+  /// In en, this message translates to:
+  /// **'all cards'**
+  String get n5ResetScopeAll;
 }
 
 class _AppLocalizationsDelegate

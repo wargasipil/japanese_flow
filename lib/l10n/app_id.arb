@@ -249,5 +249,16 @@
   "n5KanjiInfo": "{count} goresan · dari {word}",
   "n5SmallKana": "{sound} kecil",
   "creditTanos": "Daftar kata N5: JLPT Resources Jonathan Waller, tanos.co.uk (CC BY)",
-  "creditJmdict": "Bacaan dan arti Inggris: JMdict, EDRDG (CC BY-SA 4.0)"
+  "creditJmdict": "Bacaan dan arti Inggris: JMdict, EDRDG (CC BY-SA 4.0)",
+  "n5MoreActions": "Lainnya",
+  "n5ResetMenu": "Atur ulang progres…",
+  "n5ResetTitle": "Atur ulang progres?",
+  "n5ResetBody": "Kartu yang dipilih kembali menjadi Belum dan jadwal ulangnya dihapus. Pengaturan kartu tidak berubah. Tidak bisa dibatalkan.",
+  "n5ResetTopic": "Topik ini: {topic}",
+  "n5ResetAll": "Semua kartu",
+  "n5ResetCounts": "{count} kartu · {known} hafal",
+  "n5ResetCancel": "Batal",
+  "n5ResetConfirm": "Atur ulang",
+  "n5ResetDone": "Progres {scope} diatur ulang ({count} kartu)",
+  "n5ResetScopeAll": "semua kartu"
 }

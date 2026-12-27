@@ -76,13 +76,36 @@ class N5Controller extends ChangeNotifier {
   /// Records an answer and saves (one write after another).
   void answer(N5Word word, {required bool known}) {
     _progress!.answer(word, known: known, today: today);
+    _save();
+    notifyListeners();
+  }
+
+  /// Atur ulang progres: the words of [topic] (null = every card) lose
+  /// their saved state and are new again; the page's choices stay. The
+  /// change is made in the one progress object every page and session
+  /// writes through, and its save is queued after any earlier answer, so
+  /// an open session can't bring the old state back. Returns how many
+  /// cards the reset covered.
+  Future<int> resetProgress(N5Topic? topic) {
+    final words = _deck!.of(topic);
+    if (topic == null) {
+      _progress!.resetAll();
+    } else {
+      _progress!.reset(words);
+    }
+    final saved = _save();
+    notifyListeners();
+    return saved.then((_) => words.length);
+  }
+
+  /// Queues a save of the current progress (the store writes atomically).
+  Future<void> _save() {
     final json = _progress!.toJson();
-    _saving = _saving.then((_) => services.store.save(json)).catchError((
+    return _saving = _saving.then((_) => services.store.save(json)).catchError((
       Object error,
     ) {
       debugPrint('N5 progress not saved: $error');
     });
-    notifyListeners();
   }
 
   @override
