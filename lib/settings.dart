@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'lock/lock_settings.dart';
+import 'n5/n5_settings.dart';
 
 /// The language picked in Pengaturan > Bahasa; [system] follows the phone.
 enum AppLanguage { system, id, en }
@@ -26,6 +27,9 @@ class AppSettings extends ChangeNotifier {
 
   /// The lock-screen kana (Android), kept in the same preferences.
   late final LockSettings lock = LockSettings(_prefs);
+
+  /// The N5 deck page's choices, in the same preferences.
+  late final N5Settings n5 = N5Settings(_prefs);
 
   ThemeMode _themeMode;
   AppLanguage _language;

@@ -1,0 +1,167 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'n5_word.dart';
+
+/// Days until the next review after each Hafal in a row: the 1st Hafal
+/// brings a card back after 1 day, the 2nd after 3, ... then every 60 days.
+const n5Intervals = [1, 3, 7, 14, 30, 60];
+
+/// The most cards in one session.
+const n5SessionSize = 20;
+
+/// How many cards later a Belum card comes back in the session.
+const n5RequeueGap = 3;
+
+/// The day number of [time] in its own time zone (local midnight to
+/// midnight), so "today" changes at the learner's midnight.
+int n5Day(DateTime time) =>
+    DateTime.utc(time.year, time.month, time.day).millisecondsSinceEpoch ~/
+    Duration.millisecondsPerDay;
+
+/// What the learner answered last for one word.
+class N5CardState {
+  const N5CardState({required this.step, required this.due});
+
+  /// Hafal answers in a row (0 = the last answer was Belum).
+  final int step;
+
+  /// The day it should be seen again ([n5Day]).
+  final int due;
+
+  /// Whether the last answer was Hafal.
+  bool get known => step > 0;
+}
+
+/// The order of a session (Pengaturan of the deck page).
+enum N5Order { notYetFirst, shuffle }
+
+/// Spaced repetition for the N5 deck: Hafal pushes a card to 1, 3, 7, 14,
+/// 30, 60 days later; Belum resets it, and it waits for today. Saved as one
+/// JSON object (`toJson`).
+class N5Progress {
+  N5Progress([Map<String, N5CardState>? cards]) : _cards = {...?cards};
+
+  factory N5Progress.fromJson(String json) {
+    final map = jsonDecode(json) as Map<String, dynamic>;
+    final cards = map['cards'] as Map<String, dynamic>? ?? const {};
+    return N5Progress({
+      for (final MapEntry(:key, :value) in cards.entries)
+        key: N5CardState(step: (value as List)[0] as int, due: value[1] as int),
+    });
+  }
+
+  final Map<String, N5CardState> _cards;
+
+  String toJson() => jsonEncode({
+    'v': 1,
+    'cards': {
+      for (final MapEntry(:key, :value) in _cards.entries)
+        key: [value.step, value.due],
+    },
+  });
+
+  N5CardState? of(N5Word word) => _cards[word.key];
+
+  /// The days until [word] comes back after a Hafal now.
+  int nextInterval(N5Word word) =>
+      n5Intervals[min(of(word)?.step ?? 0, n5Intervals.length - 1)];
+
+  /// Records an answer on [today] ([n5Day]).
+  void answer(N5Word word, {required bool known, required int today}) {
+    if (known) {
+      final step = min((of(word)?.step ?? 0) + 1, n5Intervals.length);
+      _cards[word.key] = N5CardState(
+        step: step,
+        due: today + n5Intervals[step - 1],
+      );
+    } else {
+      _cards[word.key] = N5CardState(step: 0, due: today);
+    }
+  }
+
+  /// Words whose last answer was Hafal.
+  int knownCount(Iterable<N5Word> words) =>
+      words.where((w) => of(w)?.known ?? false).length;
+
+  /// Hafal words whose review day has come.
+  List<N5Word> due(Iterable<N5Word> words, int today) {
+    final list = [
+      for (final w in words)
+        if (of(w) case final s? when s.known && s.due <= today) w,
+    ];
+    list.sort((a, b) => of(a)!.due.compareTo(of(b)!.due));
+    return list;
+  }
+
+  /// Words whose last answer was Belum.
+  List<N5Word> notYet(Iterable<N5Word> words) => [
+    for (final w in words)
+      if (of(w) case final s? when !s.known) w,
+  ];
+
+  /// Words never answered, in list order.
+  List<N5Word> fresh(Iterable<N5Word> words) => [
+    for (final w in words)
+      if (of(w) == null) w,
+  ];
+
+  /// The cards waiting today: due reviews and Belum cards.
+  int waiting(Iterable<N5Word> words, int today) =>
+      due(words, today).length + notYet(words).length;
+
+  /// A session of up to [n5SessionSize] cards: due reviews first, then Belum
+  /// cards, then new words in list order. [N5Order.shuffle] takes random
+  /// new words and shuffles the session.
+  List<N5Word> session(
+    List<N5Word> words, {
+    required int today,
+    N5Order order = N5Order.notYetFirst,
+    Random? random,
+  }) {
+    final rnd = random ?? Random();
+    final fresh = this.fresh(words);
+    if (order == N5Order.shuffle) fresh.shuffle(rnd);
+    final picked = [
+      ...due(words, today),
+      ...notYet(words),
+      ...fresh,
+    ].take(n5SessionSize).toList();
+    if (order == N5Order.shuffle) picked.shuffle(rnd);
+    return picked;
+  }
+}
+
+/// One study session: the queue of cards, Belum cards come back
+/// [n5RequeueGap] cards later.
+class N5Session {
+  N5Session(List<N5Word> cards) : _queue = [...cards];
+
+  final List<N5Word> _queue;
+  int _answered = 0;
+  final Set<String> _known = {};
+  final Set<String> _notYet = {};
+
+  N5Word? get current => _queue.isEmpty ? null : _queue.first;
+  bool get done => _queue.isEmpty;
+
+  /// Answers given so far, and the answers still to give (a Belum card
+  /// counts again).
+  int get answered => _answered;
+  int get total => _answered + _queue.length;
+
+  /// Different words answered Hafal / Belum (at least once) this session.
+  int get knownCount => _known.length;
+  int get notYetCount => _notYet.length;
+
+  void answer({required bool known}) {
+    final word = _queue.removeAt(0);
+    _answered++;
+    if (known) {
+      _known.add(word.key);
+    } else {
+      _notYet.add(word.key);
+      _queue.insert(min(n5RequeueGap - 1, _queue.length), word);
+    }
+  }
+}

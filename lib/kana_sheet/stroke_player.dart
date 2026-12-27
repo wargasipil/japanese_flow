@@ -106,6 +106,8 @@ class _StrokePlayerState extends State<StrokePlayer>
               numbers: StrokeNumbers.drawn,
               numberColor: colors.onSurfaceVariant,
               padding: 10,
+              // The page's font (an off-screen render has no default one).
+              fontFamily: DefaultTextStyle.of(context).style.fontFamily,
             ),
           ),
         ),

@@ -627,4 +627,219 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get widgetTellApartSample => 'Mana yang ne?';
+
+  @override
+  String get groupVocab => 'Kosakata';
+
+  @override
+  String get navN5 => 'N5 Flashcard';
+
+  @override
+  String get badgeNew => 'Baru';
+
+  @override
+  String n5ProgressOf(int total) {
+    return '/ $total hafal';
+  }
+
+  @override
+  String n5Waiting(int count) {
+    return '$count kartu Belum menunggu hari ini';
+  }
+
+  @override
+  String get n5WaitingNone => 'Tidak ada kartu yang menunggu hari ini';
+
+  @override
+  String get n5SectionCards => 'Kartu';
+
+  @override
+  String get n5Front => 'Tulisan di depan';
+
+  @override
+  String get n5FrontKana => 'Kana';
+
+  @override
+  String get n5FrontKanji => 'Kanji';
+
+  @override
+  String get n5Direction => 'Arah';
+
+  @override
+  String get n5DirToMeaning => 'Jepang → Arti';
+
+  @override
+  String get n5DirToJapanese => 'Arti → Jepang';
+
+  @override
+  String get n5Order => 'Urutan';
+
+  @override
+  String get n5OrderNotYetFirst => 'Belum dulu';
+
+  @override
+  String get n5OrderShuffle => 'Acak';
+
+  @override
+  String get n5Topics => 'Topik';
+
+  @override
+  String get n5TopicAll => 'Semua';
+
+  @override
+  String n5TopicMore(int count) {
+    return '+ $count lagi';
+  }
+
+  @override
+  String get n5TopicLess => 'Lebih sedikit';
+
+  @override
+  String get n5TopicAngka => 'Angka';
+
+  @override
+  String get n5TopicWaktu => 'Waktu';
+
+  @override
+  String get n5TopicKeluarga => 'Keluarga';
+
+  @override
+  String get n5TopicOrang => 'Orang & pekerjaan';
+
+  @override
+  String get n5TopicTubuh => 'Tubuh';
+
+  @override
+  String get n5TopicMakanan => 'Makanan & minuman';
+
+  @override
+  String get n5TopicTempat => 'Tempat & arah';
+
+  @override
+  String get n5TopicAlam => 'Alam & cuaca';
+
+  @override
+  String get n5TopicBenda => 'Benda';
+
+  @override
+  String get n5TopicKegiatan => 'Kegiatan & sekolah';
+
+  @override
+  String get n5TopicKataKerja => 'Kata kerja';
+
+  @override
+  String get n5TopicKataSifat => 'Kata sifat & warna';
+
+  @override
+  String get n5TopicKataTunjuk => 'Kata tunjuk & tanya';
+
+  @override
+  String get n5TopicKeterangan => 'Keterangan & penghubung';
+
+  @override
+  String get n5TopicUngkapan => 'Ungkapan';
+
+  @override
+  String get n5TopicLainnya => 'Lainnya';
+
+  @override
+  String get n5Start => 'Mulai belajar';
+
+  @override
+  String get n5NothingToday =>
+      'Semua kartu di topik ini sudah hafal untuk hari ini. Kembali lagi besok, atau pilih topik lain.';
+
+  @override
+  String get n5TapToFlip => 'Ketuk kartu untuk membalik';
+
+  @override
+  String get n5Flip => 'Balik kartu';
+
+  @override
+  String get n5LabelKanji => 'Kanji';
+
+  @override
+  String get n5LabelKanaRomaji => 'Kana · Romaji';
+
+  @override
+  String get n5LabelKanaUsual => 'Biasa ditulis kana';
+
+  @override
+  String get n5LabelRomaji => 'Romaji';
+
+  @override
+  String get n5LabelMeaning => 'Arti';
+
+  @override
+  String get n5TapLetters => 'Ketuk huruf untuk cara menulis';
+
+  @override
+  String get n5NotYet => 'Belum';
+
+  @override
+  String get n5Known => 'Hafal';
+
+  @override
+  String n5AnswerHint(int days) {
+    return 'Belum: muncul lagi di sesi ini · Hafal: muncul lagi dalam $days hari';
+  }
+
+  @override
+  String get n5Speak => 'Dengarkan';
+
+  @override
+  String get n5VoiceTitle => 'Suara Jepang belum ada di HP ini';
+
+  @override
+  String get n5VoiceBody =>
+      'Tombol suara memakai suara bahasa Jepang dari HP-mu, tanpa internet. Pasang dulu sekali:';
+
+  @override
+  String get n5VoiceStep1 =>
+      'Buka Setelan HP › Setelan tambahan / Sistem › Bahasa & input › Output text-to-speech.';
+
+  @override
+  String get n5VoiceStep2 =>
+      'Pilih mesin Google, ketuk ikon gerigi › Instal data suara › Jepang (日本語) dan unduh.';
+
+  @override
+  String get n5VoiceStep3 => 'Kembali ke kartu dan ketuk tombol suara lagi.';
+
+  @override
+  String get n5VoiceOk => 'Mengerti';
+
+  @override
+  String get n5DoneTitle => 'Sesi selesai!';
+
+  @override
+  String n5DoneSummary(int known, int notYet) {
+    return '$known kata hafal · $notYet kata belum';
+  }
+
+  @override
+  String get n5DoneBack => 'Kembali ke N5 Flashcard';
+
+  @override
+  String get n5DoneAgain => 'Belajar lagi';
+
+  @override
+  String get n5KanjiTitle => 'Kanji';
+
+  @override
+  String n5KanjiInfo(int count, String word) {
+    return '$count goresan · dari $word';
+  }
+
+  @override
+  String n5SmallKana(String sound) {
+    return '$sound kecil';
+  }
+
+  @override
+  String get creditTanos =>
+      'Daftar kata N5: JLPT Resources Jonathan Waller, tanos.co.uk (CC BY)';
+
+  @override
+  String get creditJmdict =>
+      'Bacaan dan arti Inggris: JMdict, EDRDG (CC BY-SA 4.0)';
 }

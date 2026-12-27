@@ -44,7 +44,8 @@ the table.
 - Bottom bar (`lib/app_shell.dart`, `lib/app_bottom_bar.dart`): exactly three
   items, current page | menu | account. New pages go in the menu (`pages` in
   `lib/app_home.dart`), not in the bar. Menu groups: Beranda, "Kana"
-  (Hiragana, Katakana), "Aplikasi" (Pengaturan).
+  (Hiragana, Katakana), "Kosakata" (N5 Flashcard), "Aplikasi" (Pengaturan).
+  `MenuPage.badge` puts a small tag after a label ("Baru").
 - A menu page can have sub-pages (`MenuPage.subPages`, `lib/sub_pages.dart`):
   the top bar shows the sub-page's title with a Back arrow, system Back and
   the arrow return to the page, the bottom bar keeps showing the menu page.
@@ -387,3 +388,75 @@ artifacts.
 - Privacy policy: `docs/privacy.html` (GitHub Pages from /docs on main:
   https://wargasipil.github.io/japanese_flow/privacy.html, the Play listing link).
   Change it before shipping anything that collects data or uses the network.
+
+## N5 Flashcard (Kosakata)
+
+- Menu group **Kosakata** > **N5 Flashcard** (page id `n5`, Lucide `layers`,
+  "Baru" tag until the first session: `N5Settings.seen`), after the approved
+  mockups jf_n5_flashcard_1 and jf_n5_write_1 (San's picks). Code in
+  `lib/n5/`; `N5Controller` (kept by `AppHome`) holds the deck, the progress
+  and the page choices; `N5Services` (store, voice, clock, random) is
+  injectable through `MainApp(n5Services:)` for tests and tools.
+- Deck = N5 **vocabulary only** (`assets/n5/deck.json`, 690 words, 16
+  topics, every word in exactly one). Word (学校, or the kana when JMdict
+  says "usually written in kana"), kana, romaji (Hepburn with macrons:
+  gakkō, ōkii; ei/ii stay: sensei), topic, English and Indonesian meaning.
+  The meaning follows the app language.
+- Page: progress "48 / 690 hafal" (last answer Hafal) + "N kartu Belum
+  menunggu hari ini" (Belum cards + Hafal cards due), then three choices
+  kept in shared_preferences (`n5_*` keys): **Tulisan di depan** Kana
+  (default) / Kanji, **Arah** Jepang -> Arti (default) / Arti -> Jepang,
+  **Urutan** Belum dulu (default) / Acak, and the topic chips (Semua + 16,
+  "+ N lagi" folds the rest). Mulai belajar is the one solid button, in a
+  fixed footer with a top border; the page above scrolls (24 dp under the
+  last chip row, so every chip is reachable).
+- Study (`N5StudyPage`, a pushed route): the front flips on any tap
+  (or Balik kartu). The back: KANJI line (kanji letters tappable), KANA ·
+  ROMAJI line (every kana tappable, >= 44 dp targets, dotted underline;
+  ー is not a letter), "Ketuk huruf untuk cara menulis", ARTI. A kana-only
+  word shows "Biasa ditulis kana" and kana in both Tulisan modes. Belum /
+  Hafal (solid) with "Belum: muncul lagi di sesi ini · Hafal: muncul lagi
+  dalam N hari". The speaker reads the kana with the phone's ja-JP TTS
+  (`flutter_tts`, offline); no Japanese voice -> `N5VoiceSheet` with the
+  steps to install one. In Arti -> Jepang the front has no speaker.
+- Spaced repetition (`n5_progress.dart`, pure Dart): Hafal -> next review
+  after 1, 3, 7, 14, 30, 60 days (one step per Hafal in a row), Belum ->
+  step 0 and it waits today; Belum in a session puts the card back 3 cards
+  later. Session = up to 20: due reviews, then Belum cards, then new words
+  in list order (Acak: random new words, shuffled). Days are local
+  midnights (`n5Day`). Saved as one JSON file `n5_progress.json` in the
+  app documents dir (`path_provider`), written to `.tmp` and renamed
+  (atomic); keys are `word|kana`, so the deck order may change.
+- Writing sheet (`showLetterSheet`, `N5LetterSheet`): the kana sheet's
+  StrokePlayer / TracePad for one letter + `N5LetterRow` (the word's kanji
+  then kana, each once) to jump between letters. Kanji header: "Kanji",
+  "<n> goresan · dari 学校" (no meanings/readings: that is a later kanji
+  deck). Strokes: `CharStrokes` merges `assets/kana_strokes.json` with
+  `assets/n5/strokes.json` (KanjiVG, CC BY-SA 3.0: 418 deck kanji + 々 +
+  the small kana っゃゅょぁぃぅぇぉ and katakana).
+- Data: `python3 tool/n5/build_n5.py base` (sources in its docstring:
+  Tanos N5 via github.com/stephenmk/yomitan-jlpt-vocab `original_data/n5.csv`
+  with JMdict ids, since tanos.co.uk no longer resolves; old official 4級
+  list from thbz.org; JMdict_e.gz; kanjivg-<date>.xml.gz; downloaded to
+  `~/jfn5_data`) -> `tool/n5/n5_base.json` + `tool/n5/n5_crosscheck.md`
+  (what was dropped, added from 4級, respelled, shown in kana). Topics,
+  short English and the Indonesian meanings live in
+  `tool/n5/n5_meanings.tsv` (word, kana, topic, en, id, note; edit there).
+  `python3 tool/n5/build_n5.py deck` -> `assets/n5/deck.json` +
+  `assets/n5/strokes.json` (fails on a missing row, topic or stroke).
+  Credits in Tentang: KanjiVG, Tanos (CC BY), JMdict/EDRDG (CC BY-SA 4.0).
+- Tests: `test/n5_deck_test.dart` (no duplicates, every field, topic counts
+  add up, strokes for every letter except ー, romaji), `test/n5_progress_test.dart`
+  (intervals, reset, due counting over days, sessions, requeue, settings
+  defaults + persistence), `test/n5_page_test.dart` (menu, page, flip,
+  Belum/Hafal, Tulisan/Arah, kana-only, letter + kanji sheets, voice sheet,
+  language switch, end of a session).
+- Look: `flutter test tool/render_n5_test.dart --dart-define=OUT=<dir>`
+  renders every screen (menu, deck, deck scrolled to the end, fronts, backs, reverse, sheets, voice,
+  done) light/dark x id/en at 390 x 844 with Noto Sans CJK. Flutter test
+  draws text without a font family as boxes: the tool names the app bar
+  font, and `StrokePlayer` passes the page font to the stroke numbers.
+- Android: `<queries>` has the `TTS_SERVICE` intent (Android 11+ package
+  visibility for flutter_tts). No new permission (no INTERNET).
+- Not in this release (San): N5 lock-screen style, N5 widget, kanji deck,
+  grammar.

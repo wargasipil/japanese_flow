@@ -1,0 +1,276 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:japanese_flow/main.dart';
+import 'package:japanese_flow/n5/char_strokes.dart';
+import 'package:japanese_flow/n5/n5_controller.dart';
+import 'package:japanese_flow/n5/n5_deck.dart';
+import 'package:japanese_flow/n5/n5_store.dart';
+import 'package:japanese_flow/n5/n5_voice.dart';
+import 'package:japanese_flow/settings.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class FakeVoice implements N5Voice {
+  FakeVoice({this.installed = true});
+
+  bool installed;
+  final spoken = <String>[];
+
+  @override
+  Future<bool> speak(String kana) async {
+    if (!installed) return false;
+    spoken.add(kana);
+    return true;
+  }
+}
+
+/// The app on the N5 page (or the menu), on a 390 x 844 phone. The deck's
+/// first word is 会う / あう (topic Kata kerja).
+Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
+  WidgetTester tester, {
+  String language = 'id',
+  Map<String, Object> prefs = const {},
+  bool menu = false,
+  bool voiceInstalled = true,
+}) async {
+  SharedPreferences.setMockInitialValues({'language': language, ...prefs});
+  await tester.runAsync(() async {
+    await N5Deck.load();
+    await CharStrokes.load();
+  });
+  tester.view.physicalSize = const Size(390, 844) * 3;
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  final settings = await AppSettings.load();
+  final store = MemoryN5Store();
+  final voice = FakeVoice(installed: voiceInstalled);
+  await tester.pumpWidget(
+    MainApp(
+      settings: settings,
+      startPage: menu ? null : 'n5',
+      startMenu: menu,
+      n5Services: N5Services(
+        store: store,
+        voice: voice,
+        clock: () => DateTime(2027, 1, 10, 9),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return (settings: settings, store: store, voice: voice);
+}
+
+Future<void> tapKey(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(ValueKey(key)));
+  await tester.pumpAndSettle();
+}
+
+String frontText(WidgetTester tester) =>
+    tester.widget<Text>(find.byKey(const ValueKey('n5-front-text'))).data!;
+
+void main() {
+  testWidgets('the menu has N5 Flashcard under Kosakata, marked Baru', (
+    tester,
+  ) async {
+    await openN5(tester, menu: true);
+    expect(find.text('KOSAKATA'), findsOneWidget);
+    expect(find.text('Baru'), findsOneWidget);
+    await tapKey(tester, 'menu-n5');
+    expect(find.widgetWithText(AppBar, 'N5 Flashcard'), findsOneWidget);
+    expect(find.byKey(const ValueKey('n5-progress')), findsOneWidget);
+    expect(find.text('Mulai belajar'), findsOneWidget);
+  });
+
+  testWidgets('the deck page: progress, defaults, topics with counts', (
+    tester,
+  ) async {
+    await openN5(tester);
+    final total = N5Deck.loaded!.words.length;
+    expect(find.text('Semua $total'), findsOneWidget);
+    expect(find.textContaining('/ $total hafal'), findsOneWidget);
+    expect(find.text('Tidak ada kartu yang menunggu hari ini'), findsOneWidget);
+    SegmentedButton<Object?> seg(String key) =>
+        tester.widget<SegmentedButton<Object?>>(find.byKey(ValueKey(key)));
+    expect(seg('n5-front').selected.single.toString(), 'N5Front.kana');
+    expect(
+      seg('n5-direction').selected.single.toString(),
+      'N5Direction.toMeaning',
+    );
+    expect(seg('n5-order').selected.single.toString(), 'N5Order.notYetFirst');
+
+    // The folded topics open; a chip picks the topic.
+    await tester.ensureVisible(find.byKey(const ValueKey('n5-topic-more')));
+    await tapKey(tester, 'n5-topic-more');
+    await tester.ensureVisible(find.byKey(const ValueKey('n5-topic-ungkapan')));
+    await tapKey(tester, 'n5-topic-ungkapan');
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('n5_topic'), 'ungkapan');
+  });
+
+  testWidgets('a session: kana front, tap flips, Belum and Hafal', (
+    tester,
+  ) async {
+    final app = await openN5(tester);
+    await tapKey(tester, 'n5-start');
+    expect(find.widgetWithText(AppBar, 'Semua'), findsOneWidget);
+    expect(find.text('1 / 20'), findsOneWidget);
+    expect(frontText(tester), 'あう');
+
+    // Tapping the front flips.
+    await tapKey(tester, 'n5-front');
+    expect(find.byKey(const ValueKey('n5-back')), findsOneWidget);
+    // The kanji line, one tappable letter per kanji.
+    expect(find.byKey(const ValueKey('n5-kanji-line')), findsOneWidget);
+    expect(find.text('会'), findsOneWidget);
+    expect(find.text('au'), findsOneWidget);
+    expect(find.text('bertemu'), findsOneWidget);
+    expect(find.text('Ketuk huruf untuk cara menulis'), findsOneWidget);
+    expect(
+      find.text(
+        'Belum: muncul lagi di sesi ini · Hafal: muncul lagi dalam 1 hari',
+      ),
+      findsOneWidget,
+    );
+
+    // The speaker reads the kana.
+    await tapKey(tester, 'n5-speak');
+    expect(app.voice.spoken, ['あう']);
+
+    // Belum: the next card; 会う comes back later; saved.
+    await tapKey(tester, 'n5-not-yet');
+    expect(find.text('2 / 21'), findsOneWidget);
+    expect(frontText(tester), isNot('あう'));
+    expect(app.store.json, contains('"会う|あう":[0,'));
+
+    await tapKey(tester, 'n5-flip');
+    await tapKey(tester, 'n5-known');
+    expect(find.text('3 / 21'), findsOneWidget);
+    await tapKey(tester, 'n5-flip');
+    await tapKey(tester, 'n5-known');
+    expect(frontText(tester), 'あう', reason: 'Belum card back after two');
+
+    // Back on the deck page the progress moved.
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('2 / '), findsWidgets);
+    expect(find.text('1 kartu Belum menunggu hari ini'), findsOneWidget);
+    expect(app.settings.n5.seen, isTrue);
+  });
+
+  testWidgets('Tulisan Kanji shows the kanji; kana-only words stay kana', (
+    tester,
+  ) async {
+    await openN5(
+      tester,
+      prefs: {'n5_front': 'kanji', 'n5_topic': 'kataTunjuk'},
+    );
+    await tapKey(tester, 'n5-start');
+    // The first Kata tunjuk word, あそこ, is written in kana.
+    expect(frontText(tester), 'あそこ');
+    await tapKey(tester, 'n5-front');
+    expect(find.text('BIASA DITULIS KANA'), findsOneWidget);
+    expect(find.text('KANJI'), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    // A word with kanji in Kanji mode: 会う.
+    await tester.ensureVisible(find.byKey(const ValueKey('n5-topic-all')));
+    await tapKey(tester, 'n5-topic-all');
+    await tapKey(tester, 'n5-start');
+    expect(frontText(tester), '会う');
+  });
+
+  testWidgets('Arti -> Jepang asks the meaning; the language switches it', (
+    tester,
+  ) async {
+    final app = await openN5(tester, prefs: {'n5_direction': 'toJapanese'});
+    await tapKey(tester, 'n5-start');
+    expect(frontText(tester), 'bertemu');
+    expect(
+      find.byKey(const ValueKey('n5-speak')),
+      findsNothing,
+      reason: 'the voice would tell the answer',
+    );
+    await tapKey(tester, 'n5-front');
+    expect(find.text('会'), findsOneWidget);
+    expect(find.byKey(const ValueKey('n5-meaning')), findsOneWidget);
+
+    app.settings.language = AppLanguage.en;
+    await tester.pumpAndSettle();
+    expect(find.text('to meet'), findsOneWidget);
+    expect(find.text('Got it'), findsOneWidget);
+  });
+
+  testWidgets('a back letter opens its writing sheet; the row switches', (
+    tester,
+  ) async {
+    await openN5(tester);
+    await tapKey(tester, 'n5-start');
+    await tapKey(tester, 'n5-front');
+
+    // Kana: あ of あう.
+    await tester.tap(find.byKey(const ValueKey('n5-letter-0')));
+    await tester.pumpAndSettle();
+    Text sheetChar() =>
+        tester.widget<Text>(find.byKey(const ValueKey('letter-sheet-char')));
+    expect(sheetChar().data, 'あ');
+    expect(find.text('Hiragana · 3 goresan'), findsOneWidget);
+    expect(find.text('Cara menulis'), findsOneWidget);
+    // The row: 会 あ う.
+    expect(find.byKey(const ValueKey('letter-row-2')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('letter-row-0')));
+    await tester.pumpAndSettle();
+    expect(sheetChar().data, '会');
+    expect(find.text('Kanji'), findsWidgets);
+    expect(find.text('6 goresan · dari 会う'), findsOneWidget);
+    await tester.tap(find.text('Coba tulis'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hapus'), findsOneWidget);
+    await tester.tap(find.byTooltip('Tutup'));
+    await tester.pumpAndSettle();
+
+    // Kanji: 会 on the kanji line.
+    await tester.tap(find.byKey(const ValueKey('n5-kanji-0')));
+    await tester.pumpAndSettle();
+    expect(sheetChar().data, '会');
+  });
+
+  testWidgets('no Japanese voice: a sheet tells how to add one', (
+    tester,
+  ) async {
+    await openN5(tester, voiceInstalled: false);
+    await tapKey(tester, 'n5-start');
+    await tapKey(tester, 'n5-speak');
+    expect(find.byKey(const ValueKey('n5-voice-sheet')), findsOneWidget);
+    expect(find.text('Suara Jepang belum ada di HP ini'), findsOneWidget);
+    await tester.tap(find.text('Mengerti'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('n5-voice-sheet')), findsNothing);
+  });
+
+  testWidgets('the end of a session', (tester) async {
+    await openN5(tester, prefs: {'n5_topic': 'ungkapan'});
+    await tapKey(tester, 'n5-start');
+    final count = N5Deck.loaded!.words
+        .where((w) => w.topic.name == 'ungkapan')
+        .length;
+    for (var i = 0; i < count; i++) {
+      await tapKey(tester, 'n5-flip');
+      await tapKey(tester, 'n5-known');
+    }
+    expect(find.byKey(const ValueKey('n5-done')), findsOneWidget);
+    expect(find.text('$count kata hafal · 0 kata belum'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('n5-done-again')),
+      findsNothing,
+      reason: 'every card of the topic is known for today',
+    );
+    await tapKey(tester, 'n5-done-back');
+    expect(find.byKey(const ValueKey('n5-nothing-today')), findsOneWidget);
+    expect(
+      tester
+          .widget<ButtonStyleButton>(find.byKey(const ValueKey('n5-start')))
+          .enabled,
+      isFalse,
+    );
+  });
+}

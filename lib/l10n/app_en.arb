@@ -495,5 +495,306 @@
   "widgetTellApartSample": "Which one is ne?",
   "@widgetTellApartSample": {
     "description": "The Tell-apart widget's question in the launcher's widget preview (Android string widget_tell_apart_sample)."
+  },
+  "groupVocab": "Vocabulary",
+  "@groupVocab": {
+    "description": "Menu heading above N5 Flashcard."
+  },
+  "navN5": "N5 Flashcard",
+  "@navN5": {
+    "description": "Menu item and top bar of the N5 vocabulary deck."
+  },
+  "badgeNew": "New",
+  "@badgeNew": {
+    "description": "Small tag after a new menu item, until it is used once."
+  },
+  "n5ProgressOf": "/ {total} known",
+  "@n5ProgressOf": {
+    "description": "After the big number of known words on the N5 page: \"312 / 690 hafal\".",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "n5Waiting": "{count, plural, =1{1 card waiting today} other{{count} cards waiting today}}",
+  "@n5Waiting": {
+    "description": "Cards to study today: Belum cards plus Hafal cards whose review day has come.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "n5WaitingNone": "No cards waiting today",
+  "@n5WaitingNone": {
+    "description": "When no card waits today."
+  },
+  "n5SectionCards": "Cards",
+  "@n5SectionCards": {
+    "description": "Heading above the card choices on the N5 page."
+  },
+  "n5Front": "Script on the front",
+  "@n5Front": {
+    "description": "Which writing the card front shows (Kana / Kanji)."
+  },
+  "n5FrontKana": "Kana",
+  "@n5FrontKana": {
+    "description": "Front shows the kana (default)."
+  },
+  "n5FrontKanji": "Kanji",
+  "@n5FrontKanji": {
+    "description": "Front shows the word with kanji."
+  },
+  "n5Direction": "Direction",
+  "@n5Direction": {
+    "description": "Which side asks."
+  },
+  "n5DirToMeaning": "JP → Meaning",
+  "@n5DirToMeaning": {
+    "description": "Front: Japanese, back: meaning (default)."
+  },
+  "n5DirToJapanese": "Meaning → JP",
+  "@n5DirToJapanese": {
+    "description": "Front: meaning, back: Japanese."
+  },
+  "n5Order": "Order",
+  "@n5Order": {
+    "description": "Order of a session."
+  },
+  "n5OrderNotYetFirst": "Not yet first",
+  "@n5OrderNotYetFirst": {
+    "description": "Due and Belum cards first, then new words in list order (default)."
+  },
+  "n5OrderShuffle": "Shuffle",
+  "@n5OrderShuffle": {
+    "description": "Random new words, the session shuffled."
+  },
+  "n5Topics": "Topics",
+  "@n5Topics": {
+    "description": "Heading above the topic chips."
+  },
+  "n5TopicAll": "All",
+  "@n5TopicAll": {
+    "description": "The chip for every word; also the session title then."
+  },
+  "n5TopicMore": "+ {count} more",
+  "@n5TopicMore": {
+    "description": "Chip that shows the folded topics.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "n5TopicLess": "Fewer",
+  "@n5TopicLess": {
+    "description": "Chip that folds the topics again."
+  },
+  "n5TopicAngka": "Numbers",
+  "@n5TopicAngka": {
+    "description": "Topic: numbers and counting."
+  },
+  "n5TopicWaktu": "Time",
+  "@n5TopicWaktu": {
+    "description": "Topic: days, months, seasons, times."
+  },
+  "n5TopicKeluarga": "Family",
+  "@n5TopicKeluarga": {
+    "description": "Topic."
+  },
+  "n5TopicOrang": "People & jobs",
+  "@n5TopicOrang": {
+    "description": "Topic."
+  },
+  "n5TopicTubuh": "Body",
+  "@n5TopicTubuh": {
+    "description": "Topic: body and health."
+  },
+  "n5TopicMakanan": "Food & drink",
+  "@n5TopicMakanan": {
+    "description": "Topic."
+  },
+  "n5TopicTempat": "Places & directions",
+  "@n5TopicTempat": {
+    "description": "Topic."
+  },
+  "n5TopicAlam": "Nature & weather",
+  "@n5TopicAlam": {
+    "description": "Topic."
+  },
+  "n5TopicBenda": "Things",
+  "@n5TopicBenda": {
+    "description": "Topic: objects, clothes, vehicles."
+  },
+  "n5TopicKegiatan": "Activities & school",
+  "@n5TopicKegiatan": {
+    "description": "Topic: activities, study, language."
+  },
+  "n5TopicKataKerja": "Verbs",
+  "@n5TopicKataKerja": {
+    "description": "Topic."
+  },
+  "n5TopicKataSifat": "Adjectives & colors",
+  "@n5TopicKataSifat": {
+    "description": "Topic."
+  },
+  "n5TopicKataTunjuk": "Pointing & question words",
+  "@n5TopicKataTunjuk": {
+    "description": "Topic: これ, あそこ, どこ, なに."
+  },
+  "n5TopicKeterangan": "Adverbs & connectors",
+  "@n5TopicKeterangan": {
+    "description": "Topic: とても, もう, そして, でも."
+  },
+  "n5TopicUngkapan": "Expressions",
+  "@n5TopicUngkapan": {
+    "description": "Topic: はい, どうぞ, もしもし."
+  },
+  "n5TopicLainnya": "Other",
+  "@n5TopicLainnya": {
+    "description": "Topic: the rest."
+  },
+  "n5Start": "Start studying",
+  "@n5Start": {
+    "description": "The solid button of the N5 page."
+  },
+  "n5NothingToday": "Every card in this topic is known for today. Come back tomorrow, or pick another topic.",
+  "@n5NothingToday": {
+    "description": "When a topic has nothing to study today."
+  },
+  "n5TapToFlip": "Tap the card to flip it",
+  "@n5TapToFlip": {
+    "description": "Hint at the bottom of the card front."
+  },
+  "n5Flip": "Flip card",
+  "@n5Flip": {
+    "description": "Button under the card front."
+  },
+  "n5LabelKanji": "Kanji",
+  "@n5LabelKanji": {
+    "description": "Small caps label above the word with kanji on the card back."
+  },
+  "n5LabelKanaRomaji": "Kana · Romaji",
+  "@n5LabelKanaRomaji": {
+    "description": "Label above the kana line and romaji on the card back."
+  },
+  "n5LabelKanaUsual": "Usually written in kana",
+  "@n5LabelKanaUsual": {
+    "description": "Label above a word that is normally written in kana (これ, コーヒー)."
+  },
+  "n5LabelRomaji": "Romaji",
+  "@n5LabelRomaji": {
+    "description": "Label above the romaji of a kana-only word."
+  },
+  "n5LabelMeaning": "Meaning",
+  "@n5LabelMeaning": {
+    "description": "Label above the meaning."
+  },
+  "n5TapLetters": "Tap a letter to see how to write it",
+  "@n5TapLetters": {
+    "description": "Hint under the tappable kana/kanji on the card back."
+  },
+  "n5NotYet": "Not yet",
+  "@n5NotYet": {
+    "description": "Answer: not known yet, comes back in this session."
+  },
+  "n5Known": "Got it",
+  "@n5Known": {
+    "description": "Answer: known, comes back after 1, 3, 7, 14, 30, 60 days."
+  },
+  "n5AnswerHint": "Not yet: back in this session · Got it: back in {days, plural, =1{1 day} other{{days} days}}",
+  "@n5AnswerHint": {
+    "description": "Under Belum / Hafal.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "n5Speak": "Listen",
+  "@n5Speak": {
+    "description": "Tooltip of the speaker button (Japanese voice of the phone)."
+  },
+  "n5VoiceTitle": "No Japanese voice on this phone yet",
+  "@n5VoiceTitle": {
+    "description": "Title of the sheet shown when the phone has no Japanese text-to-speech voice."
+  },
+  "n5VoiceBody": "The speaker uses your phone's own Japanese voice, offline. Add it once:",
+  "@n5VoiceBody": {
+    "description": "Text of the voice sheet."
+  },
+  "n5VoiceStep1": "Open the phone's Settings › Additional settings / System › Languages & input › Text-to-speech output.",
+  "@n5VoiceStep1": {
+    "description": "Step 1 of adding a Japanese voice (Android; menu names vary by phone)."
+  },
+  "n5VoiceStep2": "Pick Google's engine, tap its gear › Install voice data › Japanese (日本語) and download it.",
+  "@n5VoiceStep2": {
+    "description": "Step 2 of adding a Japanese voice."
+  },
+  "n5VoiceStep3": "Come back to the card and tap the speaker again.",
+  "@n5VoiceStep3": {
+    "description": "Step 3 of adding a Japanese voice."
+  },
+  "n5VoiceOk": "Got it",
+  "@n5VoiceOk": {
+    "description": "Closes the voice sheet."
+  },
+  "n5DoneTitle": "Session done!",
+  "@n5DoneTitle": {
+    "description": "Title at the end of a session."
+  },
+  "n5DoneSummary": "{known} known · {notYet} not yet",
+  "@n5DoneSummary": {
+    "description": "Words answered Hafal (last answer) and words that needed Belum at least once.",
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "notYet": {
+        "type": "int"
+      }
+    }
+  },
+  "n5DoneBack": "Back to N5 Flashcard",
+  "@n5DoneBack": {
+    "description": "Solid button at the end of a session."
+  },
+  "n5DoneAgain": "Study more",
+  "@n5DoneAgain": {
+    "description": "Starts another session."
+  },
+  "n5KanjiTitle": "Kanji",
+  "@n5KanjiTitle": {
+    "description": "Title next to a kanji in the writing sheet."
+  },
+  "n5KanjiInfo": "{count, plural, =1{1 stroke} other{{count} strokes}} · from {word}",
+  "@n5KanjiInfo": {
+    "description": "Under the kanji in the writing sheet: its strokes and the word it came from.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "n5SmallKana": "small {sound}",
+  "@n5SmallKana": {
+    "description": "Title of a small kana (っ = small tsu) in the writing sheet.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "creditTanos": "N5 word list: Jonathan Waller's JLPT Resources, tanos.co.uk (CC BY)",
+  "@creditTanos": {
+    "description": "Credit line in Tentang."
+  },
+  "creditJmdict": "Readings and English meanings: JMdict, EDRDG (CC BY-SA 4.0)",
+  "@creditJmdict": {
+    "description": "Credit line in Tentang."
   }
 }

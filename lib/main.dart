@@ -4,6 +4,7 @@ import 'app_home.dart';
 import 'home_widgets/widget_config_app.dart';
 import 'kana_page.dart';
 import 'l10n/app_localizations.dart';
+import 'n5/n5_controller.dart';
 import 'preview/preview_app.dart';
 import 'preview/preview_mode.dart';
 import 'settings.dart';
@@ -37,10 +38,14 @@ class MainApp extends StatelessWidget {
     this.startOnAccount = false,
     this.kanaTab = KanaTab.basic,
     this.kanaAtEnd = false,
+    this.n5Services,
   });
 
   final AppSettings settings;
   final GlobalKey<NavigatorState>? navigatorKey;
+
+  /// The N5 deck's store, voice and clock (tests, previews).
+  final N5Services? n5Services;
 
   /// Where the app opens (previews, tests): a menu page id and its sub-page
   /// (`settings` + `lock`), or the Akun page; [startMenu] opens the menu.
@@ -76,6 +81,7 @@ class MainApp extends StatelessWidget {
           startOnAccount: startOnAccount,
           kanaTab: kanaTab,
           kanaAtEnd: kanaAtEnd,
+          n5Services: n5Services,
         ),
       ),
     );

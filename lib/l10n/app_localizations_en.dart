@@ -641,4 +641,237 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetTellApartSample => 'Which one is ne?';
+
+  @override
+  String get groupVocab => 'Vocabulary';
+
+  @override
+  String get navN5 => 'N5 Flashcard';
+
+  @override
+  String get badgeNew => 'New';
+
+  @override
+  String n5ProgressOf(int total) {
+    return '/ $total known';
+  }
+
+  @override
+  String n5Waiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards waiting today',
+      one: '1 card waiting today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get n5WaitingNone => 'No cards waiting today';
+
+  @override
+  String get n5SectionCards => 'Cards';
+
+  @override
+  String get n5Front => 'Script on the front';
+
+  @override
+  String get n5FrontKana => 'Kana';
+
+  @override
+  String get n5FrontKanji => 'Kanji';
+
+  @override
+  String get n5Direction => 'Direction';
+
+  @override
+  String get n5DirToMeaning => 'JP → Meaning';
+
+  @override
+  String get n5DirToJapanese => 'Meaning → JP';
+
+  @override
+  String get n5Order => 'Order';
+
+  @override
+  String get n5OrderNotYetFirst => 'Not yet first';
+
+  @override
+  String get n5OrderShuffle => 'Shuffle';
+
+  @override
+  String get n5Topics => 'Topics';
+
+  @override
+  String get n5TopicAll => 'All';
+
+  @override
+  String n5TopicMore(int count) {
+    return '+ $count more';
+  }
+
+  @override
+  String get n5TopicLess => 'Fewer';
+
+  @override
+  String get n5TopicAngka => 'Numbers';
+
+  @override
+  String get n5TopicWaktu => 'Time';
+
+  @override
+  String get n5TopicKeluarga => 'Family';
+
+  @override
+  String get n5TopicOrang => 'People & jobs';
+
+  @override
+  String get n5TopicTubuh => 'Body';
+
+  @override
+  String get n5TopicMakanan => 'Food & drink';
+
+  @override
+  String get n5TopicTempat => 'Places & directions';
+
+  @override
+  String get n5TopicAlam => 'Nature & weather';
+
+  @override
+  String get n5TopicBenda => 'Things';
+
+  @override
+  String get n5TopicKegiatan => 'Activities & school';
+
+  @override
+  String get n5TopicKataKerja => 'Verbs';
+
+  @override
+  String get n5TopicKataSifat => 'Adjectives & colors';
+
+  @override
+  String get n5TopicKataTunjuk => 'Pointing & question words';
+
+  @override
+  String get n5TopicKeterangan => 'Adverbs & connectors';
+
+  @override
+  String get n5TopicUngkapan => 'Expressions';
+
+  @override
+  String get n5TopicLainnya => 'Other';
+
+  @override
+  String get n5Start => 'Start studying';
+
+  @override
+  String get n5NothingToday =>
+      'Every card in this topic is known for today. Come back tomorrow, or pick another topic.';
+
+  @override
+  String get n5TapToFlip => 'Tap the card to flip it';
+
+  @override
+  String get n5Flip => 'Flip card';
+
+  @override
+  String get n5LabelKanji => 'Kanji';
+
+  @override
+  String get n5LabelKanaRomaji => 'Kana · Romaji';
+
+  @override
+  String get n5LabelKanaUsual => 'Usually written in kana';
+
+  @override
+  String get n5LabelRomaji => 'Romaji';
+
+  @override
+  String get n5LabelMeaning => 'Meaning';
+
+  @override
+  String get n5TapLetters => 'Tap a letter to see how to write it';
+
+  @override
+  String get n5NotYet => 'Not yet';
+
+  @override
+  String get n5Known => 'Got it';
+
+  @override
+  String n5AnswerHint(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Not yet: back in this session · Got it: back in $_temp0';
+  }
+
+  @override
+  String get n5Speak => 'Listen';
+
+  @override
+  String get n5VoiceTitle => 'No Japanese voice on this phone yet';
+
+  @override
+  String get n5VoiceBody =>
+      'The speaker uses your phone\'s own Japanese voice, offline. Add it once:';
+
+  @override
+  String get n5VoiceStep1 =>
+      'Open the phone\'s Settings › Additional settings / System › Languages & input › Text-to-speech output.';
+
+  @override
+  String get n5VoiceStep2 =>
+      'Pick Google\'s engine, tap its gear › Install voice data › Japanese (日本語) and download it.';
+
+  @override
+  String get n5VoiceStep3 => 'Come back to the card and tap the speaker again.';
+
+  @override
+  String get n5VoiceOk => 'Got it';
+
+  @override
+  String get n5DoneTitle => 'Session done!';
+
+  @override
+  String n5DoneSummary(int known, int notYet) {
+    return '$known known · $notYet not yet';
+  }
+
+  @override
+  String get n5DoneBack => 'Back to N5 Flashcard';
+
+  @override
+  String get n5DoneAgain => 'Study more';
+
+  @override
+  String get n5KanjiTitle => 'Kanji';
+
+  @override
+  String n5KanjiInfo(int count, String word) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count strokes',
+      one: '1 stroke',
+    );
+    return '$_temp0 · from $word';
+  }
+
+  @override
+  String n5SmallKana(String sound) {
+    return 'small $sound';
+  }
+
+  @override
+  String get creditTanos =>
+      'N5 word list: Jonathan Waller\'s JLPT Resources, tanos.co.uk (CC BY)';
+
+  @override
+  String get creditJmdict =>
+      'Readings and English meanings: JMdict, EDRDG (CC BY-SA 4.0)';
 }

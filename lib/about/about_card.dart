@@ -35,11 +35,21 @@ class AboutCard extends StatelessWidget {
               style: TextStyle(color: colors.onSurfaceVariant, fontSize: 13),
             ),
             const SizedBox(height: 12),
-            Text(
+            for (final credit in [
               l.creditKanjiVG,
-              style: TextStyle(color: colors.onSurfaceVariant, fontSize: 13),
-            ),
-            const SizedBox(height: 4),
+              l.creditTanos,
+              l.creditJmdict,
+            ])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  credit,
+                  style: TextStyle(
+                    color: colors.onSurfaceVariant,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
             TextButton.icon(
               key: const ValueKey('privacy-link'),
               onPressed: () => WebLink.open(privacyPolicyUrl),

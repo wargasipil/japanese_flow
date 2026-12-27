@@ -1204,6 +1204,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Which one is ne?'**
   String get widgetTellApartSample;
+
+  /// Menu heading above N5 Flashcard.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary'**
+  String get groupVocab;
+
+  /// Menu item and top bar of the N5 vocabulary deck.
+  ///
+  /// In en, this message translates to:
+  /// **'N5 Flashcard'**
+  String get navN5;
+
+  /// Small tag after a new menu item, until it is used once.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get badgeNew;
+
+  /// After the big number of known words on the N5 page: "312 / 690 hafal".
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total} known'**
+  String n5ProgressOf(int total);
+
+  /// Cards to study today: Belum cards plus Hafal cards whose review day has come.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 card waiting today} other{{count} cards waiting today}}'**
+  String n5Waiting(int count);
+
+  /// When no card waits today.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards waiting today'**
+  String get n5WaitingNone;
+
+  /// Heading above the card choices on the N5 page.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get n5SectionCards;
+
+  /// Which writing the card front shows (Kana / Kanji).
+  ///
+  /// In en, this message translates to:
+  /// **'Script on the front'**
+  String get n5Front;
+
+  /// Front shows the kana (default).
+  ///
+  /// In en, this message translates to:
+  /// **'Kana'**
+  String get n5FrontKana;
+
+  /// Front shows the word with kanji.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanji'**
+  String get n5FrontKanji;
+
+  /// Which side asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get n5Direction;
+
+  /// Front: Japanese, back: meaning (default).
+  ///
+  /// In en, this message translates to:
+  /// **'JP → Meaning'**
+  String get n5DirToMeaning;
+
+  /// Front: meaning, back: Japanese.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning → JP'**
+  String get n5DirToJapanese;
+
+  /// Order of a session.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get n5Order;
+
+  /// Due and Belum cards first, then new words in list order (default).
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet first'**
+  String get n5OrderNotYetFirst;
+
+  /// Random new words, the session shuffled.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get n5OrderShuffle;
+
+  /// Heading above the topic chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get n5Topics;
+
+  /// The chip for every word; also the session title then.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get n5TopicAll;
+
+  /// Chip that shows the folded topics.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {count} more'**
+  String n5TopicMore(int count);
+
+  /// Chip that folds the topics again.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer'**
+  String get n5TopicLess;
+
+  /// Topic: numbers and counting.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers'**
+  String get n5TopicAngka;
+
+  /// Topic: days, months, seasons, times.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get n5TopicWaktu;
+
+  /// Topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get n5TopicKeluarga;
+
+  /// Topic.
+  ///
+  /// In en, this message translates to:
+  /// **'People & jobs'**
+  String get n5TopicOrang;
+
+  /// Topic: body and health.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get n5TopicTubuh;
+
+  /// Topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Food & drink'**
+  String get n5TopicMakanan;
+
+  /// Topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Places & directions'**
+  String get n5TopicTempat;
+
+  /// Topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature & weather'**
+  String get n5TopicAlam;
+
+  /// Topic: objects, clothes, vehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Things'**
+  String get n5TopicBenda;
+
+  /// Topic: activities, study, language.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities & school'**
+  String get n5TopicKegiatan;
+
+  /// Topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Verbs'**
+  String get n5TopicKataKerja;
+
+  /// Topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjectives & colors'**
+  String get n5TopicKataSifat;
+
+  /// Topic: これ, あそこ, どこ, なに.
+  ///
+  /// In en, this message translates to:
+  /// **'Pointing & question words'**
+  String get n5TopicKataTunjuk;
+
+  /// Topic: とても, もう, そして, でも.
+  ///
+  /// In en, this message translates to:
+  /// **'Adverbs & connectors'**
+  String get n5TopicKeterangan;
+
+  /// Topic: はい, どうぞ, もしもし.
+  ///
+  /// In en, this message translates to:
+  /// **'Expressions'**
+  String get n5TopicUngkapan;
+
+  /// Topic: the rest.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get n5TopicLainnya;
+
+  /// The solid button of the N5 page.
+  ///
+  /// In en, this message translates to:
+  /// **'Start studying'**
+  String get n5Start;
+
+  /// When a topic has nothing to study today.
+  ///
+  /// In en, this message translates to:
+  /// **'Every card in this topic is known for today. Come back tomorrow, or pick another topic.'**
+  String get n5NothingToday;
+
+  /// Hint at the bottom of the card front.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the card to flip it'**
+  String get n5TapToFlip;
+
+  /// Button under the card front.
+  ///
+  /// In en, this message translates to:
+  /// **'Flip card'**
+  String get n5Flip;
+
+  /// Small caps label above the word with kanji on the card back.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanji'**
+  String get n5LabelKanji;
+
+  /// Label above the kana line and romaji on the card back.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana · Romaji'**
+  String get n5LabelKanaRomaji;
+
+  /// Label above a word that is normally written in kana (これ, コーヒー).
+  ///
+  /// In en, this message translates to:
+  /// **'Usually written in kana'**
+  String get n5LabelKanaUsual;
+
+  /// Label above the romaji of a kana-only word.
+  ///
+  /// In en, this message translates to:
+  /// **'Romaji'**
+  String get n5LabelRomaji;
+
+  /// Label above the meaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get n5LabelMeaning;
+
+  /// Hint under the tappable kana/kanji on the card back.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a letter to see how to write it'**
+  String get n5TapLetters;
+
+  /// Answer: not known yet, comes back in this session.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get n5NotYet;
+
+  /// Answer: known, comes back after 1, 3, 7, 14, 30, 60 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get n5Known;
+
+  /// Under Belum / Hafal.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet: back in this session · Got it: back in {days, plural, =1{1 day} other{{days} days}}'**
+  String n5AnswerHint(int days);
+
+  /// Tooltip of the speaker button (Japanese voice of the phone).
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get n5Speak;
+
+  /// Title of the sheet shown when the phone has no Japanese text-to-speech voice.
+  ///
+  /// In en, this message translates to:
+  /// **'No Japanese voice on this phone yet'**
+  String get n5VoiceTitle;
+
+  /// Text of the voice sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The speaker uses your phone\'s own Japanese voice, offline. Add it once:'**
+  String get n5VoiceBody;
+
+  /// Step 1 of adding a Japanese voice (Android; menu names vary by phone).
+  ///
+  /// In en, this message translates to:
+  /// **'Open the phone\'s Settings › Additional settings / System › Languages & input › Text-to-speech output.'**
+  String get n5VoiceStep1;
+
+  /// Step 2 of adding a Japanese voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Google\'s engine, tap its gear › Install voice data › Japanese (日本語) and download it.'**
+  String get n5VoiceStep2;
+
+  /// Step 3 of adding a Japanese voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to the card and tap the speaker again.'**
+  String get n5VoiceStep3;
+
+  /// Closes the voice sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get n5VoiceOk;
+
+  /// Title at the end of a session.
+  ///
+  /// In en, this message translates to:
+  /// **'Session done!'**
+  String get n5DoneTitle;
+
+  /// Words answered Hafal (last answer) and words that needed Belum at least once.
+  ///
+  /// In en, this message translates to:
+  /// **'{known} known · {notYet} not yet'**
+  String n5DoneSummary(int known, int notYet);
+
+  /// Solid button at the end of a session.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to N5 Flashcard'**
+  String get n5DoneBack;
+
+  /// Starts another session.
+  ///
+  /// In en, this message translates to:
+  /// **'Study more'**
+  String get n5DoneAgain;
+
+  /// Title next to a kanji in the writing sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanji'**
+  String get n5KanjiTitle;
+
+  /// Under the kanji in the writing sheet: its strokes and the word it came from.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stroke} other{{count} strokes}} · from {word}'**
+  String n5KanjiInfo(int count, String word);
+
+  /// Title of a small kana (っ = small tsu) in the writing sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'small {sound}'**
+  String n5SmallKana(String sound);
+
+  /// Credit line in Tentang.
+  ///
+  /// In en, this message translates to:
+  /// **'N5 word list: Jonathan Waller\'s JLPT Resources, tanos.co.uk (CC BY)'**
+  String get creditTanos;
+
+  /// Credit line in Tentang.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings and English meanings: JMdict, EDRDG (CC BY-SA 4.0)'**
+  String get creditJmdict;
 }
 
 class _AppLocalizationsDelegate

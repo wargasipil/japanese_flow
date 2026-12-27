@@ -18,6 +18,7 @@ class MenuPage {
     this.title,
     this.group,
     this.subPages,
+    this.badge,
   });
 
   /// A stable name for [AppShell.open]; never shown.
@@ -38,6 +39,9 @@ class MenuPage {
   /// Pages inside this one (Pengaturan > Tema): the top bar shows their title
   /// and a Back arrow, the bottom bar keeps showing this page.
   final SubPages? subPages;
+
+  /// A small tag after the label in the menu ("Baru"); null shows none.
+  final AppText? badge;
 }
 
 /// The app's frame, after San UI Kit's phone layout: a top bar with the page
@@ -143,6 +147,9 @@ class _AppShellState extends State<AppShell> {
                     child: page.icon,
                   ),
                   title: Text(page.label(l)),
+                  trailing: page.badge == null
+                      ? null
+                      : _MenuBadge(page.badge!(l)),
                   iconColor: Theme.of(context).colorScheme.primary,
                   selected: i == _page && !_onAccount,
                   selectedTileColor: Theme.of(context)
@@ -211,6 +218,35 @@ class _AppShellState extends State<AppShell> {
           onPageTap: _pageTap,
           onMenuTap: _openMenu,
           onAccountTap: () => setState(() => _onAccount = true),
+        ),
+      ),
+    );
+  }
+}
+
+/// The brand-subtle pill after a new page's name in the menu.
+class _MenuBadge extends StatelessWidget {
+  const _MenuBadge(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        child: Text(
+          text,
+          style: TextStyle(
+            color: colors.primary,
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );

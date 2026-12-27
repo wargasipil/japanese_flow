@@ -1,0 +1,267 @@
+// Renders the N5 Flashcard screens to PNG with the host's Noto Sans CJK, so
+// the Japanese text is exact (web previews may show tofu while the CJK
+// font loads). Not part of `flutter test`: it needs those fonts.
+//
+//   flutter test tool/render_n5_test.dart --dart-define=OUT=$HOME/jf_n5
+//
+// Each screen in light and dark, Indonesian and English: the menu, the deck
+// page, the card front (Kana, Kanji), the back, a kana-only back, Arti ->
+// Jepang (front and back), the writing sheet for a kana and for a kanji,
+// the voice sheet and the end of a session.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:japanese_flow/app_home.dart';
+import 'package:japanese_flow/l10n/app_localizations.dart';
+import 'package:japanese_flow/n5/char_strokes.dart';
+import 'package:japanese_flow/n5/n5_controller.dart';
+import 'package:japanese_flow/n5/n5_deck.dart';
+import 'package:japanese_flow/n5/n5_progress.dart';
+import 'package:japanese_flow/n5/n5_store.dart';
+import 'package:japanese_flow/n5/n5_study_page.dart';
+import 'package:japanese_flow/n5/n5_voice.dart';
+import 'package:japanese_flow/n5/n5_voice_sheet.dart';
+import 'package:japanese_flow/n5/n5_word.dart';
+import 'package:japanese_flow/settings.dart';
+import 'package:japanese_flow/theme.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+const _fonts = [
+  '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+  '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',
+];
+
+ThemeData _named(ThemeData t) => t.copyWith(
+  appBarTheme: t.appBarTheme.copyWith(
+    titleTextStyle: t.appBarTheme.titleTextStyle!.copyWith(
+      fontFamily: 'Roboto',
+    ),
+  ),
+);
+
+class _Silent implements N5Voice {
+  @override
+  Future<bool> speak(String kana) async => true;
+}
+
+final _now = DateTime(2027, 1, 10, 9);
+
+/// Some progress, so the deck page shows real numbers.
+String _seed(N5Deck deck) {
+  final p = N5Progress();
+  final today = n5Day(_now);
+  for (final w in deck.words.take(48)) {
+    p.answer(w, known: true, today: today - 2);
+  }
+  for (final w in deck.words.skip(48).take(7)) {
+    p.answer(w, known: false, today: today - 1);
+  }
+  return p.toJson();
+}
+
+void main() {
+  testWidgets('render N5 Flashcard', (tester) async {
+    const out = String.fromEnvironment('OUT', defaultValue: '/tmp');
+    await tester.runAsync(() async {
+      // Ahem: text styles without a family (the app bar title).
+      for (final family in [
+        'FlutterTest',
+        'Ahem',
+        'Roboto',
+        'Noto Sans CJK JP',
+      ]) {
+        final loader = FontLoader(family);
+        for (final path in _fonts) {
+          final bytes = File(path).readAsBytesSync();
+          loader.addFont(Future.value(ByteData.sublistView(bytes)));
+        }
+        await loader.load();
+      }
+      await (FontLoader('packages/lucide_icons_flutter/Lucide')..addFont(
+            rootBundle.load('packages/lucide_icons_flutter/assets/lucide.ttf'),
+          ))
+          .load();
+      // Material's own icons (the Back arrow).
+      await (FontLoader(
+        'MaterialIcons',
+      )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+      await N5Deck.load();
+      await CharStrokes.load();
+    });
+    final deck = N5Deck.loaded!;
+    N5Word word(String w) => deck.words.firstWhere((x) => x.word == w);
+    WidgetsApp.debugAllowBannerOverride = false;
+    tester.view.physicalSize = const Size(390, 844) * 2;
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+
+    final boundary = GlobalKey();
+    Future<void> shot(String name) async {
+      await tester.pump(const Duration(milliseconds: 50));
+      final render =
+          boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final png = await tester.runAsync(() async {
+        final image = await render.toImage(pixelRatio: 2);
+        final data = await image.toByteData(format: ui.ImageByteFormat.png);
+        image.dispose();
+        return data!.buffer.asUint8List();
+      });
+      final file = '$out/$name.png';
+      File(file).writeAsBytesSync(png!);
+      // ignore: avoid_print
+      print('$file ${png.length}');
+    }
+
+    for (final dark in [false, true]) {
+      for (final lang in ['id', 'en']) {
+        final tag = '${dark ? 'dark' : 'light'}_$lang';
+        Future<
+          ({
+            GlobalKey<NavigatorState> nav,
+            N5Controller c,
+            AppSettings settings,
+          })
+        >
+        app({Map<String, Object> prefs = const {}, bool menu = false}) async {
+          // A tool run by `flutter test`: the mock preferences are fine here.
+          // ignore: invalid_use_of_visible_for_testing_member
+          SharedPreferences.setMockInitialValues({
+            'language': lang,
+            'theme_mode': dark ? 'dark' : 'light',
+            ...prefs,
+          });
+          final settings = await AppSettings.load();
+          final services = N5Services(
+            store: MemoryN5Store(_seed(deck)),
+            voice: _Silent(),
+            clock: () => _now,
+          );
+          final nav = GlobalKey<NavigatorState>();
+          await tester.pumpWidget(const SizedBox());
+          await tester.pumpWidget(
+            RepaintBoundary(
+              key: boundary,
+              // MainApp with one change: the app bar title names its font
+              // (flutter test draws text without a font family as boxes).
+              child: MaterialApp(
+                navigatorKey: nav,
+                theme: _named(lightTheme),
+                darkTheme: _named(darkTheme),
+                themeMode: settings.themeMode,
+                locale: settings.locale,
+                supportedLocales: AppLocalizations.supportedLocales,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                home: AppHome(
+                  settings: settings,
+                  startPage: menu ? null : 'n5',
+                  startMenu: menu,
+                  n5Services: services,
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final c = N5Controller(settings: settings.n5, services: services);
+          await tester.runAsync(() => c.load(rootBundle));
+          return (nav: nav, c: c, settings: settings);
+        }
+
+        Future<void> study(
+          N5Word w, {
+          Map<String, Object> prefs = const {},
+          bool flipped = false,
+        }) async {
+          final a = await app(prefs: prefs);
+          a.nav.currentState!.push(
+            MaterialPageRoute<void>(
+              builder: (_) => N5StudyPage(
+                controller: a.c,
+                session: N5Session([
+                  w,
+                  ...deck.words.where((x) => x != w).take(23),
+                ]),
+                flipped: flipped,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+
+        await app(menu: true);
+        await shot('n5_menu_$tag');
+
+        await app();
+        await shot('n5_deck_$tag');
+        // Scrolled to the end: the last chip row clears the footer.
+        await tester.drag(
+          find.byKey(const ValueKey('n5-page')),
+          const Offset(0, -600),
+        );
+        await tester.pumpAndSettle();
+        await shot('n5_deck_end_$tag');
+
+        await study(word('学校'));
+        await shot('n5_front_kana_$tag');
+        await study(word('学校'), prefs: {'n5_front': 'kanji'});
+        await shot('n5_front_kanji_$tag');
+        await study(word('学校'), flipped: true);
+        await shot('n5_back_$tag');
+        await study(word('これ'), flipped: true);
+        await shot('n5_back_kana_only_$tag');
+        await study(word('学校'), prefs: {'n5_direction': 'toJapanese'});
+        await shot('n5_reverse_front_$tag');
+        await study(
+          word('学校'),
+          prefs: {'n5_direction': 'toJapanese'},
+          flipped: true,
+        );
+        await shot('n5_reverse_back_$tag');
+
+        // The writing sheet: が (kana), then 学 (kanji), mid-animation.
+        await study(word('学校'), flipped: true);
+        await tester.tap(find.byKey(const ValueKey('n5-letter-0')));
+        for (var i = 0; i < 26; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        await shot('n5_sheet_kana_$tag');
+        await tester.tap(find.byKey(const ValueKey('letter-row-0')));
+        for (var i = 0; i < 42; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        await shot('n5_sheet_kanji_$tag');
+        await tester.tap(
+          find.text(lang == 'id' ? 'Coba tulis' : 'Try writing'),
+        );
+        await tester.pumpAndSettle();
+        await shot('n5_sheet_trace_$tag');
+
+        await study(word('学校'));
+        showVoiceSheet(tester.element(find.byKey(const ValueKey('n5-front'))));
+        await tester.pumpAndSettle();
+        await shot('n5_voice_sheet_$tag');
+
+        // The end of a session.
+        final a = await app();
+        a.nav.currentState!.push(
+          MaterialPageRoute<void>(
+            builder: (_) => N5StudyPage(
+              controller: a.c,
+              session: N5Session(deck.words.take(3).toList())
+                ..answer(known: true)
+                ..answer(known: false)
+                ..answer(known: true)
+                ..answer(known: true),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await shot('n5_done_$tag');
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
+}
