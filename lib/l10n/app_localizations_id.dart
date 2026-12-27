@@ -675,10 +675,33 @@ class AppLocalizationsId extends AppLocalizations {
   String get n5Order => 'Urutan';
 
   @override
-  String get n5OrderNotYetFirst => 'Belum dulu';
+  String get n5OrderShuffle => 'Acak semua';
 
   @override
-  String get n5OrderShuffle => 'Acak';
+  String get n5OrderReviewsFirst => 'Ulangan dulu, kata baru acak';
+
+  @override
+  String get n5OrderNotYetFirst => 'Urutan daftar';
+
+  @override
+  String get n5OrderShuffleHint => 'Kartu ulangan dan kata baru dicampur acak.';
+
+  @override
+  String get n5OrderReviewsFirstHint =>
+      'Kartu yang jatuh tempo dan Belum lebih dulu, lalu kata baru secara acak.';
+
+  @override
+  String get n5OrderNotYetFirstHint =>
+      'Kartu ulangan dulu, lalu kata baru urut kana (あ, い, う…).';
+
+  @override
+  String get n5OrderSheetTitle => 'Urutan kartu';
+
+  @override
+  String get n5OrderSheetSubtitle => 'Berlaku untuk sesi berikutnya.';
+
+  @override
+  String get n5OrderDefault => 'Bawaan';
 
   @override
   String get n5Topics => 'Topik';

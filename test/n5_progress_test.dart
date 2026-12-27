@@ -135,13 +135,13 @@ void main() {
   });
 
   test(
-    'page settings: defaults Kana, Jepang -> Arti, Belum dulu; kept',
+    'page settings: defaults Kana, Jepang -> Arti, Acak semua; kept',
     () async {
       SharedPreferences.setMockInitialValues({});
       var settings = N5Settings(await SharedPreferences.getInstance());
       expect(settings.front, N5Front.kana);
       expect(settings.direction, N5Direction.toMeaning);
-      expect(settings.order, N5Order.notYetFirst);
+      expect(settings.order, N5Order.shuffle);
       expect(settings.topic, isNull);
       expect(settings.seen, isFalse);
 
@@ -150,7 +150,7 @@ void main() {
       settings
         ..front = N5Front.kanji
         ..direction = N5Direction.toJapanese
-        ..order = N5Order.shuffle
+        ..order = N5Order.reviewsFirst
         ..topic = N5Topic.waktu
         ..markSeen();
       expect(changes, 5);
@@ -158,7 +158,7 @@ void main() {
       settings = N5Settings(await SharedPreferences.getInstance());
       expect(settings.front, N5Front.kanji);
       expect(settings.direction, N5Direction.toJapanese);
-      expect(settings.order, N5Order.shuffle);
+      expect(settings.order, N5Order.reviewsFirst);
       expect(settings.topic, N5Topic.waktu);
       expect(settings.seen, isTrue);
       settings.topic = null;

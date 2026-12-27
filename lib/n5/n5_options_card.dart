@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
-import 'n5_progress.dart';
+import 'n5_order_row.dart';
 import 'n5_settings.dart';
 
 const _ja = Locale('ja');
 
 /// The three card choices of the deck page: Tulisan di depan (Kana /
-/// Kanji), Arah (Jepang -> Arti / Arti -> Jepang), Urutan (Belum dulu /
-/// Acak). Each is remembered.
+/// Kanji), Arah (Jepang -> Arti / Arti -> Jepang) and the Urutan row,
+/// which opens the order sheet. Each is remembered.
 class N5OptionsCard extends StatelessWidget {
   const N5OptionsCard({super.key, required this.settings});
 
@@ -19,7 +19,7 @@ class N5OptionsCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -44,17 +44,8 @@ class N5OptionsCard extends StatelessWidget {
                 (N5Direction.toJapanese, null, l.n5DirToJapanese),
               ],
             ),
-            const SizedBox(height: 14),
-            _Choice<N5Order>(
-              id: 'n5-order',
-              label: l.n5Order,
-              value: settings.order,
-              onChanged: (v) => settings.order = v,
-              options: [
-                (N5Order.notYetFirst, null, l.n5OrderNotYetFirst),
-                (N5Order.shuffle, null, l.n5OrderShuffle),
-              ],
-            ),
+            const SizedBox(height: 10),
+            N5OrderRow(settings: settings),
           ],
         ),
       ),

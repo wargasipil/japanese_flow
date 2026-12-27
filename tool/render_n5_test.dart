@@ -207,6 +207,20 @@ void main() {
         await tester.pumpAndSettle();
         await shot('n5_deck_end_$tag');
 
+        // Urutan (JFN7): the row (on n5_deck) opens the order sheet; the
+        // second shot has Urutan daftar chosen (an old Belum dulu value).
+        await app();
+        await tester.ensureVisible(find.byKey(const ValueKey('n5-order')));
+        await tester.pumpAndSettle();
+        await shot('n5_order_row_$tag');
+        await tester.tap(find.byKey(const ValueKey('n5-order')));
+        await tester.pumpAndSettle();
+        await shot('n5_order_sheet_$tag');
+        await app(prefs: {'n5_order': 'notYetFirst'});
+        await tester.tap(find.byKey(const ValueKey('n5-order')));
+        await tester.pumpAndSettle();
+        await shot('n5_order_sheet_list_$tag');
+
         // Reset progress (JFN6): the ⋯ menu, the dialog with Semua and with
         // a topic, then the page after the topic reset with its message.
         Future<void> openReset() async {

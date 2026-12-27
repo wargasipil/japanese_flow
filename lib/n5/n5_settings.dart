@@ -30,9 +30,12 @@ class N5Settings extends ChangeNotifier {
   N5Direction get direction =>
       N5Direction.values.asNameMap()[_prefs.getString(directionKey)] ??
       N5Direction.toMeaning;
+
+  /// Acak semua for anyone who never chose. A saved "notYetFirst" (the
+  /// old Belum dulu) is Urutan daftar, a saved "shuffle" (Acak) stays
+  /// Acak semua: the stored names never change.
   N5Order get order =>
-      N5Order.values.asNameMap()[_prefs.getString(orderKey)] ??
-      N5Order.notYetFirst;
+      N5Order.values.asNameMap()[_prefs.getString(orderKey)] ?? N5Order.shuffle;
 
   /// The chosen topic; null is Semua (all).
   N5Topic? get topic => N5Topic.values.asNameMap()[_prefs.getString(topicKey)];

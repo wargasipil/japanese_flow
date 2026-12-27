@@ -695,10 +695,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get n5Order => 'Order';
 
   @override
-  String get n5OrderNotYetFirst => 'Not yet first';
+  String get n5OrderShuffle => 'Shuffle all';
 
   @override
-  String get n5OrderShuffle => 'Shuffle';
+  String get n5OrderReviewsFirst => 'Reviews first, new words shuffled';
+
+  @override
+  String get n5OrderNotYetFirst => 'List order';
+
+  @override
+  String get n5OrderShuffleHint =>
+      'Review cards and new words, mixed at random.';
+
+  @override
+  String get n5OrderReviewsFirstHint =>
+      'Due and Not yet cards first, then new words at random.';
+
+  @override
+  String get n5OrderNotYetFirstHint =>
+      'Review cards first, then new words in kana order (あ, い, う…).';
+
+  @override
+  String get n5OrderSheetTitle => 'Card order';
+
+  @override
+  String get n5OrderSheetSubtitle => 'Applies from the next session.';
+
+  @override
+  String get n5OrderDefault => 'Default';
 
   @override
   String get n5Topics => 'Topics';

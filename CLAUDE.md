@@ -406,7 +406,7 @@ artifacts.
   menunggu hari ini" (Belum cards + Hafal cards due), then three choices
   kept in shared_preferences (`n5_*` keys): **Tulisan di depan** Kana
   (default) / Kanji, **Arah** Jepang -> Arti (default) / Arti -> Jepang,
-  **Urutan** Belum dulu (default) / Acak, and the topic chips (Semua + 16,
+  the **Urutan** row (see "Urutan" below), and the topic chips (Semua + 16,
   "+ N lagi" folds the rest). Mulai belajar is the one solid button, in a
   fixed footer with a top border; the page above scrolls (24 dp under the
   last chip row, so every chip is reachable).
@@ -422,8 +422,9 @@ artifacts.
 - Spaced repetition (`n5_progress.dart`, pure Dart): Hafal -> next review
   after 1, 3, 7, 14, 30, 60 days (one step per Hafal in a row), Belum ->
   step 0 and it waits today; Belum in a session puts the card back 3 cards
-  later. Session = up to 20: due reviews, then Belum cards, then new words
-  in list order (Acak: random new words, shuffled). Days are local
+  later. Session = up to 20: due reviews (oldest first), then Belum cards,
+  then new words; the Urutan choice decides how new words are picked and
+  whether the session is shuffled (below). Days are local
   midnights (`n5Day`). Saved as one JSON file `n5_progress.json` in the
   app documents dir (`path_provider`), written to `.tmp` and renamed
   (atomic); keys are `word|kana`, so the deck order may change.
@@ -478,3 +479,23 @@ artifacts.
   says "Progres <topic|semua kartu> diatur ulang (<n> kartu)" (floating
   above the footer). Tests: `test/n5_reset_test.dart`; renders
   `n5_reset_menu|dialog_all|dialog_topic|done_*` in `tool/render_n5_test.dart`.
+- **Urutan** (1.1.2, mockup jf_n5_order_1, San's "B"): a row at the bottom
+  of the Kartu card (`N5OrderRow`: line above, "Urutan" left, the current
+  choice right in `primary` with its Lucide icon + `chevronRight`) opens
+  `showN5OrderSheet` ("Urutan kartu" / "Berlaku untuk sesi berikutnya."):
+  three radio cards (`N5OrderOption`), a tap saves and closes. `N5Order`
+  (stored names in `n5_order`, never rename them):
+  - `shuffle` **Acak semua** (default when unset, badge "Bawaan"): due +
+    Belum + random new words, the whole session shuffled.
+  - `reviewsFirst` **Ulangan dulu, kata baru acak**: due (oldest first) and
+    Belum cards in that order, then random new words.
+  - `notYetFirst` **Urutan daftar**: the same reviews, then new words in
+    list (kana) order. This was "Belum dulu" (the old default) before
+    1.1.2, so phones that saved it keep list order.
+  Labels/hints/icons: `n5_order_texts.dart` (`n5OrderChoices` = the sheet's
+  order). Tests: `test/n5_order_test.dart` (default, old values, stored
+  names, each order's session with a seeded Random, row + sheet id/en);
+  `openN5` in `test/n5_page_test.dart` sets Urutan daftar so sessions are
+  predictable (`order: null` = unset). Renders `n5_order_row|sheet|
+  sheet_list_*` in `tool/render_n5_test.dart`. The hint's "(あ, い, う…)"
+  has no-break spaces so it stays on one line.

@@ -24,15 +24,22 @@ class FakeVoice implements N5Voice {
 }
 
 /// The app on the N5 page (or the menu), on a 390 x 844 phone. The deck's
-/// first word is 会う / あう (topic Kata kerja).
+/// first word is 会う / あう (topic Kata kerja). Sessions run in Urutan
+/// daftar (list order) so they are predictable; `order: null` leaves the
+/// choice unset (Acak semua).
 Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   WidgetTester tester, {
   String language = 'id',
   Map<String, Object> prefs = const {},
   bool menu = false,
   bool voiceInstalled = true,
+  String? order = 'notYetFirst',
 }) async {
-  SharedPreferences.setMockInitialValues({'language': language, ...prefs});
+  SharedPreferences.setMockInitialValues({
+    'language': language,
+    'n5_order': ?order,
+    ...prefs,
+  });
   await tester.runAsync(() async {
     await N5Deck.load();
     await CharStrokes.load();
@@ -83,7 +90,7 @@ void main() {
   testWidgets('the deck page: progress, defaults, topics with counts', (
     tester,
   ) async {
-    await openN5(tester);
+    await openN5(tester, order: null);
     final total = N5Deck.loaded!.words.length;
     expect(find.text('Semua $total'), findsOneWidget);
     expect(find.textContaining('/ $total hafal'), findsOneWidget);
@@ -95,7 +102,10 @@ void main() {
       seg('n5-direction').selected.single.toString(),
       'N5Direction.toMeaning',
     );
-    expect(seg('n5-order').selected.single.toString(), 'N5Order.notYetFirst');
+    expect(
+      tester.widget<Text>(find.byKey(const ValueKey('n5-order-value'))).data,
+      'Acak semua',
+    );
 
     // The folded topics open; a chip picks the topic.
     await tester.ensureVisible(find.byKey(const ValueKey('n5-topic-more')));

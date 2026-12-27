@@ -562,13 +562,41 @@
   "@n5Order": {
     "description": "Order of a session."
   },
-  "n5OrderNotYetFirst": "Not yet first",
-  "@n5OrderNotYetFirst": {
-    "description": "Due and Belum cards first, then new words in list order (default)."
-  },
-  "n5OrderShuffle": "Shuffle",
+  "n5OrderShuffle": "Shuffle all",
   "@n5OrderShuffle": {
-    "description": "Random new words, the session shuffled."
+    "description": "Order choice (default): due, Not yet and random new words, the whole session shuffled."
+  },
+  "n5OrderReviewsFirst": "Reviews first, new words shuffled",
+  "@n5OrderReviewsFirst": {
+    "description": "Order choice: due and Not yet cards first in their order, then new words at random."
+  },
+  "n5OrderNotYetFirst": "List order",
+  "@n5OrderNotYetFirst": {
+    "description": "Order choice: review cards first, then new words in list (kana) order. Was \"Not yet first\"."
+  },
+  "n5OrderShuffleHint": "Review cards and new words, mixed at random.",
+  "@n5OrderShuffleHint": {
+    "description": "One line under Shuffle all in the order sheet."
+  },
+  "n5OrderReviewsFirstHint": "Due and Not yet cards first, then new words at random.",
+  "@n5OrderReviewsFirstHint": {
+    "description": "One line under Reviews first in the order sheet."
+  },
+  "n5OrderNotYetFirstHint": "Review cards first, then new words in kana order (あ, い, う…).",
+  "@n5OrderNotYetFirstHint": {
+    "description": "One line under List order in the order sheet. No-break spaces (U+00A0) inside (あ, い, う…) keep the example on one line."
+  },
+  "n5OrderSheetTitle": "Card order",
+  "@n5OrderSheetTitle": {
+    "description": "Title of the order sheet (tap the Order row)."
+  },
+  "n5OrderSheetSubtitle": "Applies from the next session.",
+  "@n5OrderSheetSubtitle": {
+    "description": "Under the order sheet title."
+  },
+  "n5OrderDefault": "Default",
+  "@n5OrderDefault": {
+    "description": "Small badge on the default order choice."
   },
   "n5Topics": "Topics",
   "@n5Topics": {

@@ -1289,17 +1289,59 @@ abstract class AppLocalizations {
   /// **'Order'**
   String get n5Order;
 
-  /// Due and Belum cards first, then new words in list order (default).
+  /// Order choice (default): due, Not yet and random new words, the whole session shuffled.
   ///
   /// In en, this message translates to:
-  /// **'Not yet first'**
+  /// **'Shuffle all'**
+  String get n5OrderShuffle;
+
+  /// Order choice: due and Not yet cards first in their order, then new words at random.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews first, new words shuffled'**
+  String get n5OrderReviewsFirst;
+
+  /// Order choice: review cards first, then new words in list (kana) order. Was "Not yet first".
+  ///
+  /// In en, this message translates to:
+  /// **'List order'**
   String get n5OrderNotYetFirst;
 
-  /// Random new words, the session shuffled.
+  /// One line under Shuffle all in the order sheet.
   ///
   /// In en, this message translates to:
-  /// **'Shuffle'**
-  String get n5OrderShuffle;
+  /// **'Review cards and new words, mixed at random.'**
+  String get n5OrderShuffleHint;
+
+  /// One line under Reviews first in the order sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Due and Not yet cards first, then new words at random.'**
+  String get n5OrderReviewsFirstHint;
+
+  /// One line under List order in the order sheet. No-break spaces (U+00A0) inside (あ, い, う…) keep the example on one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Review cards first, then new words in kana order (あ, い, う…).'**
+  String get n5OrderNotYetFirstHint;
+
+  /// Title of the order sheet (tap the Order row).
+  ///
+  /// In en, this message translates to:
+  /// **'Card order'**
+  String get n5OrderSheetTitle;
+
+  /// Under the order sheet title.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies from the next session.'**
+  String get n5OrderSheetSubtitle;
+
+  /// Small badge on the default order choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get n5OrderDefault;
 
   /// Heading above the topic chips.
   ///

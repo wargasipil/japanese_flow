@@ -33,8 +33,15 @@ class N5CardState {
   bool get known => step > 0;
 }
 
-/// The order of a session (Pengaturan of the deck page).
-enum N5Order { notYetFirst, shuffle }
+/// The order of a session (the deck page's Urutan row). The names are the
+/// stored values (`n5_order`): keep them stable.
+/// - [shuffle] Acak semua (the default): due, Belum and random new words,
+///   the whole session shuffled.
+/// - [reviewsFirst] Ulangan dulu, kata baru acak: due (oldest first) and
+///   Belum cards in their order, then new words at random.
+/// - [notYetFirst] Urutan daftar: due and Belum cards, then new words in
+///   list (kana) order.
+enum N5Order { notYetFirst, shuffle, reviewsFirst }
 
 /// Spaced repetition for the N5 deck: Hafal pushes a card to 1, 3, 7, 14,
 /// 30, 60 days later; Belum resets it, and it waits for today. Saved as one
@@ -123,9 +130,11 @@ class N5Progress {
   int waiting(Iterable<N5Word> words, int today) =>
       due(words, today).length + notYet(words).length;
 
-  /// A session of up to [n5SessionSize] cards: due reviews first, then Belum
-  /// cards, then new words in list order. [N5Order.shuffle] takes random
-  /// new words and shuffles the session.
+  /// A session of up to [n5SessionSize] cards: due reviews first (oldest
+  /// first), then Belum cards, then new words. [N5Order.notYetFirst] keeps
+  /// the new words in list order, [N5Order.reviewsFirst] takes them at
+  /// random, [N5Order.shuffle] takes them at random and shuffles the whole
+  /// session.
   List<N5Word> session(
     List<N5Word> words, {
     required int today,
@@ -134,7 +143,7 @@ class N5Progress {
   }) {
     final rnd = random ?? Random();
     final fresh = this.fresh(words);
-    if (order == N5Order.shuffle) fresh.shuffle(rnd);
+    if (order != N5Order.notYetFirst) fresh.shuffle(rnd);
     final picked = [
       ...due(words, today),
       ...notYet(words),
