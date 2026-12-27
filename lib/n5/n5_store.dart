@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'jlpt_level.dart';
+
 /// Where the N5 progress JSON lives.
 abstract interface class N5Store {
   /// The saved JSON, or null when nothing is saved yet.
@@ -14,15 +16,19 @@ abstract interface class N5Store {
 /// JSON goes to a temp file first, then is renamed over the old one, so a
 /// crash mid-write never leaves half a file.
 class FileN5Store implements N5Store {
-  FileN5Store([this._folder]);
+  FileN5Store([this._folder, this.name = fileName]);
 
+  /// N5's file (1.1 and later); other levels use `<level>_progress.json`.
   static const fileName = 'n5_progress.json';
 
   final Future<Directory> Function()? _folder;
 
+  /// This store's file name.
+  final String name;
+
   Future<File> _file() async => File(
     '${(await (_folder ?? getApplicationDocumentsDirectory)()).path}'
-    '/$fileName',
+    '/$name',
   );
 
   @override
@@ -53,5 +59,7 @@ class MemoryN5Store implements N5Store {
   Future<void> save(String json) async => this.json = json;
 }
 
-/// The default store: the file, but memory on the web (no documents folder).
-N5Store defaultN5Store() => kIsWeb ? MemoryN5Store() : FileN5Store();
+/// The default store of [level]: its file, but memory on the web (no
+/// documents folder).
+N5Store defaultN5Store([JlptLevel level = JlptLevel.n5]) =>
+    kIsWeb ? MemoryN5Store() : FileN5Store(null, level.progressFile);

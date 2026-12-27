@@ -1,43 +1,55 @@
 import '../l10n/app_localizations.dart';
 
-/// The topics of the N5 deck, in the order of the chips. Every word is in
-/// exactly one (`tool/n5/n5_meanings.tsv`); the names are the ids in
-/// `assets/n5/deck.json`.
+/// The topics of the flashcard decks. Each level's deck lists its own
+/// topics in chip order (`assets/<level>/deck.json` "topics"); every word
+/// is in exactly one. The names are the stored ids (deck files, the saved
+/// topic choice): never rename one. N5 (1.2.0, merged with the JTC list)
+/// uses the first 21; N4/N3 add theirs below.
 enum N5Topic {
-  angka,
-  waktu,
-  keluarga,
+  ungkapan,
   orang,
+  keluarga,
   tubuh,
   makanan,
+  rumah,
   tempat,
+  perjalanan,
+  belanja,
+  sekolah,
+  pekerjaan,
+  hobi,
+  pakaian,
   alam,
+  waktu,
+  angka,
   benda,
-  kegiatan,
   kataKerja,
   kataSifat,
   kataTunjuk,
-  keterangan,
-  ungkapan,
-  lainnya;
+  keterangan;
 
   String label(AppLocalizations l) => switch (this) {
-    angka => l.n5TopicAngka,
-    waktu => l.n5TopicWaktu,
-    keluarga => l.n5TopicKeluarga,
+    ungkapan => l.n5TopicUngkapan,
     orang => l.n5TopicOrang,
+    keluarga => l.n5TopicKeluarga,
     tubuh => l.n5TopicTubuh,
     makanan => l.n5TopicMakanan,
+    rumah => l.n5TopicRumah,
     tempat => l.n5TopicTempat,
+    perjalanan => l.n5TopicPerjalanan,
+    belanja => l.n5TopicBelanja,
+    sekolah => l.n5TopicSekolah,
+    pekerjaan => l.n5TopicPekerjaan,
+    hobi => l.n5TopicHobi,
+    pakaian => l.n5TopicPakaian,
     alam => l.n5TopicAlam,
+    waktu => l.n5TopicWaktu,
+    angka => l.n5TopicAngka,
     benda => l.n5TopicBenda,
-    kegiatan => l.n5TopicKegiatan,
     kataKerja => l.n5TopicKataKerja,
     kataSifat => l.n5TopicKataSifat,
     kataTunjuk => l.n5TopicKataTunjuk,
     keterangan => l.n5TopicKeterangan,
-    ungkapan => l.n5TopicUngkapan,
-    lainnya => l.n5TopicLainnya,
   };
 }
 
@@ -49,7 +61,8 @@ bool isKanjiChar(String char) {
       c == 0x3005;
 }
 
-/// One card of the deck: 学校 / がっこう / gakkō / sekolah.
+/// One card of a deck: 学校 / がっこう / gakkō / sekolah, and (most cards)
+/// an example sentence from the JTC list.
 class N5Word {
   const N5Word({
     required this.word,
@@ -58,6 +71,9 @@ class N5Word {
     required this.topic,
     required this.en,
     required this.id,
+    this.example,
+    this.exampleId,
+    this.also,
   });
 
   factory N5Word.fromJson(Map<String, dynamic> json) => N5Word(
@@ -65,8 +81,11 @@ class N5Word {
     kana: json['k'] as String,
     romaji: json['r'] as String,
     topic: N5Topic.values.byName(json['t'] as String),
-    en: json['en'] as String,
+    en: json['en'] as String?,
     id: json['id'] as String,
+    example: json['x'] as String?,
+    exampleId: json['xi'] as String?,
+    also: json['a'] as String?,
   );
 
   /// How it is usually written: with kanji (学校), or the kana when the word
@@ -77,8 +96,20 @@ class N5Word {
   /// Hepburn with long-vowel macrons (gakkō).
   final String romaji;
   final N5Topic topic;
-  final String en;
+
+  /// The English meaning; null when there is none (English mode then shows
+  /// the Indonesian).
+  final String? en;
   final String id;
+
+  /// An example sentence in Japanese; ①② parts are on their own lines.
+  final String? example;
+
+  /// The example's Indonesian translation (lines like [example]).
+  final String? exampleId;
+
+  /// Other readings or spellings ("し" for 四): shown as "juga: し".
+  final String? also;
 
   /// A stable key for the saved progress (the deck order may change).
   String get key => '$word|$kana';
@@ -86,6 +117,7 @@ class N5Word {
   /// Whether the word is normally written in kana alone.
   bool get kanaOnly => !word.split('').any(isKanjiChar);
 
-  /// The meaning in the app's language (Indonesian, or English).
-  String meaning(String languageCode) => languageCode == 'en' ? en : id;
+  /// The meaning in the app's language (Indonesian, or English; Indonesian
+  /// when the card has no English).
+  String meaning(String languageCode) => languageCode == 'en' ? (en ?? id) : id;
 }

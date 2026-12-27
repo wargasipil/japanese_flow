@@ -38,6 +38,7 @@ class AboutCard extends StatelessWidget {
             for (final credit in [
               l.creditKanjiVG,
               l.creditTanos,
+              l.creditJtc,
               l.creditJmdict,
             ])
               Padding(

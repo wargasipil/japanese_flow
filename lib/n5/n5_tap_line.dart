@@ -70,7 +70,10 @@ class N5TapLine extends StatelessWidget {
           else
             SizedBox(
               height: fontSize * 1.2 + 16,
-              child: Center(
+              // Only as wide as the letter (Center alone would take the
+              // whole line, one letter per row).
+              child: Align(
+                widthFactor: 1,
                 child: Text(char, locale: _ja, style: style),
               ),
             ),

@@ -1217,6 +1217,18 @@ abstract class AppLocalizations {
   /// **'N5 Flashcard'**
   String get navN5;
 
+  /// Menu item: the N4 vocabulary flashcards (JTC list).
+  ///
+  /// In en, this message translates to:
+  /// **'N4 Flashcard'**
+  String get navN4;
+
+  /// Menu item: the N3 vocabulary flashcards (JTC list).
+  ///
+  /// In en, this message translates to:
+  /// **'N3 Flashcard'**
+  String get navN3;
+
   /// Small tag after a new menu item, until it is used once.
   ///
   /// In en, this message translates to:
@@ -1367,17 +1379,17 @@ abstract class AppLocalizations {
   /// **'Fewer'**
   String get n5TopicLess;
 
-  /// Topic: numbers and counting.
+  /// Topic: はい, どうぞ, もしもし.
   ///
   /// In en, this message translates to:
-  /// **'Numbers'**
-  String get n5TopicAngka;
+  /// **'Greetings & phrases'**
+  String get n5TopicUngkapan;
 
-  /// Topic: days, months, seasons, times.
+  /// Topic.
   ///
   /// In en, this message translates to:
-  /// **'Time'**
-  String get n5TopicWaktu;
+  /// **'Introductions & people'**
+  String get n5TopicOrang;
 
   /// Topic.
   ///
@@ -1385,16 +1397,10 @@ abstract class AppLocalizations {
   /// **'Family'**
   String get n5TopicKeluarga;
 
-  /// Topic.
-  ///
-  /// In en, this message translates to:
-  /// **'People & jobs'**
-  String get n5TopicOrang;
-
   /// Topic: body and health.
   ///
   /// In en, this message translates to:
-  /// **'Body'**
+  /// **'Body & health'**
   String get n5TopicTubuh;
 
   /// Topic.
@@ -1403,29 +1409,77 @@ abstract class AppLocalizations {
   /// **'Food & drink'**
   String get n5TopicMakanan;
 
-  /// Topic.
+  /// N5 Flashcard topic chip: Home.
   ///
   /// In en, this message translates to:
-  /// **'Places & directions'**
-  String get n5TopicTempat;
+  /// **'Home'**
+  String get n5TopicRumah;
 
   /// Topic.
   ///
   /// In en, this message translates to:
-  /// **'Nature & weather'**
+  /// **'Town & places'**
+  String get n5TopicTempat;
+
+  /// N5 Flashcard topic chip: Travel & directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel & directions'**
+  String get n5TopicPerjalanan;
+
+  /// N5 Flashcard topic chip: Shopping & money.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping & money'**
+  String get n5TopicBelanja;
+
+  /// N5 Flashcard topic chip: School & study.
+  ///
+  /// In en, this message translates to:
+  /// **'School & study'**
+  String get n5TopicSekolah;
+
+  /// N5 Flashcard topic chip: Work.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get n5TopicPekerjaan;
+
+  /// N5 Flashcard topic chip: Hobbies & holidays.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies & holidays'**
+  String get n5TopicHobi;
+
+  /// N5 Flashcard topic chip: Clothes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes'**
+  String get n5TopicPakaian;
+
+  /// Topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather & nature'**
   String get n5TopicAlam;
+
+  /// Topic: days, months, seasons, times.
+  ///
+  /// In en, this message translates to:
+  /// **'Time & dates'**
+  String get n5TopicWaktu;
+
+  /// Topic: numbers and counting.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers'**
+  String get n5TopicAngka;
 
   /// Topic: objects, clothes, vehicles.
   ///
   /// In en, this message translates to:
   /// **'Things'**
   String get n5TopicBenda;
-
-  /// Topic: activities, study, language.
-  ///
-  /// In en, this message translates to:
-  /// **'Activities & school'**
-  String get n5TopicKegiatan;
 
   /// Topic.
   ///
@@ -1436,7 +1490,7 @@ abstract class AppLocalizations {
   /// Topic.
   ///
   /// In en, this message translates to:
-  /// **'Adjectives & colors'**
+  /// **'Adjectives'**
   String get n5TopicKataSifat;
 
   /// Topic: これ, あそこ, どこ, なに.
@@ -1448,20 +1502,8 @@ abstract class AppLocalizations {
   /// Topic: とても, もう, そして, でも.
   ///
   /// In en, this message translates to:
-  /// **'Adverbs & connectors'**
+  /// **'Adverbs & others'**
   String get n5TopicKeterangan;
-
-  /// Topic: はい, どうぞ, もしもし.
-  ///
-  /// In en, this message translates to:
-  /// **'Expressions'**
-  String get n5TopicUngkapan;
-
-  /// Topic: the rest.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get n5TopicLainnya;
 
   /// The solid button of the N5 page.
   ///
@@ -1516,6 +1558,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meaning'**
   String get n5LabelMeaning;
+
+  /// Card back: label above the example sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get n5LabelExample;
+
+  /// Card back: other readings/spellings of the word, e.g. "juga: し".
+  ///
+  /// In en, this message translates to:
+  /// **'also: {alts}'**
+  String n5AlsoRead(String alts);
+
+  /// Tooltip of the small speaker next to the example sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the example'**
+  String get n5SpeakExample;
 
   /// Hint under the tappable kana/kanji on the card back.
   ///
@@ -1636,6 +1696,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Readings and English meanings: JMdict, EDRDG (CC BY-SA 4.0)'**
   String get creditJmdict;
+
+  /// Tentang: credit for the JTC word lists and example sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'N5-N3 word lists: Japan Tech Career (japantechcareer.com)'**
+  String get creditJtc;
 
   /// Tooltip of the ⋯ button on the N5 progress card.
   ///

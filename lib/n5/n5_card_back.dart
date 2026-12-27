@@ -3,13 +3,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'n5_card_frame.dart';
+import 'n5_example.dart';
 import 'n5_letters.dart';
 import 'n5_tap_line.dart';
 import 'n5_word.dart';
 
 /// The back of a card: the kanji (tappable kanji), the kana line (every
-/// letter tappable, big enough for a finger) with romaji, the hint "Ketuk
-/// huruf untuk cara menulis", and the meaning in the app's language. A word
+/// letter tappable, big enough for a finger) with romaji and other readings
+/// ("juga: し"), the hint "Ketuk huruf untuk cara menulis", the meaning in
+/// the app's language, and the example sentence ([N5Example]). A word
 /// normally written in kana says "Biasa ditulis kana" instead of the kanji.
 class N5CardBack extends StatelessWidget {
   const N5CardBack({
@@ -17,17 +19,27 @@ class N5CardBack extends StatelessWidget {
     required this.word,
     required this.onLetter,
     required this.onSpeak,
+    required this.onSpeakExample,
   });
 
   final N5Word word;
   final ValueChanged<String> onLetter;
   final VoidCallback onSpeak;
 
+  /// Reads the example sentence aloud.
+  final VoidCallback onSpeakExample;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     final lang = Localizations.localeOf(context).languageCode;
+    final divider = Divider(
+      height: 1,
+      indent: 48,
+      endIndent: 48,
+      color: colors.outlineVariant,
+    );
     Widget label(String text) => Padding(
       padding: const EdgeInsets.only(bottom: 2),
       child: Text(
@@ -86,6 +98,19 @@ class N5CardBack extends StatelessWidget {
               ),
               romaji,
             ],
+            if (word.also case final also?)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  l.n5AlsoRead(also),
+                  key: const ValueKey('n5-also'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: colors.onSurfaceVariant,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -106,12 +131,7 @@ class N5CardBack extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 14),
-              child: Divider(
-                height: 1,
-                indent: 48,
-                endIndent: 48,
-                color: colors.outlineVariant,
-              ),
+              child: divider,
             ),
             label(l.n5LabelMeaning),
             Padding(
@@ -127,6 +147,13 @@ class N5CardBack extends StatelessWidget {
                 ),
               ),
             ),
+            if (word.example != null) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                child: divider,
+              ),
+              N5Example(word: word, onSpeak: onSpeakExample),
+            ],
           ],
         ),
       ),

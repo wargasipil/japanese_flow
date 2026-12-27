@@ -16,10 +16,14 @@ Steps:
          tool/n5/n5_crosscheck.md (Tanos vs old 4級).
   (tool/n5/n5_meanings.tsv: topic, short English, Indonesian, note per
    word; written by hand from n5_base.json.)
-  python3 tool/n5/build_n5.py deck --src ~/jfn5_data
-      -> assets/n5/deck.json + assets/n5/strokes.json (KanjiVG strokes of
-         every kanji and every kana in the deck that
-         assets/kana_strokes.json lacks, e.g. small kana).
+  python3 tool/n5/merge_n5.py --src ~/jfn5_data
+      -> tool/n5/n5_words.tsv: our 690 words + the JTC N5 list (1.2.0,
+         see its docstring and tool/n5/n5_merge_report.md).
+  python3 tool/n5/build_n5.py deck --level n5 --src ~/jfn5_data
+      -> assets/<level>/deck.json (from tool/n5/<level>_words.tsv) +
+         assets/<level>/strokes.json (KanjiVG strokes of every kanji and
+         kana in the deck that assets/kana_strokes.json and the easier
+         levels' strokes files lack, e.g. small kana).
 """
 import argparse
 import csv
@@ -267,13 +271,6 @@ def cmd_base(src):
           f'{len(not_in_n5)}, deck-only {len(not_in_old)}')
 
 
-TOPICS = [
-    'angka', 'waktu', 'keluarga', 'orang', 'tubuh', 'makanan', 'tempat',
-    'alam', 'benda', 'kegiatan', 'kataKerja', 'kataSifat', 'kataTunjuk',
-    'keterangan', 'ungkapan', 'lainnya',
-]
-
-# Every small kana gets strokes, also the ones no word uses yet.
 SMALL_KANA = 'っゃゅょぁぃぅぇぉッャュョァィゥェォ'
 
 
@@ -296,60 +293,100 @@ def load_kanjivg(path, chars):
     return out
 
 
-def cmd_deck(src):
-    base = json.load(open(os.path.join(HERE, 'n5_base.json'), encoding='utf-8'))
-    rows = {}
-    with open(os.path.join(HERE, 'n5_meanings.tsv'), encoding='utf-8') as f:
-        for r in csv.DictReader(f, delimiter='\t'):
-            rows[(r['word'], r['kana'])] = r
-    deck = []
-    problems = []
-    for w in base:
-        r = rows.get((w['word'], w['kana']))
-        if r is None:
-            problems.append(f"no meaning row: {w['word']} {w['kana']}")
-            continue
-        if r['topic'] not in TOPICS:
-            problems.append(f"bad topic {r['topic']!r}: {w['word']}")
-        for key in ('en', 'id'):
-            if not r[key].strip():
-                problems.append(f'no {key}: {w["word"]}')
-        deck.append({
-            'w': w['word'], 'k': w['kana'], 'r': w['romaji'],
-            't': r['topic'], 'en': r['en'].strip(), 'id': r['id'].strip(),
-        })
-    extra = set(rows) - {(w['word'], w['kana']) for w in base}
-    problems += [f'meaning row not in base: {k}' for k in sorted(extra)]
-    if problems:
-        print('\n'.join(problems))
-        sys.exit(1)
-    os.makedirs(os.path.join(APP, 'assets', 'n5'), exist_ok=True)
-    with open(os.path.join(APP, 'assets', 'n5', 'deck.json'), 'w',
-              encoding='utf-8') as f:
-        json.dump({'topics': TOPICS, 'words': deck}, f, ensure_ascii=False,
-                  separators=(',', ':'))
-    kana_have = set(json.load(open(os.path.join(APP, 'assets',
-                                                'kana_strokes.json'),
-                                   encoding='utf-8')))
-    chars = set(SMALL_KANA) - kana_have
-    for w in deck:
+
+# The JLPT levels of the flashcard decks, easiest first. Each level's
+# strokes file holds only the characters no easier level (and no
+# assets/kana_strokes.json) has, so the app merges them all.
+LEVELS = ['n5', 'n4', 'n3']
+
+
+def level_topics(level):
+    """The topic ids of a level, in chip order."""
+    if level == 'n5':
+        from merge_n5 import TOPICS as n5_topics
+        return n5_topics
+    raise SystemExit(f'no topic list for {level} yet')
+
+
+def read_words(level):
+    """tool/n5/<level>_words.tsv (written by merge_n5.py for N5)."""
+    path = os.path.join(HERE, f'{level}_words.tsv')
+    with open(path, encoding='utf-8') as f:
+        return list(csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE))
+
+
+def deck_chars(words):
+    """Every kanji and kana of the cards' word and kana (not ～ 、 ー)."""
+    chars = set()
+    for w in words:
         for c in w['w'] + w['k']:
             if c == 'ー':
                 continue
-            if is_kanji(c) or c not in kana_have:
+            o = ord(c)
+            if is_kanji(c) or 0x3041 <= o <= 0x30FF:
                 chars.add(c)
+    return chars
+
+
+def cmd_deck(src, level):
+    topics = level_topics(level)
+    rows = read_words(level)
+    deck = []
+    problems = []
+    seen = set()
+    for r in rows:
+        key = (r['word'], r['kana'])
+        if key in seen:
+            problems.append(f'duplicate: {key}')
+        seen.add(key)
+        if r['topic'] not in topics:
+            problems.append(f"bad topic {r['topic']!r}: {r['word']}")
+        if not r['id'].strip() or not r['romaji'].strip():
+            problems.append(f"no id/romaji: {r['word']}")
+        card = {'w': r['word'], 'k': r['kana'], 'r': r['romaji'],
+                't': r['topic'], 'id': r['id'].strip()}
+        if r['en'].strip():
+            card['en'] = r['en'].strip()
+        if r['also'].strip():
+            card['a'] = r['also'].strip()
+        if r['example'].strip():
+            card['x'] = r['example'].replace('\\n', '\n')
+            if r['example_id'].strip():
+                card['xi'] = r['example_id'].replace('\\n', '\n')
+        deck.append(card)
+    if problems:
+        print('\n'.join(problems))
+        sys.exit(1)
+    os.makedirs(os.path.join(APP, 'assets', level), exist_ok=True)
+    with open(os.path.join(APP, 'assets', level, 'deck.json'), 'w',
+              encoding='utf-8', newline='\n') as f:
+        json.dump({'level': level, 'topics': topics, 'words': deck}, f,
+                  ensure_ascii=False, separators=(',', ':'))
+
+    # Strokes: what kana_strokes.json and the easier levels lack.
+    have = set(json.load(open(os.path.join(APP, 'assets',
+                                           'kana_strokes.json'),
+                              encoding='utf-8')))
+    for lower in LEVELS[:LEVELS.index(level)]:
+        path = os.path.join(APP, 'assets', lower, 'strokes.json')
+        have |= set(json.load(open(path, encoding='utf-8')))
+    chars = deck_chars(deck) - have
+    if level == 'n5':
+        chars |= set(SMALL_KANA) - have
     strokes = load_kanjivg(os.path.join(src, 'kanjivg.xml.gz'), chars)
     missing = sorted(chars - set(strokes))
     if missing:
         print('no KanjiVG strokes for', ''.join(missing))
         sys.exit(1)
-    with open(os.path.join(APP, 'assets', 'n5', 'strokes.json'), 'w',
-              encoding='utf-8') as f:
+    with open(os.path.join(APP, 'assets', level, 'strokes.json'), 'w',
+              encoding='utf-8', newline='\n') as f:
         json.dump({c: strokes[c] for c in sorted(strokes)}, f,
                   ensure_ascii=False, separators=(',', ':'))
     kanji = [c for c in strokes if is_kanji(c)]
-    by_topic = {t: sum(1 for w in deck if w['t'] == t) for t in TOPICS}
-    print(f'deck: {len(deck)} words, {len(kanji)} kanji, '
+    by_topic = {t: sum(1 for w in deck if w['t'] == t) for t in topics}
+    print(f'{level} deck: {len(deck)} words, {sum(1 for w in deck if "x" in w)} '
+          f'with an example, {sum(1 for w in deck if "en" not in w)} without '
+          f'English; strokes: {len(kanji)} kanji, '
           f'{len(strokes) - len(kanji)} extra kana; topics {by_topic}')
 
 
@@ -357,8 +394,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('step', choices=['base', 'deck'])
     ap.add_argument('--src', default=os.path.expanduser('~/jfn5_data'))
+    ap.add_argument('--level', default='n5', choices=LEVELS)
     a = ap.parse_args()
-    cmd_base(a.src) if a.step == 'base' else cmd_deck(a.src)
+    cmd_base(a.src) if a.step == 'base' else cmd_deck(a.src, a.level)
 
 
 if __name__ == '__main__':

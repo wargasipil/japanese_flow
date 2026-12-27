@@ -635,6 +635,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get navN5 => 'N5 Flashcard';
 
   @override
+  String get navN4 => 'N4 Flashcard';
+
+  @override
+  String get navN3 => 'N3 Flashcard';
+
+  @override
   String get badgeNew => 'Baru';
 
   @override
@@ -718,52 +724,67 @@ class AppLocalizationsId extends AppLocalizations {
   String get n5TopicLess => 'Lebih sedikit';
 
   @override
-  String get n5TopicAngka => 'Angka';
+  String get n5TopicUngkapan => 'Salam & ungkapan';
 
   @override
-  String get n5TopicWaktu => 'Waktu';
+  String get n5TopicOrang => 'Perkenalan & orang';
 
   @override
   String get n5TopicKeluarga => 'Keluarga';
 
   @override
-  String get n5TopicOrang => 'Orang & pekerjaan';
-
-  @override
-  String get n5TopicTubuh => 'Tubuh';
+  String get n5TopicTubuh => 'Tubuh & kesehatan';
 
   @override
   String get n5TopicMakanan => 'Makanan & minuman';
 
   @override
-  String get n5TopicTempat => 'Tempat & arah';
+  String get n5TopicRumah => 'Rumah';
 
   @override
-  String get n5TopicAlam => 'Alam & cuaca';
+  String get n5TopicTempat => 'Kota & tempat';
+
+  @override
+  String get n5TopicPerjalanan => 'Perjalanan & arah';
+
+  @override
+  String get n5TopicBelanja => 'Belanja & uang';
+
+  @override
+  String get n5TopicSekolah => 'Sekolah & belajar';
+
+  @override
+  String get n5TopicPekerjaan => 'Pekerjaan';
+
+  @override
+  String get n5TopicHobi => 'Hobi & liburan';
+
+  @override
+  String get n5TopicPakaian => 'Pakaian';
+
+  @override
+  String get n5TopicAlam => 'Cuaca & alam';
+
+  @override
+  String get n5TopicWaktu => 'Waktu & tanggal';
+
+  @override
+  String get n5TopicAngka => 'Angka';
 
   @override
   String get n5TopicBenda => 'Benda';
 
   @override
-  String get n5TopicKegiatan => 'Kegiatan & sekolah';
-
-  @override
   String get n5TopicKataKerja => 'Kata kerja';
 
   @override
-  String get n5TopicKataSifat => 'Kata sifat & warna';
+  String get n5TopicKataSifat => 'Kata sifat';
 
   @override
   String get n5TopicKataTunjuk => 'Kata tunjuk & tanya';
 
   @override
-  String get n5TopicKeterangan => 'Keterangan & penghubung';
-
-  @override
-  String get n5TopicUngkapan => 'Ungkapan';
-
-  @override
-  String get n5TopicLainnya => 'Lainnya';
+  String get n5TopicKeterangan => 'Kata keterangan & lainnya';
 
   @override
   String get n5Start => 'Mulai belajar';
@@ -792,6 +813,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get n5LabelMeaning => 'Arti';
+
+  @override
+  String get n5LabelExample => 'Contoh';
+
+  @override
+  String n5AlsoRead(String alts) {
+    return 'juga: $alts';
+  }
+
+  @override
+  String get n5SpeakExample => 'Dengarkan contoh';
 
   @override
   String get n5TapLetters => 'Ketuk huruf untuk cara menulis';
@@ -865,6 +897,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get creditJmdict =>
       'Bacaan dan arti Inggris: JMdict, EDRDG (CC BY-SA 4.0)';
+
+  @override
+  String get creditJtc =>
+      'Daftar kata N5-N3: Japan Tech Career (japantechcareer.com)';
 
   @override
   String get n5MoreActions => 'Lainnya';

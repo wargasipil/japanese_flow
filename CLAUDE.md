@@ -44,7 +44,7 @@ the table.
 - Bottom bar (`lib/app_shell.dart`, `lib/app_bottom_bar.dart`): exactly three
   items, current page | menu | account. New pages go in the menu (`pages` in
   `lib/app_home.dart`), not in the bar. Menu groups: Beranda, "Kana"
-  (Hiragana, Katakana), "Kosakata" (N5 Flashcard), "Aplikasi" (Pengaturan).
+  (Hiragana, Katakana), "Kosakata" (N5 Flashcard, then N4, N3), "Aplikasi" (Pengaturan).
   `MenuPage.badge` puts a small tag after a label ("Baru").
 - A menu page can have sub-pages (`MenuPage.subPages`, `lib/sub_pages.dart`):
   the top bar shows the sub-page's title with a Back arrow, system Back and
@@ -397,23 +397,35 @@ artifacts.
   `lib/n5/`; `N5Controller` (kept by `AppHome`) holds the deck, the progress
   and the page choices; `N5Services` (store, voice, clock, random) is
   injectable through `MainApp(n5Services:)` for tests and tools.
-- Deck = N5 **vocabulary only** (`assets/n5/deck.json`, 690 words, 16
-  topics, every word in exactly one). Word (学校, or the kana when JMdict
-  says "usually written in kana"), kana, romaji (Hepburn with macrons:
-  gakkō, ōkii; ei/ii stay: sensei), topic, English and Indonesian meaning.
-  The meaning follows the app language.
-- Page: progress "48 / 690 hafal" (last answer Hafal) + "N kartu Belum
+- Deck = N5 **vocabulary only** (`assets/n5/deck.json`, 1309 words since
+  1.2.0, 21 topics, every word in exactly one). Word (学校, or the kana when
+  JMdict says "usually written in kana"), kana, romaji (Hepburn with
+  macrons: gakkō, ōkii; ei/ii stay: sensei), topic, English and Indonesian
+  meaning, and (1122 cards) an example sentence with its Indonesian
+  translation, plus other readings ("juga: し"). The meaning follows the
+  app language (a card without English would show the Indonesian; N5 has
+  none).
+- **1.2.0 = our 690 + the JTC N5 list** (San's "a", "don't remove our
+  wordlist"): see "Levels (N5, N4, N3)" below.
+- Page: progress "48 / 1309 hafal" (last answer Hafal; the level's total) +
+  "N kartu Belum
   menunggu hari ini" (Belum cards + Hafal cards due), then three choices
   kept in shared_preferences (`n5_*` keys): **Tulisan di depan** Kana
   (default) / Kanji, **Arah** Jepang -> Arti (default) / Arti -> Jepang,
-  the **Urutan** row (see "Urutan" below), and the topic chips (Semua + 16,
-  "+ N lagi" folds the rest). Mulai belajar is the one solid button, in a
+  the **Urutan** row (see "Urutan" below), and the topic chips (Semua + the
+  level's topics in the deck's order, "+ N lagi" folds all but the first 6). Mulai belajar is the one solid button, in a
   fixed footer with a top border; the page above scrolls (24 dp under the
   last chip row, so every chip is reachable).
 - Study (`N5StudyPage`, a pushed route): the front flips on any tap
   (or Balik kartu). The back: KANJI line (kanji letters tappable), KANA ·
   ROMAJI line (every kana tappable, >= 44 dp targets, dotted underline;
-  ー is not a letter), "Ketuk huruf untuk cara menulis", ARTI. A kana-only
+  ー ～ 、 are not letters; a long phrase wraps, untappable kana are only
+  as wide as the letter), "juga: …" (other readings), "Ketuk huruf untuk
+  cara menulis", ARTI, then CONTOH (`N5Example`, 1.2.0): the example
+  sentence (wraps; ①② parts on their own lines) with a small speaker that
+  reads it, and below it, muted, the Indonesian translation in Indonesian
+  mode only (English mode: the sentence only; the JTC lists have no
+  English). A kana-only
   word shows "Biasa ditulis kana" and kana in both Tulisan modes. Belum /
   Hafal (solid) with "Belum: muncul lagi di sesi ini · Hafal: muncul lagi
   dalam N hari". The speaker reads the kana with the phone's ja-JP TTS
@@ -425,7 +437,8 @@ artifacts.
   later. Session = up to 20: due reviews (oldest first), then Belum cards,
   then new words; the Urutan choice decides how new words are picked and
   whether the session is shuffled (below). Days are local
-  midnights (`n5Day`). Saved as one JSON file `n5_progress.json` in the
+  midnights (`n5Day`). Saved as one JSON file per level, `n5_progress.json`
+  (N4: `n4_progress.json`...) in the
   app documents dir (`path_provider`), written to `.tmp` and renamed
   (atomic); keys are `word|kana`, so the deck order may change.
 - Writing sheet (`showLetterSheet`, `N5LetterSheet`): the kana sheet's
@@ -433,28 +446,40 @@ artifacts.
   then kana, each once) to jump between letters. Kanji header: "Kanji",
   "<n> goresan · dari 学校" (no meanings/readings: that is a later kanji
   deck). Strokes: `CharStrokes` merges `assets/kana_strokes.json` with
-  `assets/n5/strokes.json` (KanjiVG, CC BY-SA 3.0: 418 deck kanji + 々 +
-  the small kana っゃゅょぁぃぅぇぉ and katakana).
-- Data: `python3 tool/n5/build_n5.py base` (sources in its docstring:
+  every shipped level's `assets/<level>/strokes.json` (KanjiVG, CC BY-SA
+  3.0; N5: 611 deck kanji + 々 + the small kana っゃゅょぁぃぅぇぉ and
+  katakana; a harder level's file has only the letters no easier level
+  has).
+- Data (1.1, our 690): `python3 tool/n5/build_n5.py base` (sources in its docstring:
   Tanos N5 via github.com/stephenmk/yomitan-jlpt-vocab `original_data/n5.csv`
   with JMdict ids, since tanos.co.uk no longer resolves; old official 4級
   list from thbz.org; JMdict_e.gz; kanjivg-<date>.xml.gz; downloaded to
   `~/jfn5_data`) -> `tool/n5/n5_base.json` + `tool/n5/n5_crosscheck.md`
-  (what was dropped, added from 4級, respelled, shown in kana). Topics,
-  short English and the Indonesian meanings live in
+  (what was dropped, added from 4級, respelled, shown in kana). Topic hints,
+  short English and the Indonesian meanings of our 690 live in
   `tool/n5/n5_meanings.tsv` (word, kana, topic, en, id, note; edit there).
-  `python3 tool/n5/build_n5.py deck` -> `assets/n5/deck.json` +
-  `assets/n5/strokes.json` (fails on a missing row, topic or stroke).
-  Credits in Tentang: KanjiVG, Tanos (CC BY), JMdict/EDRDG (CC BY-SA 4.0).
-- Tests: `test/n5_deck_test.dart` (no duplicates, every field, topic counts
-  add up, strokes for every letter except ー, romaji), `test/n5_progress_test.dart`
+  1.2.0: `python3 tool/n5/merge_n5.py` -> `tool/n5/n5_words.tsv` (every
+  card) + `tool/n5/n5_merge_report.md`, then `python3 tool/n5/build_n5.py
+  deck --level n5` -> `assets/n5/deck.json` + `assets/n5/strokes.json`
+  (fails on a duplicate, a missing field, topic or stroke). See "Levels".
+  Credits in Tentang: KanjiVG, Tanos (CC BY), Japan Tech Career (word lists
+  N5-N3, japantechcareer.com), JMdict/EDRDG (CC BY-SA 4.0).
+- Tests: `test/n5_deck_test.dart` (no duplicates, every field, our 690 kept
+  exactly, examples split right, "juga", 21 topics + counts add up, strokes
+  for every letter except ー ～ 、, romaji), `test/jlpt_levels_test.dart`
+  (level assets and files, 1.1 progress counts on the merged deck, an old
+  topic name is Semua, per-level progress/topic/"Baru" isolation with a
+  small N4 deck), `test/n5_progress_test.dart`
   (intervals, reset, due counting over days, sessions, requeue, settings
   defaults + persistence), `test/n5_page_test.dart` (menu, page, flip,
   Belum/Hafal, Tulisan/Arah, kana-only, letter + kanji sheets, voice sheet,
-  language switch, end of a session).
+  language switch, example in id/en + its speaker, "juga", end of a
+  session; `openN5(progress:)` seeds saved progress).
 - Look: `flutter test tool/render_n5_test.dart --dart-define=OUT=<dir>`
-  renders every screen (menu, deck, deck scrolled to the end, fronts, backs, reverse, sheets, voice,
-  done) light/dark x id/en at 390 x 844 with Noto Sans CJK. Flutter test
+  renders every screen (menu, deck, all topics, deck scrolled to the end, fronts, backs with
+  examples (`n5_back`, `_juga`, `_phrase`, `_long`), reverse, sheets, voice,
+  done) light/dark x id/en at 390 x 844 with Noto Sans CJK
+  (`--dart-define=JTL5_ONLY=true`: only menu, deck, topics and backs). Flutter test
   draws text without a font family as boxes: the tool names the app bar
   font, and `StrokePlayer` passes the page font to the stroke numbers.
 - Android: `<queries>` has the `TTS_SERVICE` intent (Android 11+ package
@@ -499,3 +524,77 @@ artifacts.
   predictable (`order: null` = unset). Renders `n5_order_row|sheet|
   sheet_list_*` in `tool/render_n5_test.dart`. The hint's "(あ, い, う…)"
   has no-break spaces so it stays on one line.
+
+## Levels (N5, N4, N3)
+
+San's plan (2026-12-27): JLPT N5, N4 and N3 flashcards from the Japan Tech
+Career (JTC) dictionaries he committed in `tool/n5/sources/`
+(`n5|n4|n3_dictionary.json`: `{level, themes, words[{order, id, theme,
+kana, kanji, romaji, meaning_id, example}]}`). Built in three cards: JTL5
+(N5 merge + this infrastructure, 1.2.0+6), JTL4 (N4, 1.3.0+7), JTL3 (N3,
+1.4.0+8). Each level commits locally; San pushes after N3.
+
+- **One page widget for every level**: `JlptLevel` (`lib/n5/jlpt_level.dart`:
+  n5, n4, n3; `shipped` = the levels in the menu, add a level there when its
+  deck is built) gives the deck asset `assets/<level>/deck.json`, the
+  strokes file `assets/<level>/strokes.json`, the progress file
+  `<level>_progress.json` and the menu label. `AppHome` keeps one
+  `N5Controller(level:)` per shipped level and adds one menu item each to
+  Kosakata ("N5 Flashcard", "N4 Flashcard", "N3 Flashcard"; page ids
+  `n5`/`n4`/`n3`, Lucide `layers`, "Baru" per level). The `N5*` classes
+  are the flashcard module of all levels (the name stayed to keep the
+  diff small).
+- Per level: the progress file (`N5Services(stores:)` / `storeFor(level)`;
+  N5 keeps `n5_progress.json` so 1.1 progress stays), the topic
+  (`n5_topic`, `n4_topic`...; `N5Settings.topicOf/setTopic`, a saved topic
+  the deck does not have is Semua), the "Baru" flag (`n5_seen`,
+  `n4_seen`...), Atur ulang (topic or all of that level) and "N / total
+  hafal". Shared app-wide: Tulisan, Arah, Urutan (`n5_front`,
+  `n5_direction`, `n5_order`).
+- Topics: `N5Topic` holds every topic id of every level (stored names,
+  never rename); each deck lists its own in chip order (`topics` in the
+  deck file), labels are `n5Topic<Name>` ARB keys. N4/N3 add their ids
+  to the enum.
+- Deck file: `{level, topics, words[{w, k, r, t, id, en?, x?, xi?, a?}]}`:
+  word, kana, romaji, topic, Indonesian, English (missing = the app shows
+  the Indonesian), example sentence + its Indonesian (①② parts on their
+  own lines, `\n`), other readings ("juga").
+- Shared JTC helpers: `tool/n5/jtc.py` (clean kana/kanji: `（する）/（な）`
+  tails dropped, `（お）` kept as お, `・` alternatives -> "juga", "-"
+  kanji = none, ～ mirrored into the kanji; `split_example` = the
+  translation starts at the first bracket followed by Latin text;
+  `clean_meaning` = lower-case except proper nouns (`PROPER`), half-width
+  brackets; `JMdict` index + `english()` = the first sense's 1-3 glosses).
+  Romaji are always generated from the kana (`romaji.py`; phrases spelled
+  in `merge_n5.py` `ROMAJI`, particle は = wa).
+
+### N5 merge (1.2.0, `tool/n5/merge_n5.py`)
+
+- Our 690 stay EXACTLY (word, kana, romaji, en, id: the progress keys
+  `word|kana`); a JTC row with the same kana + kanji (488) or the same
+  kana in another spelling (17, checked by hand, listed in
+  `tool/n5/n5_merge_report.md`) only adds its example and its other
+  readings. Same kana but another word (れい 例/零, かみ 髪/紙, とまる
+  泊/止, おく 億/置, かえる 変/帰) = new cards (`NOT_SAME`). JTC's own
+  duplicates (22) are dropped (a different meaning of a new word is
+  joined with "; "). 619 new words: JTC's Indonesian (tidied), romaji from
+  the kana, English from JMdict, or by hand (`EN`, 154: phrases,
+  counters, and where JMdict's first entry is another word, タイ "tie").
+  JTC typos fixed in `SPELL`/`EX_FIX`/`XI_FIX` (作動 -> 茶道, 十に -> 十二,
+  missing translations). Result 1309 cards, 1122 with an example, 0
+  without English, 611 kanji with strokes (was 418).
+- **21 N5 topics** (ids): ungkapan Salam & ungkapan, orang Perkenalan &
+  orang, keluarga, tubuh Tubuh & kesehatan, makanan Makanan & minuman,
+  rumah, tempat Kota & tempat, perjalanan Perjalanan & arah, belanja
+  Belanja & uang (gifts, post, bank too), sekolah Sekolah & belajar,
+  pekerjaan, hobi Hobi & liburan, pakaian, alam Cuaca & alam, waktu Waktu &
+  tanggal, angka, benda, kataKerja, kataSifat, kataTunjuk Kata tunjuk &
+  tanya, keterangan Kata keterangan & lainnya. Rule (San): a word that
+  clearly belongs to a situation goes there (薬 -> tubuh, 着る -> pakaian,
+  駅 and directions -> perjalanan), otherwise its word type (大きい ->
+  kataSifat). Ours start from their 1.1 topic (`OLD_TOPIC`: kegiatan ->
+  hobi, lainnya -> keterangan), JTC words from their JTC theme
+  (`THEME_TOPIC`) unless JMdict's word type says verb/adjective/adverb/
+  pronoun/expression; counters by their counter (時/分/日 -> waktu, 個/台/
+  人/歳/階 -> angka); hand choices in `_TOPIC_LISTS`. 1.1's topic ids
+  kegiatan and lainnya are gone (a saved one = Semua).

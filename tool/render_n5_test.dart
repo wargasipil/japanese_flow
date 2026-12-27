@@ -66,6 +66,8 @@ String _seed(N5Deck deck) {
 void main() {
   testWidgets('render N5 Flashcard', (tester) async {
     const out = String.fromEnvironment('OUT', defaultValue: '/tmp');
+    // --dart-define=JTL5_ONLY=true: only the menu, deck and card backs.
+    const jtl5Only = bool.fromEnvironment('JTL5_ONLY');
     await tester.runAsync(() async {
       // Ahem: text styles without a family (the app bar title).
       for (final family in [
@@ -199,6 +201,37 @@ void main() {
 
         await app();
         await shot('n5_deck_$tag');
+        // The merged topics (1.2.0): all 21 chips open.
+        await tester.ensureVisible(find.byKey(const ValueKey('n5-topic-more')));
+        await tester.tap(find.byKey(const ValueKey('n5-topic-more')));
+        await tester.pumpAndSettle();
+        await tester.drag(
+          find.byKey(const ValueKey('n5-page')),
+          const Offset(0, -300),
+        );
+        await tester.pumpAndSettle();
+        await shot('n5_deck_topics_$tag');
+
+        // The back with the example sentence (1.2.0): ours with JTC's
+        // example, "juga" readings, a JTC phrase, the longest example.
+        await study(word('学校'), flipped: true);
+        await shot('n5_back_$tag');
+        await study(word('医者'), flipped: true);
+        await shot('n5_back_juga_$tag');
+        await study(word('どうぞお上がりください'), flipped: true);
+        await shot('n5_back_phrase_$tag');
+        final longest = deck.words.reduce(
+          (a, b) =>
+              (a.example ?? '').length + (a.exampleId ?? '').length >=
+                  (b.example ?? '').length + (b.exampleId ?? '').length
+              ? a
+              : b,
+        );
+        await study(longest, flipped: true);
+        await shot('n5_back_long_$tag');
+        if (jtl5Only) continue;
+
+        await app();
         // Scrolled to the end: the last chip row clears the footer.
         await tester.drag(
           find.byKey(const ValueKey('n5-page')),
@@ -252,8 +285,6 @@ void main() {
         await shot('n5_front_kana_$tag');
         await study(word('学校'), prefs: {'n5_front': 'kanji'});
         await shot('n5_front_kanji_$tag');
-        await study(word('学校'), flipped: true);
-        await shot('n5_back_$tag');
         await study(word('これ'), flipped: true);
         await shot('n5_back_kana_only_$tag');
         await study(word('学校'), prefs: {'n5_direction': 'toJapanese'});

@@ -1,10 +1,14 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:japanese_flow/main.dart';
 import 'package:japanese_flow/n5/char_strokes.dart';
 import 'package:japanese_flow/n5/n5_controller.dart';
 import 'package:japanese_flow/n5/n5_deck.dart';
+import 'package:japanese_flow/n5/n5_progress.dart';
 import 'package:japanese_flow/n5/n5_store.dart';
 import 'package:japanese_flow/n5/n5_voice.dart';
+import 'package:japanese_flow/n5/n5_word.dart';
 import 'package:japanese_flow/settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,10 +27,11 @@ class FakeVoice implements N5Voice {
   }
 }
 
-/// The app on the N5 page (or the menu), on a 390 x 844 phone. The deck's
-/// first word is 会う / あう (topic Kata kerja). Sessions run in Urutan
-/// daftar (list order) so they are predictable; `order: null` leaves the
-/// choice unset (Acak semua).
+/// The app on the N5 page (or the menu), on a 390 x 844 phone. In list
+/// order the deck starts with ああ; topic Kata kerja starts with 会う / あう.
+/// Sessions run in Urutan daftar (list order) so they are predictable;
+/// `order: null` leaves the choice unset (Acak semua). [progress] is the
+/// saved progress JSON to start with.
 Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   WidgetTester tester, {
   String language = 'id',
@@ -34,6 +39,7 @@ Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   bool menu = false,
   bool voiceInstalled = true,
   String? order = 'notYetFirst',
+  String? progress,
 }) async {
   SharedPreferences.setMockInitialValues({
     'language': language,
@@ -48,7 +54,7 @@ Future<({AppSettings settings, MemoryN5Store store, FakeVoice voice})> openN5(
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   final settings = await AppSettings.load();
-  final store = MemoryN5Store();
+  final store = MemoryN5Store(progress);
   final voice = FakeVoice(installed: voiceInstalled);
   await tester.pumpWidget(
     MainApp(
@@ -85,6 +91,10 @@ void main() {
     expect(find.widgetWithText(AppBar, 'N5 Flashcard'), findsOneWidget);
     expect(find.byKey(const ValueKey('n5-progress')), findsOneWidget);
     expect(find.text('Mulai belajar'), findsOneWidget);
+    expect(
+      find.text('0 / ${N5Deck.loaded!.words.length} hafal'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the deck page: progress, defaults, topics with counts', (
@@ -119,9 +129,9 @@ void main() {
   testWidgets('a session: kana front, tap flips, Belum and Hafal', (
     tester,
   ) async {
-    final app = await openN5(tester);
+    final app = await openN5(tester, prefs: {'n5_topic': 'kataKerja'});
     await tapKey(tester, 'n5-start');
-    expect(find.widgetWithText(AppBar, 'Semua'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Kata kerja'), findsOneWidget);
     expect(find.text('1 / 20'), findsOneWidget);
     expect(frontText(tester), 'あう');
 
@@ -182,9 +192,12 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
-    // A word with kanji in Kanji mode: 会う.
-    await tester.ensureVisible(find.byKey(const ValueKey('n5-topic-all')));
-    await tapKey(tester, 'n5-topic-all');
+    // A word with kanji in Kanji mode: 会う, the first Kata kerja word (the
+    // chips are open: Kata tunjuk is one of the folded topics).
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('n5-topic-kataKerja')),
+    );
+    await tapKey(tester, 'n5-topic-kataKerja');
     await tapKey(tester, 'n5-start');
     expect(frontText(tester), '会う');
   });
@@ -192,7 +205,10 @@ void main() {
   testWidgets('Arti -> Jepang asks the meaning; the language switches it', (
     tester,
   ) async {
-    final app = await openN5(tester, prefs: {'n5_direction': 'toJapanese'});
+    final app = await openN5(
+      tester,
+      prefs: {'n5_direction': 'toJapanese', 'n5_topic': 'kataKerja'},
+    );
     await tapKey(tester, 'n5-start');
     expect(frontText(tester), 'bertemu');
     expect(
@@ -213,7 +229,7 @@ void main() {
   testWidgets('a back letter opens its writing sheet; the row switches', (
     tester,
   ) async {
-    await openN5(tester);
+    await openN5(tester, prefs: {'n5_topic': 'kataKerja'});
     await tapKey(tester, 'n5-start');
     await tapKey(tester, 'n5-front');
 
@@ -244,6 +260,51 @@ void main() {
     expect(sheetChar().data, '会');
   });
 
+  testWidgets('the back shows the example; its translation only in id', (
+    tester,
+  ) async {
+    final app = await openN5(tester, prefs: {'n5_topic': 'kataKerja'});
+    await tapKey(tester, 'n5-start');
+    await tapKey(tester, 'n5-front');
+    // 会う: the JTC example and its Indonesian, under the meaning.
+    expect(find.text('CONTOH'), findsOneWidget);
+    expect(find.text('駅で友達に会います。'), findsOneWidget);
+    expect(find.text('Saya akan bertemu teman di stasiun.'), findsOneWidget);
+    // Its small speaker reads the sentence.
+    await tester.ensureVisible(find.byKey(const ValueKey('n5-example-speak')));
+    await tapKey(tester, 'n5-example-speak');
+    expect(app.voice.spoken, ['駅で友達に会います。']);
+
+    // English: the Japanese sentence only (no English translation).
+    app.settings.language = AppLanguage.en;
+    await tester.pumpAndSettle();
+    expect(find.text('EXAMPLE'), findsOneWidget);
+    expect(find.text('駅で友達に会います。'), findsOneWidget);
+    expect(find.byKey(const ValueKey('n5-example-id')), findsNothing);
+    expect(find.text('to meet'), findsOneWidget);
+  });
+
+  testWidgets('other readings show as "juga"', (tester) async {
+    // Every Angka word but 四 is known for today: the session is 四 alone.
+    final deck = N5Deck.fromJson(
+      File('assets/n5/deck.json').readAsStringSync(),
+    );
+    final seeded = N5Progress();
+    for (final w in deck.of(N5Topic.angka)) {
+      if (w.key == '四|よん') continue;
+      seeded.answer(w, known: true, today: n5Day(DateTime(2027, 1, 10, 9)));
+    }
+    await openN5(
+      tester,
+      prefs: {'n5_topic': 'angka'},
+      progress: seeded.toJson(),
+    );
+    await tapKey(tester, 'n5-start');
+    expect(frontText(tester), 'よん');
+    await tapKey(tester, 'n5-front');
+    expect(find.text('juga: し'), findsOneWidget);
+  });
+
   testWidgets('no Japanese voice: a sheet tells how to add one', (
     tester,
   ) async {
@@ -258,11 +319,23 @@ void main() {
   });
 
   testWidgets('the end of a session', (tester) async {
-    await openN5(tester, prefs: {'n5_topic': 'ungkapan'});
+    // Every Keluarga word but three is known (due tomorrow): one short
+    // session finishes the topic for today.
+    final deck = N5Deck.fromJson(
+      File('assets/n5/deck.json').readAsStringSync(),
+    );
+    final family = deck.of(N5Topic.keluarga);
+    final seeded = N5Progress();
+    for (final w in family.skip(3)) {
+      seeded.answer(w, known: true, today: n5Day(DateTime(2027, 1, 10, 9)));
+    }
+    await openN5(
+      tester,
+      prefs: {'n5_topic': 'keluarga'},
+      progress: seeded.toJson(),
+    );
     await tapKey(tester, 'n5-start');
-    final count = N5Deck.loaded!.words
-        .where((w) => w.topic.name == 'ungkapan')
-        .length;
+    const count = 3;
     for (var i = 0; i < count; i++) {
       await tapKey(tester, 'n5-flip');
       await tapKey(tester, 'n5-known');

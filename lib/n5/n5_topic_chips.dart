@@ -14,6 +14,7 @@ class N5TopicChips extends StatefulWidget {
     required this.onSelected,
   });
 
+  /// The level's topics in chip order, with their word counts.
   final Map<N5Topic, int> counts;
   final int total;
 
@@ -30,13 +31,15 @@ class N5TopicChips extends StatefulWidget {
 
 class _N5TopicChipsState extends State<N5TopicChips> {
   late bool _open =
-      widget.selected != null && widget.selected!.index >= N5TopicChips.folded;
+      widget.selected != null &&
+      widget.counts.keys.toList().indexOf(widget.selected!) >=
+          N5TopicChips.folded;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
-    final topics = N5Topic.values;
+    final topics = widget.counts.keys.toList();
     final shown = _open ? topics : topics.take(N5TopicChips.folded);
     Widget chip(
       String id,

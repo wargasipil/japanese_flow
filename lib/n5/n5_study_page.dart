@@ -47,8 +47,14 @@ class _N5StudyPageState extends State<N5StudyPage> {
     });
   }
 
-  Future<void> _speak(N5Word word) async {
-    if (!await _c.voice.speak(word.kana) && mounted) {
+  Future<void> _speak(N5Word word) => _say(word.kana);
+
+  /// The example sentence, read in one go (①② parts too).
+  Future<void> _speakExample(N5Word word) =>
+      _say(word.example!.replaceAll('\n', ' '));
+
+  Future<void> _say(String text) async {
+    if (!await _c.voice.speak(text) && mounted) {
       await showVoiceSheet(context);
     }
   }
@@ -65,7 +71,7 @@ class _N5StudyPageState extends State<N5StudyPage> {
     final s = _session;
     final word = s.current;
     final settings = _c.settings;
-    final title = settings.topic?.label(l) ?? l.n5TopicAll;
+    final title = _c.topic?.label(l) ?? l.n5TopicAll;
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
@@ -117,6 +123,7 @@ class _N5StudyPageState extends State<N5StudyPage> {
                                 key: ValueKey('back-${word.key}'),
                                 word: word,
                                 onSpeak: () => _speak(word),
+                                onSpeakExample: () => _speakExample(word),
                                 onLetter: (letter) => showLetterSheet(
                                   context,
                                   word: word,

@@ -2,7 +2,7 @@ name: japanese_flow
 description: "Japanese Flow: learn Hiragana and Katakana."
 publish_to: 'none'
 # name+code: raise the +code by one for EVERY upload to Google Play.
-version: 1.1.2+5
+version: 1.2.0+6
 
 environment:
   sdk: ^3.14.3
@@ -33,7 +33,8 @@ flutter:
     - assets/kana_strokes.json
     # One example word per kana, for the Poster + kata lock card.
     - assets/kana_words.json
-    # N5 Flashcard: the deck (Tanos CC BY, JMdict CC BY-SA 4.0) and the
-    # KanjiVG strokes of its kanji and the small kana (tool/n5/build_n5.py).
+    # Flashcard decks per JLPT level: the deck (N5: Tanos CC BY + Japan Tech
+    # Career's list; JMdict CC BY-SA 4.0) and the KanjiVG strokes of the
+    # letters no easier level has (tool/n5/build_n5.py deck --level <l>).
     - assets/n5/deck.json
     - assets/n5/strokes.json

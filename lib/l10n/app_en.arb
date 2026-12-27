@@ -504,6 +504,14 @@
   "@navN5": {
     "description": "Menu item and top bar of the N5 vocabulary deck."
   },
+  "navN4": "N4 Flashcard",
+  "@navN4": {
+    "description": "Menu item: the N4 vocabulary flashcards (JTC list)."
+  },
+  "navN3": "N3 Flashcard",
+  "@navN3": {
+    "description": "Menu item: the N3 vocabulary flashcards (JTC list)."
+  },
   "badgeNew": "New",
   "@badgeNew": {
     "description": "Small tag after a new menu item, until it is used once."
@@ -619,23 +627,19 @@
   "@n5TopicLess": {
     "description": "Chip that folds the topics again."
   },
-  "n5TopicAngka": "Numbers",
-  "@n5TopicAngka": {
-    "description": "Topic: numbers and counting."
+  "n5TopicUngkapan": "Greetings & phrases",
+  "@n5TopicUngkapan": {
+    "description": "Topic: はい, どうぞ, もしもし."
   },
-  "n5TopicWaktu": "Time",
-  "@n5TopicWaktu": {
-    "description": "Topic: days, months, seasons, times."
+  "n5TopicOrang": "Introductions & people",
+  "@n5TopicOrang": {
+    "description": "Topic."
   },
   "n5TopicKeluarga": "Family",
   "@n5TopicKeluarga": {
     "description": "Topic."
   },
-  "n5TopicOrang": "People & jobs",
-  "@n5TopicOrang": {
-    "description": "Topic."
-  },
-  "n5TopicTubuh": "Body",
+  "n5TopicTubuh": "Body & health",
   "@n5TopicTubuh": {
     "description": "Topic: body and health."
   },
@@ -643,27 +647,59 @@
   "@n5TopicMakanan": {
     "description": "Topic."
   },
-  "n5TopicTempat": "Places & directions",
+  "n5TopicRumah": "Home",
+  "@n5TopicRumah": {
+    "description": "N5 Flashcard topic chip: Home."
+  },
+  "n5TopicTempat": "Town & places",
   "@n5TopicTempat": {
     "description": "Topic."
   },
-  "n5TopicAlam": "Nature & weather",
+  "n5TopicPerjalanan": "Travel & directions",
+  "@n5TopicPerjalanan": {
+    "description": "N5 Flashcard topic chip: Travel & directions."
+  },
+  "n5TopicBelanja": "Shopping & money",
+  "@n5TopicBelanja": {
+    "description": "N5 Flashcard topic chip: Shopping & money."
+  },
+  "n5TopicSekolah": "School & study",
+  "@n5TopicSekolah": {
+    "description": "N5 Flashcard topic chip: School & study."
+  },
+  "n5TopicPekerjaan": "Work",
+  "@n5TopicPekerjaan": {
+    "description": "N5 Flashcard topic chip: Work."
+  },
+  "n5TopicHobi": "Hobbies & holidays",
+  "@n5TopicHobi": {
+    "description": "N5 Flashcard topic chip: Hobbies & holidays."
+  },
+  "n5TopicPakaian": "Clothes",
+  "@n5TopicPakaian": {
+    "description": "N5 Flashcard topic chip: Clothes."
+  },
+  "n5TopicAlam": "Weather & nature",
   "@n5TopicAlam": {
     "description": "Topic."
+  },
+  "n5TopicWaktu": "Time & dates",
+  "@n5TopicWaktu": {
+    "description": "Topic: days, months, seasons, times."
+  },
+  "n5TopicAngka": "Numbers",
+  "@n5TopicAngka": {
+    "description": "Topic: numbers and counting."
   },
   "n5TopicBenda": "Things",
   "@n5TopicBenda": {
     "description": "Topic: objects, clothes, vehicles."
   },
-  "n5TopicKegiatan": "Activities & school",
-  "@n5TopicKegiatan": {
-    "description": "Topic: activities, study, language."
-  },
   "n5TopicKataKerja": "Verbs",
   "@n5TopicKataKerja": {
     "description": "Topic."
   },
-  "n5TopicKataSifat": "Adjectives & colors",
+  "n5TopicKataSifat": "Adjectives",
   "@n5TopicKataSifat": {
     "description": "Topic."
   },
@@ -671,17 +707,9 @@
   "@n5TopicKataTunjuk": {
     "description": "Topic: これ, あそこ, どこ, なに."
   },
-  "n5TopicKeterangan": "Adverbs & connectors",
+  "n5TopicKeterangan": "Adverbs & others",
   "@n5TopicKeterangan": {
     "description": "Topic: とても, もう, そして, でも."
-  },
-  "n5TopicUngkapan": "Expressions",
-  "@n5TopicUngkapan": {
-    "description": "Topic: はい, どうぞ, もしもし."
-  },
-  "n5TopicLainnya": "Other",
-  "@n5TopicLainnya": {
-    "description": "Topic: the rest."
   },
   "n5Start": "Start studying",
   "@n5Start": {
@@ -718,6 +746,24 @@
   "n5LabelMeaning": "Meaning",
   "@n5LabelMeaning": {
     "description": "Label above the meaning."
+  },
+  "n5LabelExample": "Example",
+  "@n5LabelExample": {
+    "description": "Card back: label above the example sentence."
+  },
+  "n5AlsoRead": "also: {alts}",
+  "@n5AlsoRead": {
+    "description": "Card back: other readings/spellings of the word, e.g. \"juga: し\".",
+    "placeholders": {
+      "alts": {
+        "type": "String",
+        "example": "し"
+      }
+    }
+  },
+  "n5SpeakExample": "Listen to the example",
+  "@n5SpeakExample": {
+    "description": "Tooltip of the small speaker next to the example sentence."
   },
   "n5TapLetters": "Tap a letter to see how to write it",
   "@n5TapLetters": {
@@ -824,6 +870,10 @@
   "creditJmdict": "Readings and English meanings: JMdict, EDRDG (CC BY-SA 4.0)",
   "@creditJmdict": {
     "description": "Credit line in Tentang."
+  },
+  "creditJtc": "N5-N3 word lists: Japan Tech Career (japantechcareer.com)",
+  "@creditJtc": {
+    "description": "Tentang: credit for the JTC word lists and example sentences."
   },
   "n5MoreActions": "More",
   "@n5MoreActions": {

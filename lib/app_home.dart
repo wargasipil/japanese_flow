@@ -7,6 +7,7 @@ import 'home_page.dart';
 import 'home_widgets/kana_link_listener.dart';
 import 'home_widgets/widget_language_sync.dart';
 import 'kana_page.dart';
+import 'n5/jlpt_level.dart';
 import 'n5/n5_controller.dart';
 import 'n5/n5_page.dart';
 import 'settings.dart';
@@ -49,15 +50,24 @@ class AppHome extends StatefulWidget {
 
 class _AppHomeState extends State<AppHome> {
   final _settingsNav = SettingsNav();
-  late final _n5 = N5Controller(
-    settings: widget.settings.n5,
-    services: widget.n5Services,
-  );
+  late final _services = widget.n5Services ?? N5Services();
+
+  /// One deck controller per level in the menu (N5, then N4, N3).
+  late final _decks = {
+    for (final level in JlptLevel.shipped)
+      level: N5Controller(
+        settings: widget.settings.n5,
+        services: _services,
+        level: level,
+      ),
+  };
 
   @override
   void dispose() {
     _settingsNav.dispose();
-    _n5.dispose();
+    for (final c in _decks.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -67,7 +77,7 @@ class _AppHomeState extends State<AppHome> {
     // widget tap opens that kana's sheet.
     return WidgetLanguageSync(
       child: KanaLinkListener(
-        // The menu's "Baru" tag goes after the first N5 session.
+        // A level's "Baru" tag goes after its first session.
         child: ListenableBuilder(
           listenable: widget.settings.n5,
           builder: (context, _) => AppShell(
@@ -104,14 +114,15 @@ class _AppHomeState extends State<AppHome> {
                   scrollToEnd: widget.kanaAtEnd,
                 ),
               ),
-              MenuPage(
-                id: 'n5',
-                label: (l) => l.navN5,
-                group: (l) => l.groupVocab,
-                icon: const Icon(LucideIcons.layers),
-                body: N5Page(controller: _n5),
-                badge: widget.settings.n5.seen ? null : (l) => l.badgeNew,
-              ),
+              for (final MapEntry(key: level, value: deck) in _decks.entries)
+                MenuPage(
+                  id: level.name,
+                  label: level.label,
+                  group: (l) => l.groupVocab,
+                  icon: const Icon(LucideIcons.layers),
+                  body: N5Page(controller: deck),
+                  badge: deck.seen ? null : (l) => l.badgeNew,
+                ),
               MenuPage(
                 id: 'settings',
                 label: (l) => l.navSettings,

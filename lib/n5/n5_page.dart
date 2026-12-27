@@ -13,9 +13,9 @@ import 'n5_study_page.dart';
 import 'n5_topic_chips.dart';
 import 'n5_word.dart';
 
-/// Menu > Kosakata > N5 Flashcard: progress, the card choices (Tulisan,
-/// Arah, Urutan), the topics, and Mulai belajar (after the approved mockup
-/// jf_n5_flashcard_1).
+/// Menu > Kosakata > N5 (N4, N3) Flashcard, one page per level: progress,
+/// the card choices (Tulisan, Arah, Urutan), the level's topics, and Mulai
+/// belajar (after the approved mockup jf_n5_flashcard_1).
 class N5Page extends StatefulWidget {
   const N5Page({super.key, required this.controller});
 
@@ -34,7 +34,7 @@ class _N5PageState extends State<N5Page> {
 
   Future<void> _start() async {
     final c = widget.controller;
-    c.settings.markSeen();
+    c.markSeen();
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => N5StudyPage(controller: c, session: c.newSession()),
@@ -46,7 +46,7 @@ class _N5PageState extends State<N5Page> {
   Future<void> _reset() async {
     final c = widget.controller;
     final l = AppLocalizations.of(context);
-    final topic = c.settings.topic;
+    final topic = c.topic;
     final progress = c.progress!;
     N5ResetCounts counts(List<N5Word> words) =>
         (cards: words.length, known: progress.knownCount(words));
@@ -113,8 +113,8 @@ class _N5PageState extends State<N5Page> {
                     N5TopicChips(
                       counts: c.deck!.counts,
                       total: c.deck!.words.length,
-                      selected: c.settings.topic,
-                      onSelected: (topic) => c.settings.topic = topic,
+                      selected: c.topic,
+                      onSelected: (topic) => c.topic = topic,
                     ),
                     if (!canStudy) ...[
                       const SizedBox(height: 16),
