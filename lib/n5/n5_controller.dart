@@ -46,7 +46,7 @@ class N5Controller extends ChangeNotifier {
     N5Services? services,
     this.level = JlptLevel.n5,
   }) : services = services ?? N5Services() {
-    settings.addListener(notifyListeners);
+    settings.addListener(_settingsChanged);
   }
 
   final N5Settings settings;
@@ -55,6 +55,7 @@ class N5Controller extends ChangeNotifier {
 
   N5Deck? _deck;
   N5Progress? _progress;
+  N5Session? _open;
   Future<void>? _loading;
   Future<void> _saving = Future.value();
 
@@ -62,6 +63,10 @@ class N5Controller extends ChangeNotifier {
   N5Progress? get progress => _progress;
   bool get ready => _deck != null && _progress != null;
   N5Voice get voice => services.voice;
+
+  /// This level's unfinished session (Lanjutkan), or null. It is saved
+  /// with the progress, so it survives closing the app.
+  N5Session? get openSession => _open;
   N5Store get _store => services.storeFor(level);
 
   int get today => n5Day((services.clock ?? DateTime.now)());
@@ -77,8 +82,50 @@ class N5Controller extends ChangeNotifier {
       debugPrint('${level.name} progress not loaded: $error');
       _progress = N5Progress();
     }
+    _open = _restore();
     notifyListeners();
   }();
+
+  /// The saved open session, unless it is finished, empty after a deck
+  /// update, or was built for another topic or Urutan.
+  N5Session? _restore() {
+    final json = _progress!.savedSession;
+    if (json == null) return null;
+    N5Session? session;
+    try {
+      session = N5Session.fromJson(json, _deck!.byKey);
+    } catch (error) {
+      debugPrint('${level.name} session not restored: $error');
+    }
+    if (session == null || session.done || !_fits(session)) {
+      _progress!.savedSession = null;
+      return null;
+    }
+    return session;
+  }
+
+  /// Whether [session] was built for the current topic and Urutan.
+  bool _fits(N5Session session) =>
+      session.topic == topic && session.order == settings.order;
+
+  /// A topic or Urutan change ends the open session.
+  void _settingsChanged() {
+    if (_open case final open? when !_fits(open)) {
+      _open = null;
+      _progress?.savedSession = null;
+      _save();
+    }
+    notifyListeners();
+  }
+
+  /// Mulai sesi baru: forgets the open session (its answers stay saved).
+  void dropSession() {
+    if (_open == null) return;
+    _open = null;
+    _progress!.savedSession = null;
+    _save();
+    notifyListeners();
+  }
 
   /// This level's chosen topic; null is Semua. A saved topic the deck no
   /// longer has (1.1's "kegiatan") counts as Semua.
@@ -96,19 +143,36 @@ class N5Controller extends ChangeNotifier {
   /// The words of the chosen topic.
   List<N5Word> get topicWords => _deck?.of(topic) ?? const [];
 
-  /// A new session for the chosen topic and order.
-  N5Session newSession() => N5Session(
-    _progress!.session(
-      topicWords,
-      today: today,
+  /// A new session for the chosen topic and order. It becomes the level's
+  /// open session (saved) until it is finished or dropped.
+  N5Session newSession() {
+    final session = N5Session(
+      _progress!.session(
+        topicWords,
+        today: today,
+        order: settings.order,
+        random: services.random,
+      ),
+      topic: topic,
       order: settings.order,
-      random: services.random,
-    ),
-  );
+    );
+    _open = session.done ? null : session;
+    _progress!.savedSession = _open?.toJson();
+    _save();
+    notifyListeners();
+    return session;
+  }
 
-  /// Records an answer and saves (one write after another).
-  void answer(N5Word word, {required bool known}) {
+  /// Records an answer and saves (one write after another). With
+  /// [session], the session moves on too and is saved with the answer; a
+  /// finished open session is cleared.
+  void answer(N5Word word, {required bool known, N5Session? session}) {
     _progress!.answer(word, known: known, today: today);
+    if (session != null) {
+      session.answer(known: known);
+      if (identical(session, _open) && session.done) _open = null;
+      _progress!.savedSession = _open?.toJson();
+    }
     _save();
     notifyListeners();
   }
@@ -126,6 +190,9 @@ class N5Controller extends ChangeNotifier {
     } else {
       _progress!.reset(words);
     }
+    // A reset starts the level's session afresh too.
+    _open = null;
+    _progress!.savedSession = null;
     final saved = _save();
     notifyListeners();
     return saved.then((_) => words.length);
@@ -143,7 +210,7 @@ class N5Controller extends ChangeNotifier {
 
   @override
   void dispose() {
-    settings.removeListener(notifyListeners);
+    settings.removeListener(_settingsChanged);
     super.dispose();
   }
 }

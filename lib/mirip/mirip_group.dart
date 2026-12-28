@@ -51,6 +51,9 @@ enum MiripPart {
   flat,
   mirror,
   turn,
+
+  /// A whole part (a radical) is added: kanji cards.
+  part,
 }
 
 /// The arrow between two kana. An added part points from the base to the

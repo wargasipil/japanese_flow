@@ -1840,6 +1840,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'all cards'**
   String get n5ResetScopeAll;
+
+  /// The muted line above Lanjutkan on the deck page; the current word follows after " · ".
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished session: card {at} of {total}'**
+  String n5ResumeLine(int at, int total);
+
+  /// The solid button of the deck page when the level has an unfinished session: it opens the card left at.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · {at}/{total}'**
+  String n5Resume(int at, int total);
+
+  /// The link under Lanjutkan: drops the unfinished session and starts a new set.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new session'**
+  String get n5NewSession;
+
+  /// The writing sheet of a kanji opened from the Mirip tab (no word to name).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} strokes'**
+  String n5LetterStrokes(int count);
+
+  /// Under the current letter on a card of the writing sheet's Mirip tab.
+  ///
+  /// In en, this message translates to:
+  /// **'this'**
+  String get miripThis;
+
+  /// The writing sheet's Mirip tab when the letter has no look-alike.
+  ///
+  /// In en, this message translates to:
+  /// **'No letter in our list looks like {letter}.'**
+  String miripSheetNone(String letter);
+
+  /// The muted line under miripSheetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The Look-alike tab stays; the number on it shows how many letters look alike.'**
+  String get miripSheetNoneHint;
+
+  /// Screen-reader label of the count on the Mirip tab.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} look-alike letters'**
+  String miripSheetCount(int count);
+
+  /// Tip of a hiragana/katakana look-alike pair in the writing sheet's Mirip tab.
+  ///
+  /// In en, this message translates to:
+  /// **'{hiragana} (hiragana) and {katakana} (katakana) are both read {romaji}. Katakana is straighter and more angular.'**
+  String miripCrossTip(String hiragana, String katakana, String romaji);
+
+  /// Link word on a kanji Mirip card: a whole part (radical) is added.
+  ///
+  /// In en, this message translates to:
+  /// **'+ part'**
+  String get miripPartPart;
+
+  /// Tip of the look-alike kanji card 末 / 未 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'末: the top line is longer. 未: the lower line is longer.'**
+  String get miripTipJ1;
+
+  /// Tip of the look-alike kanji card 土 / 士 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'土: the bottom line is longer. 士: the top line is longer.'**
+  String get miripTipJ2;
+
+  /// Tip of the look-alike kanji card 人 / 入 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'人: the left leg is the long one. 入: the right leg is long and starts at the top.'**
+  String get miripTipJ3;
+
+  /// Tip of the look-alike kanji card 目 / 日 / 白 / 百 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'日 + a line = 目. 日 + a dot on top = 白. 白 + a line on top = 百.'**
+  String get miripTipJ4;
+
+  /// Tip of the look-alike kanji card 白 / 自 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Both have a dot on top. 白 has 1 line inside, 自 has 2.'**
+  String get miripTipJ5;
+
+  /// Tip of the look-alike kanji card 犬 / 大 / 太 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'大 + a dot at the top right = 犬. 大 + a dot below = 太.'**
+  String get miripTipJ6;
+
+  /// Tip of the look-alike kanji card 休 / 体 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same left (イ). Right: 休 = 木, 体 = 本 (a short line at the bottom).'**
+  String get miripTipJ7;
+
+  /// Tip of the look-alike kanji card 木 / 本 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'本 = 木 + a short line at the bottom.'**
+  String get miripTipJ8;
+
+  /// Tip of the look-alike kanji card 右 / 左 / 石 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'右: the ノ pokes up, 口 below. 左: 工 below. 石: the flat line is on top, 口 below.'**
+  String get miripTipJ9;
+
+  /// Tip of the look-alike kanji card 千 / 干 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'The first stroke: 千 slants, 干 is flat.'**
+  String get miripTipJ10;
+
+  /// Tip of the look-alike kanji card 力 / 万 / 方 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'力 + a top line = 万. 万 + a dot on top = 方.'**
+  String get miripTipJ11;
+
+  /// Tip of the look-alike kanji card 玉 / 主 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'The dot: 玉 at the bottom right, 主 on top.'**
+  String get miripTipJ12;
+
+  /// Tip of the look-alike kanji card 午 / 牛 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'The vertical: 牛 pokes through the top, 午 does not.'**
+  String get miripTipJ13;
+
+  /// Tip of the look-alike kanji card 天 / 夫 / 失 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'The slanted stroke: in 天 it starts under the top line, in 夫 it pokes above. 失 = 夫 + a small ノ at the top left.'**
+  String get miripTipJ14;
+
+  /// Tip of the look-alike kanji card 田 / 由 / 申 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'The middle line: 田 stays inside, 由 pokes out on top, 申 on top and bottom.'**
+  String get miripTipJ15;
+
+  /// Tip of the look-alike kanji card 待 / 持 / 特 / 時 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right side (寺). Left: 待 彳 (going), 持 扌 (hand), 特 牛 (cow), 時 日 (sun).'**
+  String get miripTipJ16;
+
+  /// Tip of the look-alike kanji card 間 / 問 / 聞 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same gate 門. Inside: 間 日, 問 口 (mouth = ask), 聞 耳 (ear = hear).'**
+  String get miripTipJ17;
+
+  /// Tip of the look-alike kanji card 開 / 閉 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Inside the gate: 開 (open) 开, 閉 (closed) 才.'**
+  String get miripTipJ18;
+
+  /// Tip of the look-alike kanji card 買 / 員 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same bottom (貝). Top: 買 罒, 員 口.'**
+  String get miripTipJ19;
+
+  /// Tip of the look-alike kanji card 読 / 続 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right side (売). Left: 読 言 (words = read), 続 糸 (thread = continue).'**
+  String get miripTipJ20;
+
+  /// Tip of the look-alike kanji card 姉 / 妹 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same left (女). Right: 姉 市, 妹 未.'**
+  String get miripTipJ21;
+
+  /// Tip of the look-alike kanji card 晴 / 清 / 情 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right (青). Left: 晴 日 (sunny), 清 氵 (water = pure), 情 忄 (heart = feeling).'**
+  String get miripTipJ22;
+
+  /// Tip of the look-alike kanji card 険 / 験 / 検 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right. Left: 険 阝 (hill = danger), 験 馬 (horse = test), 検 木 (wood = inspect).'**
+  String get miripTipJ23;
+
+  /// Tip of the look-alike kanji card 識 / 職 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right. Left: 識 言 (words = knowledge), 職 耳 (ear = job).'**
+  String get miripTipJ24;
+
+  /// Tip of the look-alike kanji card 輪 / 論 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right. Left: 輪 車 (wheel = ring), 論 言 (words = argument).'**
+  String get miripTipJ25;
+
+  /// Tip of the look-alike kanji card 今 / 令 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same roof. Below: 今 = 一 + フ, 令 = 丶 + 卩 (with a vertical).'**
+  String get miripTipJ26;
+
+  /// Tip of the look-alike kanji card 鳥 / 島 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same top. Bottom: 鳥 4 dots (灬), 島 山 (mountain = island).'**
+  String get miripTipJ27;
+
+  /// Tip of the look-alike kanji card 母 / 毎 / 海 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'母 + ノ一 on top = 毎. 毎 + 氵 (water) = 海 (sea).'**
+  String get miripTipJ28;
+
+  /// Tip of the look-alike kanji card 夕 / 外 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'外 = 夕 + ト on the right.'**
+  String get miripTipJ29;
+
+  /// Tip of the look-alike kanji card 北 / 比 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'北: the halves face away from each other. 比: both halves face the same way.'**
+  String get miripTipJ30;
+
+  /// Tip of the look-alike kanji card 子 / 字 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'字 = 宀 (roof) + 子.'**
+  String get miripTipJ31;
+
+  /// Tip of the look-alike kanji card 新 / 親 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same left (立 + 木). Right: 新 斤 (axe), 親 見 (see).'**
+  String get miripTipJ32;
+
+  /// Tip of the look-alike kanji card 経 / 軽 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right. Left: 経 糸 (thread), 軽 車 (vehicle = light).'**
+  String get miripTipJ33;
+
+  /// Tip of the look-alike kanji card 場 / 湯 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right. Left: 場 土 (soil = place), 湯 氵 (water = hot water).'**
+  String get miripTipJ34;
+
+  /// Tip of the look-alike kanji card 飲 / 飯 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same left (飠 food). Right: 飲 欠 (drink), 飯 反 (rice, meal).'**
+  String get miripTipJ35;
+
+  /// Tip of the look-alike kanji card 九 / 丸 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'丸 = 九 + a dot.'**
+  String get miripTipJ36;
+
+  /// Tip of the look-alike kanji card 小 / 少 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'少 = 小 + a long slanted stroke below.'**
+  String get miripTipJ37;
+
+  /// Tip of the look-alike kanji card 遠 / 園 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same middle (袁). 遠: ⻌ (road = far) at the bottom left. 園: a box 囗 around it (garden).'**
+  String get miripTipJ38;
+
+  /// Tip of the look-alike kanji card 東 / 車 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same body (日 on a vertical). 東: legs ノ㇏ below. 車: a long flat line below.'**
+  String get miripTipJ39;
+
+  /// Tip of the look-alike kanji card 雪 / 電 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same top (雨 rain). Bottom: 雪 ヨ, 電 申 with a tail.'**
+  String get miripTipJ40;
+
+  /// Tip of the look-alike kanji card 旅 / 族 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same left and top. Bottom right: 旅 bends like 衣, 族 is 矢 (arrow).'**
+  String get miripTipJ41;
+
+  /// Tip of the look-alike kanji card 住 / 注 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right (主). Left: 住 イ (person = live), 注 氵 (water = pour).'**
+  String get miripTipJ42;
+
+  /// Tip of the look-alike kanji card 先 / 洗 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'洗 = 氵 (water) + 先: wash.'**
+  String get miripTipJ43;
+
+  /// Tip of the look-alike kanji card 首 / 道 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'道 = 首 + ⻌ (road).'**
+  String get miripTipJ44;
+
+  /// Tip of the look-alike kanji card 代 / 貸 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'貸 = 代 + 貝 (money) below: lend.'**
+  String get miripTipJ45;
+
+  /// Tip of the look-alike kanji card 者 / 暑 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'暑 = 日 (sun) on top + 者: hot.'**
+  String get miripTipJ46;
+
+  /// Tip of the look-alike kanji card 帰 / 婦 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right. Left: 帰 two short strokes, 婦 女 (woman).'**
+  String get miripTipJ47;
+
+  /// Tip of the look-alike kanji card 料 / 科 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right (斗). Left: 料 米 (rice), 科 禾 (grain plant).'**
+  String get miripTipJ48;
+
+  /// Tip of the look-alike kanji card 部 / 都 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'Same right (阝). Left: 部 立 + 口, 都 者.'**
+  String get miripTipJ49;
+
+  /// Tip of the look-alike kanji card 交 / 校 (writing sheet, Mirip tab).
+  ///
+  /// In en, this message translates to:
+  /// **'校 = 木 (wood) + 交: school.'**
+  String get miripTipJ50;
 }
 
 class _AppLocalizationsDelegate

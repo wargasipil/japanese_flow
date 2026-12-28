@@ -27,6 +27,10 @@ class MiripCard extends StatefulWidget {
     this.size = 46,
     this.playAt,
     this.ticking = true,
+    this.label,
+    this.current,
+    this.caption,
+    this.onKana,
   });
 
   final MiripGroup group;
@@ -42,6 +46,19 @@ class MiripCard extends StatefulWidget {
   /// whether it moves.
   final double? playAt;
   final bool ticking;
+
+  /// The card's label instead of its kinds ("Dakuten dan handakuten").
+  final String? label;
+
+  /// The letter the writing sheet is about: marked "ini" on the card.
+  final String? current;
+
+  /// The line under each letter instead of its romaji (kanji meanings).
+  final String Function(String kana)? caption;
+
+  /// What a tap on another letter does; null opens its kana sheet. A tap
+  /// on [current] plays the card.
+  final ValueChanged<String>? onKana;
 
   @override
   State<MiripCard> createState() => MiripCardState();
@@ -133,18 +150,24 @@ class MiripCardState extends State<MiripCard>
     null => _timeline.done(cell),
   };
 
-  void _openSheet(String kana) => showKanaSheet(
-    context,
-    kana: kana,
-    romaji: romajiOf(kana) ?? '',
-    katakana: widget.katakana,
-  );
+  void _openSheet(String kana) => switch (widget.onKana) {
+    // The sheet's own letter: play the card instead.
+    _ when kana == widget.current => play(),
+    final onKana? => onKana(kana),
+    null => showKanaSheet(
+      context,
+      kana: kana,
+      romaji: romajiOf(kana) ?? '',
+      katakana: widget.katakana,
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
-    final kinds = widget.group.kinds.map(l.miripKind).join(' · ');
+    final kinds =
+        widget.label ?? widget.group.kinds.map(l.miripKind).join(' · ');
     var cell = 0;
     final cells = widget.group.kana.toList();
     return Card(
@@ -227,6 +250,10 @@ class MiripCardState extends State<MiripCard>
           : widget.strokes.drawing(cells[turn.$1].kana),
       link: turn?.$2,
       onTap: () => _openSheet(kana.kana),
+      caption: widget.caption?.call(kana.kana),
+      current: kana.kana == widget.current
+          ? AppLocalizations.of(context).miripThis
+          : null,
     );
   }
 }

@@ -40,11 +40,8 @@ class _N5StudyPageState extends State<N5StudyPage> {
 
   void _answer({required bool known}) {
     final word = _session.current!;
-    _c.answer(word, known: known);
-    setState(() {
-      _session.answer(known: known);
-      _flipped = false;
-    });
+    _c.answer(word, known: known, session: _session);
+    setState(() => _flipped = false);
   }
 
   Future<void> _speak(N5Word word) => _say(word.kana);
@@ -59,10 +56,13 @@ class _N5StudyPageState extends State<N5StudyPage> {
     }
   }
 
-  void _again() => setState(() {
-    _session = _c.newSession();
-    _flipped = false;
-  });
+  void _again() {
+    final session = _c.newSession();
+    setState(() {
+      _session = session;
+      _flipped = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

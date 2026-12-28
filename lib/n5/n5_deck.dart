@@ -62,6 +62,9 @@ class N5Deck {
             if (w.topic == topic) w,
         ];
 
+  /// The words by [N5Word.key] (a saved session's cards).
+  late final Map<String, N5Word> byKey = {for (final w in words) w.key: w};
+
   /// How many words each of this level's topics has, in chip order.
   Map<N5Topic, int> get counts => {
     for (final t in topics) t: words.where((w) => w.topic == t).length,

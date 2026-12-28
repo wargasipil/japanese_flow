@@ -987,5 +987,287 @@
   "n5ResetScopeAll": "all cards",
   "@n5ResetScopeAll": {
     "description": "The scope inside n5ResetDone when every card was reset (lower case, mid-sentence)."
+  },
+  "n5ResumeLine": "Unfinished session: card {at} of {total}",
+  "@n5ResumeLine": {
+    "description": "The muted line above Lanjutkan on the deck page; the current word follows after \" · \".",
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "n5Resume": "Continue · {at}/{total}",
+  "@n5Resume": {
+    "description": "The solid button of the deck page when the level has an unfinished session: it opens the card left at.",
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "n5NewSession": "Start a new session",
+  "@n5NewSession": {
+    "description": "The link under Lanjutkan: drops the unfinished session and starts a new set."
+  },
+  "n5LetterStrokes": "{count} strokes",
+  "@n5LetterStrokes": {
+    "description": "The writing sheet of a kanji opened from the Mirip tab (no word to name).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "miripThis": "this",
+  "@miripThis": {
+    "description": "Under the current letter on a card of the writing sheet's Mirip tab."
+  },
+  "miripSheetNone": "No letter in our list looks like {letter}.",
+  "@miripSheetNone": {
+    "description": "The writing sheet's Mirip tab when the letter has no look-alike.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "miripSheetNoneHint": "The Look-alike tab stays; the number on it shows how many letters look alike.",
+  "@miripSheetNoneHint": {
+    "description": "The muted line under miripSheetNone."
+  },
+  "miripSheetCount": "{count} look-alike letters",
+  "@miripSheetCount": {
+    "description": "Screen-reader label of the count on the Mirip tab.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "miripCrossTip": "{hiragana} (hiragana) and {katakana} (katakana) are both read {romaji}. Katakana is straighter and more angular.",
+  "@miripCrossTip": {
+    "description": "Tip of a hiragana/katakana look-alike pair in the writing sheet's Mirip tab.",
+    "placeholders": {
+      "hiragana": {
+        "type": "String"
+      },
+      "katakana": {
+        "type": "String"
+      },
+      "romaji": {
+        "type": "String"
+      }
+    }
+  },
+  "miripPartPart": "+ part",
+  "@miripPartPart": {
+    "description": "Link word on a kanji Mirip card: a whole part (radical) is added."
+  },
+  "miripTipJ1": "末: the top line is longer. 未: the lower line is longer.",
+  "@miripTipJ1": {
+    "description": "Tip of the look-alike kanji card 末 / 未 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ2": "土: the bottom line is longer. 士: the top line is longer.",
+  "@miripTipJ2": {
+    "description": "Tip of the look-alike kanji card 土 / 士 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ3": "人: the left leg is the long one. 入: the right leg is long and starts at the top.",
+  "@miripTipJ3": {
+    "description": "Tip of the look-alike kanji card 人 / 入 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ4": "日 + a line = 目. 日 + a dot on top = 白. 白 + a line on top = 百.",
+  "@miripTipJ4": {
+    "description": "Tip of the look-alike kanji card 目 / 日 / 白 / 百 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ5": "Both have a dot on top. 白 has 1 line inside, 自 has 2.",
+  "@miripTipJ5": {
+    "description": "Tip of the look-alike kanji card 白 / 自 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ6": "大 + a dot at the top right = 犬. 大 + a dot below = 太.",
+  "@miripTipJ6": {
+    "description": "Tip of the look-alike kanji card 犬 / 大 / 太 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ7": "Same left (イ). Right: 休 = 木, 体 = 本 (a short line at the bottom).",
+  "@miripTipJ7": {
+    "description": "Tip of the look-alike kanji card 休 / 体 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ8": "本 = 木 + a short line at the bottom.",
+  "@miripTipJ8": {
+    "description": "Tip of the look-alike kanji card 木 / 本 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ9": "右: the ノ pokes up, 口 below. 左: 工 below. 石: the flat line is on top, 口 below.",
+  "@miripTipJ9": {
+    "description": "Tip of the look-alike kanji card 右 / 左 / 石 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ10": "The first stroke: 千 slants, 干 is flat.",
+  "@miripTipJ10": {
+    "description": "Tip of the look-alike kanji card 千 / 干 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ11": "力 + a top line = 万. 万 + a dot on top = 方.",
+  "@miripTipJ11": {
+    "description": "Tip of the look-alike kanji card 力 / 万 / 方 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ12": "The dot: 玉 at the bottom right, 主 on top.",
+  "@miripTipJ12": {
+    "description": "Tip of the look-alike kanji card 玉 / 主 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ13": "The vertical: 牛 pokes through the top, 午 does not.",
+  "@miripTipJ13": {
+    "description": "Tip of the look-alike kanji card 午 / 牛 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ14": "The slanted stroke: in 天 it starts under the top line, in 夫 it pokes above. 失 = 夫 + a small ノ at the top left.",
+  "@miripTipJ14": {
+    "description": "Tip of the look-alike kanji card 天 / 夫 / 失 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ15": "The middle line: 田 stays inside, 由 pokes out on top, 申 on top and bottom.",
+  "@miripTipJ15": {
+    "description": "Tip of the look-alike kanji card 田 / 由 / 申 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ16": "Same right side (寺). Left: 待 彳 (going), 持 扌 (hand), 特 牛 (cow), 時 日 (sun).",
+  "@miripTipJ16": {
+    "description": "Tip of the look-alike kanji card 待 / 持 / 特 / 時 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ17": "Same gate 門. Inside: 間 日, 問 口 (mouth = ask), 聞 耳 (ear = hear).",
+  "@miripTipJ17": {
+    "description": "Tip of the look-alike kanji card 間 / 問 / 聞 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ18": "Inside the gate: 開 (open) 开, 閉 (closed) 才.",
+  "@miripTipJ18": {
+    "description": "Tip of the look-alike kanji card 開 / 閉 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ19": "Same bottom (貝). Top: 買 罒, 員 口.",
+  "@miripTipJ19": {
+    "description": "Tip of the look-alike kanji card 買 / 員 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ20": "Same right side (売). Left: 読 言 (words = read), 続 糸 (thread = continue).",
+  "@miripTipJ20": {
+    "description": "Tip of the look-alike kanji card 読 / 続 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ21": "Same left (女). Right: 姉 市, 妹 未.",
+  "@miripTipJ21": {
+    "description": "Tip of the look-alike kanji card 姉 / 妹 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ22": "Same right (青). Left: 晴 日 (sunny), 清 氵 (water = pure), 情 忄 (heart = feeling).",
+  "@miripTipJ22": {
+    "description": "Tip of the look-alike kanji card 晴 / 清 / 情 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ23": "Same right. Left: 険 阝 (hill = danger), 験 馬 (horse = test), 検 木 (wood = inspect).",
+  "@miripTipJ23": {
+    "description": "Tip of the look-alike kanji card 険 / 験 / 検 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ24": "Same right. Left: 識 言 (words = knowledge), 職 耳 (ear = job).",
+  "@miripTipJ24": {
+    "description": "Tip of the look-alike kanji card 識 / 職 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ25": "Same right. Left: 輪 車 (wheel = ring), 論 言 (words = argument).",
+  "@miripTipJ25": {
+    "description": "Tip of the look-alike kanji card 輪 / 論 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ26": "Same roof. Below: 今 = 一 + フ, 令 = 丶 + 卩 (with a vertical).",
+  "@miripTipJ26": {
+    "description": "Tip of the look-alike kanji card 今 / 令 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ27": "Same top. Bottom: 鳥 4 dots (灬), 島 山 (mountain = island).",
+  "@miripTipJ27": {
+    "description": "Tip of the look-alike kanji card 鳥 / 島 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ28": "母 + ノ一 on top = 毎. 毎 + 氵 (water) = 海 (sea).",
+  "@miripTipJ28": {
+    "description": "Tip of the look-alike kanji card 母 / 毎 / 海 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ29": "外 = 夕 + ト on the right.",
+  "@miripTipJ29": {
+    "description": "Tip of the look-alike kanji card 夕 / 外 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ30": "北: the halves face away from each other. 比: both halves face the same way.",
+  "@miripTipJ30": {
+    "description": "Tip of the look-alike kanji card 北 / 比 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ31": "字 = 宀 (roof) + 子.",
+  "@miripTipJ31": {
+    "description": "Tip of the look-alike kanji card 子 / 字 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ32": "Same left (立 + 木). Right: 新 斤 (axe), 親 見 (see).",
+  "@miripTipJ32": {
+    "description": "Tip of the look-alike kanji card 新 / 親 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ33": "Same right. Left: 経 糸 (thread), 軽 車 (vehicle = light).",
+  "@miripTipJ33": {
+    "description": "Tip of the look-alike kanji card 経 / 軽 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ34": "Same right. Left: 場 土 (soil = place), 湯 氵 (water = hot water).",
+  "@miripTipJ34": {
+    "description": "Tip of the look-alike kanji card 場 / 湯 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ35": "Same left (飠 food). Right: 飲 欠 (drink), 飯 反 (rice, meal).",
+  "@miripTipJ35": {
+    "description": "Tip of the look-alike kanji card 飲 / 飯 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ36": "丸 = 九 + a dot.",
+  "@miripTipJ36": {
+    "description": "Tip of the look-alike kanji card 九 / 丸 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ37": "少 = 小 + a long slanted stroke below.",
+  "@miripTipJ37": {
+    "description": "Tip of the look-alike kanji card 小 / 少 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ38": "Same middle (袁). 遠: ⻌ (road = far) at the bottom left. 園: a box 囗 around it (garden).",
+  "@miripTipJ38": {
+    "description": "Tip of the look-alike kanji card 遠 / 園 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ39": "Same body (日 on a vertical). 東: legs ノ㇏ below. 車: a long flat line below.",
+  "@miripTipJ39": {
+    "description": "Tip of the look-alike kanji card 東 / 車 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ40": "Same top (雨 rain). Bottom: 雪 ヨ, 電 申 with a tail.",
+  "@miripTipJ40": {
+    "description": "Tip of the look-alike kanji card 雪 / 電 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ41": "Same left and top. Bottom right: 旅 bends like 衣, 族 is 矢 (arrow).",
+  "@miripTipJ41": {
+    "description": "Tip of the look-alike kanji card 旅 / 族 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ42": "Same right (主). Left: 住 イ (person = live), 注 氵 (water = pour).",
+  "@miripTipJ42": {
+    "description": "Tip of the look-alike kanji card 住 / 注 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ43": "洗 = 氵 (water) + 先: wash.",
+  "@miripTipJ43": {
+    "description": "Tip of the look-alike kanji card 先 / 洗 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ44": "道 = 首 + ⻌ (road).",
+  "@miripTipJ44": {
+    "description": "Tip of the look-alike kanji card 首 / 道 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ45": "貸 = 代 + 貝 (money) below: lend.",
+  "@miripTipJ45": {
+    "description": "Tip of the look-alike kanji card 代 / 貸 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ46": "暑 = 日 (sun) on top + 者: hot.",
+  "@miripTipJ46": {
+    "description": "Tip of the look-alike kanji card 者 / 暑 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ47": "Same right. Left: 帰 two short strokes, 婦 女 (woman).",
+  "@miripTipJ47": {
+    "description": "Tip of the look-alike kanji card 帰 / 婦 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ48": "Same right (斗). Left: 料 米 (rice), 科 禾 (grain plant).",
+  "@miripTipJ48": {
+    "description": "Tip of the look-alike kanji card 料 / 科 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ49": "Same right (阝). Left: 部 立 + 口, 都 者.",
+  "@miripTipJ49": {
+    "description": "Tip of the look-alike kanji card 部 / 都 (writing sheet, Mirip tab)."
+  },
+  "miripTipJ50": "校 = 木 (wood) + 交: school.",
+  "@miripTipJ50": {
+    "description": "Tip of the look-alike kanji card 交 / 校 (writing sheet, Mirip tab)."
   }
 }

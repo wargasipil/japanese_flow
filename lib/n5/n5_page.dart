@@ -1,9 +1,9 @@
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../section_heading.dart';
 import 'n5_controller.dart';
+import 'n5_deck_footer.dart';
 import 'n5_options_card.dart';
 import 'n5_progress_card.dart';
 import 'n5_progress_menu.dart';
@@ -15,7 +15,8 @@ import 'n5_word.dart';
 
 /// Menu > Kosakata > N5 (N4, N3) Flashcard, one page per level: progress,
 /// the card choices (Tulisan, Arah, Urutan), the level's topics, and Mulai
-/// belajar (after the approved mockup jf_n5_flashcard_1).
+/// belajar (after the approved mockup jf_n5_flashcard_1), or Lanjutkan when
+/// the level has an unfinished session (jf_resume_1).
 class N5Page extends StatefulWidget {
   const N5Page({super.key, required this.controller});
 
@@ -32,14 +33,26 @@ class _N5PageState extends State<N5Page> {
     widget.controller.load(DefaultAssetBundle.of(context));
   }
 
+  /// Mulai belajar, or Lanjutkan: the open session on the exact card it
+  /// was left at, front side up.
   Future<void> _start() async {
     final c = widget.controller;
     c.markSeen();
+    // Made before the route: its builder may run again.
+    final session = c.openSession ?? c.newSession();
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => N5StudyPage(controller: c, session: c.newSession()),
+        builder: (_) => N5StudyPage(controller: c, session: session),
       ),
     );
+  }
+
+  /// Mulai sesi baru: drops the open session and starts a new set.
+  Future<void> _startNew() async {
+    final c = widget.controller;
+    c.dropSession();
+    if (c.progress!.session(c.topicWords, today: c.today).isEmpty) return;
+    await _start();
   }
 
   /// ⋯ > Atur ulang progres…: asks topic or all, resets, says so.
@@ -82,7 +95,9 @@ class _N5PageState extends State<N5Page> {
         if (!c.ready) return const SizedBox.expand();
         final words = c.topicWords;
         final progress = c.progress!;
-        final canStudy = progress.session(words, today: c.today).isNotEmpty;
+        final open = c.openSession;
+        final canStudy =
+            open != null || progress.session(words, today: c.today).isNotEmpty;
         return Column(
           children: [
             Expanded(
@@ -131,34 +146,12 @@ class _N5PageState extends State<N5Page> {
                 ),
               ),
             ),
-            // A fixed footer with a top border: the chips scroll under it
-            // and read as scrolled away, not hidden behind the button.
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                border: Border(top: BorderSide(color: colors.outlineVariant)),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                  child: FilledButton.icon(
-                    key: const ValueKey('n5-start'),
-                    onPressed: canStudy ? _start : null,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    icon: const Icon(LucideIcons.play, size: 18),
-                    label: Text(
-                      l.n5Start,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ),
-              ),
+            // A fixed footer: Mulai belajar, or Lanjutkan + Mulai sesi baru.
+            N5DeckFooter(
+              open: open,
+              settings: c.settings,
+              onStart: canStudy ? _start : null,
+              onNew: _startNew,
             ),
           ],
         );

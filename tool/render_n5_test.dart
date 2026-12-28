@@ -16,6 +16,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:japanese_flow/app_home.dart';
 import 'package:japanese_flow/l10n/app_localizations.dart';
+import 'package:japanese_flow/mirip/mirip_card.dart';
+import 'package:japanese_flow/mirip/mirip_groups.dart';
+import 'package:japanese_flow/mirip/mirip_kanji_info.dart';
 import 'package:japanese_flow/n5/char_strokes.dart';
 import 'package:japanese_flow/n5/jlpt_level.dart';
 import 'package:japanese_flow/n5/n5_controller.dart';
@@ -27,6 +30,7 @@ import 'package:japanese_flow/n5/n5_voice.dart';
 import 'package:japanese_flow/n5/n5_voice_sheet.dart';
 import 'package:japanese_flow/n5/n5_word.dart';
 import 'package:japanese_flow/settings.dart';
+import 'package:japanese_flow/strokes/kana_strokes.dart';
 import 'package:japanese_flow/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -64,6 +68,20 @@ String _seed(N5Deck deck) {
   return p.toJson();
 }
 
+/// [_seed] plus an unfinished session of 20 cards (no topic, Acak semua)
+/// left at card [at], whose card is [current] (resume, 1.4.1).
+String _seedOpen(N5Deck deck, {required int at, required N5Word current}) {
+  final p = N5Progress.fromJson(_seed(deck));
+  final others = deck.words.skip(60).where((w) => w != current).take(19);
+  final cards = [...others.take(at - 1), current, ...others.skip(at - 1)];
+  final session = N5Session(cards, order: N5Order.shuffle);
+  for (var i = 1; i < at; i++) {
+    session.answer(known: true);
+  }
+  p.savedSession = session.toJson();
+  return p.toJson();
+}
+
 void main() {
   testWidgets('render N5 Flashcard', (tester) async {
     const out = String.fromEnvironment('OUT', defaultValue: '/tmp');
@@ -73,6 +91,10 @@ void main() {
     const jtl4Only = bool.fromEnvironment('JTL4_ONLY');
     // --dart-define=JTL3_ONLY=true: only the menu and the N3 screens.
     const jtl3Only = bool.fromEnvironment('JTL3_ONLY');
+    // --dart-define=JFN8_ONLY=true: resume (deck footer) and the writing
+    // sheet's Mirip tab, plus every kanji look-alike card (light, id).
+    const jfn8Only = bool.fromEnvironment('JFN8_ONLY');
+    late KanaStrokes strokes;
     await tester.runAsync(() async {
       // Ahem: text styles without a family (the app bar title).
       for (final family in [
@@ -99,7 +121,7 @@ void main() {
       await N5Deck.load();
       await N5Deck.load(null, JlptLevel.n4);
       await N5Deck.load(null, JlptLevel.n3);
-      await CharStrokes.load();
+      strokes = await CharStrokes.load();
     });
     final deck = N5Deck.loaded!;
     final n4Deck = N5Deck.loadedOf(JlptLevel.n4)!;
@@ -146,6 +168,7 @@ void main() {
           Map<String, Object> prefs = const {},
           bool menu = false,
           JlptLevel level = JlptLevel.n5,
+          Map<JlptLevel, String> seeds = const {},
         }) async {
           // A tool run by `flutter test`: the mock preferences are fine here.
           // ignore: invalid_use_of_visible_for_testing_member
@@ -156,10 +179,10 @@ void main() {
           });
           final settings = await AppSettings.load();
           final services = N5Services(
-            store: MemoryN5Store(_seed(deck)),
+            store: MemoryN5Store(seeds[JlptLevel.n5] ?? _seed(deck)),
             stores: {
-              JlptLevel.n4: MemoryN5Store(_seed(n4Deck)),
-              JlptLevel.n3: MemoryN5Store(_seed(n3Deck)),
+              JlptLevel.n4: MemoryN5Store(seeds[JlptLevel.n4] ?? _seed(n4Deck)),
+              JlptLevel.n3: MemoryN5Store(seeds[JlptLevel.n3] ?? _seed(n3Deck)),
             },
             voice: _Silent(),
             clock: () => _now,
@@ -220,6 +243,132 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
+        }
+
+        if (jfn8Only) {
+          // Resume: N5 left at card 7 (ことば), N3 at card 3; N4 has none.
+          await app(
+            seeds: {
+              JlptLevel.n5: _seedOpen(
+                deck,
+                at: 7,
+                current: deck.words.firstWhere((w) => w.kana == 'ことば'),
+              ),
+            },
+          );
+          await shot('jfn8_deck_resume_n5_$tag');
+          await app(level: JlptLevel.n4);
+          await shot('jfn8_deck_no_session_n4_$tag');
+          await app(
+            level: JlptLevel.n3,
+            seeds: {
+              JlptLevel.n3: _seedOpen(n3Deck, at: 3, current: n3Deck.words[5]),
+            },
+          );
+          await shot('jfn8_deck_resume_n3_$tag');
+
+          // The writing sheet's Mirip tab: シ of シャツ, 末 of 週末, 学 of
+          // 学校 (no look-alike).
+          final mirip = lang == 'id' ? 'Mirip' : 'Look-alike';
+          for (final (name, w, key) in [
+            ('shi', 'シャツ', 'n5-letter-0'),
+            ('matsu', '週末', 'n5-kanji-1'),
+            ('gaku', '学校', 'n5-kanji-0'),
+          ]) {
+            await study(word(w), flipped: true);
+            await tester.tap(find.byKey(ValueKey(key)));
+            for (var i = 0; i < 5; i++) {
+              await tester.pump(const Duration(milliseconds: 100));
+            }
+            await tester.tap(find.text(mirip).hitTestable());
+            for (var i = 0; i < 5; i++) {
+              await tester.pump(const Duration(milliseconds: 100));
+            }
+            await shot('jfn8_sheet_mirip_${name}_$tag');
+            if (name == 'matsu') {
+              // A tap on the card plays it: mid-animation.
+              await tester.tap(
+                find.text(
+                  lang == 'id'
+                      ? 'BADAN SAMA, BEDA DI SINI'
+                      : 'SAME BODY, DIFFERENT HERE',
+                ),
+              );
+              for (var i = 0; i < 52; i++) {
+                await tester.pump(const Duration(milliseconds: 100));
+              }
+              await shot('jfn8_sheet_mirip_matsu_play_$tag');
+              // A tap on 未 opens its own sheet.
+              await tester.tap(find.byKey(const ValueKey('mirip-未')));
+              for (var i = 0; i < 8; i++) {
+                await tester.pump(const Duration(milliseconds: 100));
+              }
+              await shot('jfn8_sheet_mirip_other_$tag');
+            }
+          }
+
+          // Every kanji group, 4 cards a page (light id + dark en).
+          if (tag == 'light_id' || tag == 'dark_en') {
+            final groups = miripKanji;
+            for (var page = 0; page * 4 < groups.length; page++) {
+              await tester.pumpWidget(const SizedBox());
+              await tester.pumpWidget(
+                RepaintBoundary(
+                  key: boundary,
+                  child: MaterialApp(
+                    theme: _named(lightTheme),
+                    darkTheme: _named(darkTheme),
+                    themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+                    locale: Locale(lang),
+                    supportedLocales: AppLocalizations.supportedLocales,
+                    localizationsDelegates:
+                        AppLocalizations.localizationsDelegates,
+                    home: Scaffold(
+                      body: ListView(
+                        padding: const EdgeInsets.all(12),
+                        children: [
+                          for (final (i, g)
+                              in groups.skip(page * 4).take(4).indexed)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Stack(
+                                children: [
+                                  MiripCard(
+                                    group: g,
+                                    strokes: strokes,
+                                    katakana: false,
+                                    size: 56,
+                                    ticking: false,
+                                    caption: (k) =>
+                                        miripKanjiInfo[k]?.caption(lang) ?? '',
+                                  ),
+                                  Positioned(
+                                    right: 30,
+                                    top: 8,
+                                    child: Text(
+                                      'J${page * 4 + i + 1}',
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        color: Colors.red,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              );
+              await tester.pump(const Duration(milliseconds: 100));
+              await shot(
+                'jfn8_kanji_${tag}_p${(page + 1).toString().padLeft(2, '0')}',
+              );
+            }
+          }
+          continue;
         }
 
         await app(menu: true);

@@ -1022,4 +1022,227 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get n5ResetScopeAll => 'all cards';
+
+  @override
+  String n5ResumeLine(int at, int total) {
+    return 'Unfinished session: card $at of $total';
+  }
+
+  @override
+  String n5Resume(int at, int total) {
+    return 'Continue · $at/$total';
+  }
+
+  @override
+  String get n5NewSession => 'Start a new session';
+
+  @override
+  String n5LetterStrokes(int count) {
+    return '$count strokes';
+  }
+
+  @override
+  String get miripThis => 'this';
+
+  @override
+  String miripSheetNone(String letter) {
+    return 'No letter in our list looks like $letter.';
+  }
+
+  @override
+  String get miripSheetNoneHint =>
+      'The Look-alike tab stays; the number on it shows how many letters look alike.';
+
+  @override
+  String miripSheetCount(int count) {
+    return '$count look-alike letters';
+  }
+
+  @override
+  String miripCrossTip(String hiragana, String katakana, String romaji) {
+    return '$hiragana (hiragana) and $katakana (katakana) are both read $romaji. Katakana is straighter and more angular.';
+  }
+
+  @override
+  String get miripPartPart => '+ part';
+
+  @override
+  String get miripTipJ1 =>
+      '末: the top line is longer. 未: the lower line is longer.';
+
+  @override
+  String get miripTipJ2 =>
+      '土: the bottom line is longer. 士: the top line is longer.';
+
+  @override
+  String get miripTipJ3 =>
+      '人: the left leg is the long one. 入: the right leg is long and starts at the top.';
+
+  @override
+  String get miripTipJ4 =>
+      '日 + a line = 目. 日 + a dot on top = 白. 白 + a line on top = 百.';
+
+  @override
+  String get miripTipJ5 =>
+      'Both have a dot on top. 白 has 1 line inside, 自 has 2.';
+
+  @override
+  String get miripTipJ6 =>
+      '大 + a dot at the top right = 犬. 大 + a dot below = 太.';
+
+  @override
+  String get miripTipJ7 =>
+      'Same left (イ). Right: 休 = 木, 体 = 本 (a short line at the bottom).';
+
+  @override
+  String get miripTipJ8 => '本 = 木 + a short line at the bottom.';
+
+  @override
+  String get miripTipJ9 =>
+      '右: the ノ pokes up, 口 below. 左: 工 below. 石: the flat line is on top, 口 below.';
+
+  @override
+  String get miripTipJ10 => 'The first stroke: 千 slants, 干 is flat.';
+
+  @override
+  String get miripTipJ11 => '力 + a top line = 万. 万 + a dot on top = 方.';
+
+  @override
+  String get miripTipJ12 => 'The dot: 玉 at the bottom right, 主 on top.';
+
+  @override
+  String get miripTipJ13 =>
+      'The vertical: 牛 pokes through the top, 午 does not.';
+
+  @override
+  String get miripTipJ14 =>
+      'The slanted stroke: in 天 it starts under the top line, in 夫 it pokes above. 失 = 夫 + a small ノ at the top left.';
+
+  @override
+  String get miripTipJ15 =>
+      'The middle line: 田 stays inside, 由 pokes out on top, 申 on top and bottom.';
+
+  @override
+  String get miripTipJ16 =>
+      'Same right side (寺). Left: 待 彳 (going), 持 扌 (hand), 特 牛 (cow), 時 日 (sun).';
+
+  @override
+  String get miripTipJ17 =>
+      'Same gate 門. Inside: 間 日, 問 口 (mouth = ask), 聞 耳 (ear = hear).';
+
+  @override
+  String get miripTipJ18 => 'Inside the gate: 開 (open) 开, 閉 (closed) 才.';
+
+  @override
+  String get miripTipJ19 => 'Same bottom (貝). Top: 買 罒, 員 口.';
+
+  @override
+  String get miripTipJ20 =>
+      'Same right side (売). Left: 読 言 (words = read), 続 糸 (thread = continue).';
+
+  @override
+  String get miripTipJ21 => 'Same left (女). Right: 姉 市, 妹 未.';
+
+  @override
+  String get miripTipJ22 =>
+      'Same right (青). Left: 晴 日 (sunny), 清 氵 (water = pure), 情 忄 (heart = feeling).';
+
+  @override
+  String get miripTipJ23 =>
+      'Same right. Left: 険 阝 (hill = danger), 験 馬 (horse = test), 検 木 (wood = inspect).';
+
+  @override
+  String get miripTipJ24 =>
+      'Same right. Left: 識 言 (words = knowledge), 職 耳 (ear = job).';
+
+  @override
+  String get miripTipJ25 =>
+      'Same right. Left: 輪 車 (wheel = ring), 論 言 (words = argument).';
+
+  @override
+  String get miripTipJ26 =>
+      'Same roof. Below: 今 = 一 + フ, 令 = 丶 + 卩 (with a vertical).';
+
+  @override
+  String get miripTipJ27 =>
+      'Same top. Bottom: 鳥 4 dots (灬), 島 山 (mountain = island).';
+
+  @override
+  String get miripTipJ28 => '母 + ノ一 on top = 毎. 毎 + 氵 (water) = 海 (sea).';
+
+  @override
+  String get miripTipJ29 => '外 = 夕 + ト on the right.';
+
+  @override
+  String get miripTipJ30 =>
+      '北: the halves face away from each other. 比: both halves face the same way.';
+
+  @override
+  String get miripTipJ31 => '字 = 宀 (roof) + 子.';
+
+  @override
+  String get miripTipJ32 => 'Same left (立 + 木). Right: 新 斤 (axe), 親 見 (see).';
+
+  @override
+  String get miripTipJ33 =>
+      'Same right. Left: 経 糸 (thread), 軽 車 (vehicle = light).';
+
+  @override
+  String get miripTipJ34 =>
+      'Same right. Left: 場 土 (soil = place), 湯 氵 (water = hot water).';
+
+  @override
+  String get miripTipJ35 =>
+      'Same left (飠 food). Right: 飲 欠 (drink), 飯 反 (rice, meal).';
+
+  @override
+  String get miripTipJ36 => '丸 = 九 + a dot.';
+
+  @override
+  String get miripTipJ37 => '少 = 小 + a long slanted stroke below.';
+
+  @override
+  String get miripTipJ38 =>
+      'Same middle (袁). 遠: ⻌ (road = far) at the bottom left. 園: a box 囗 around it (garden).';
+
+  @override
+  String get miripTipJ39 =>
+      'Same body (日 on a vertical). 東: legs ノ㇏ below. 車: a long flat line below.';
+
+  @override
+  String get miripTipJ40 => 'Same top (雨 rain). Bottom: 雪 ヨ, 電 申 with a tail.';
+
+  @override
+  String get miripTipJ41 =>
+      'Same left and top. Bottom right: 旅 bends like 衣, 族 is 矢 (arrow).';
+
+  @override
+  String get miripTipJ42 =>
+      'Same right (主). Left: 住 イ (person = live), 注 氵 (water = pour).';
+
+  @override
+  String get miripTipJ43 => '洗 = 氵 (water) + 先: wash.';
+
+  @override
+  String get miripTipJ44 => '道 = 首 + ⻌ (road).';
+
+  @override
+  String get miripTipJ45 => '貸 = 代 + 貝 (money) below: lend.';
+
+  @override
+  String get miripTipJ46 => '暑 = 日 (sun) on top + 者: hot.';
+
+  @override
+  String get miripTipJ47 =>
+      'Same right. Left: 帰 two short strokes, 婦 女 (woman).';
+
+  @override
+  String get miripTipJ48 =>
+      'Same right (斗). Left: 料 米 (rice), 科 禾 (grain plant).';
+
+  @override
+  String get miripTipJ49 => 'Same right (阝). Left: 部 立 + 口, 都 者.';
+
+  @override
+  String get miripTipJ50 => '校 = 木 (wood) + 交: school.';
 }

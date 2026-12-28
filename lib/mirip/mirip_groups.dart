@@ -6,6 +6,7 @@ import 'mirip_katakana.dart';
 export 'mirip_group.dart';
 export 'mirip_hiragana.dart';
 export 'mirip_katakana.dart';
+export 'mirip_kanji.dart';
 
 // The look-alike kana of the Mirip tab (San's list). Stroke indices count
 // from 0 in KanjiVG writing order (assets/kana_strokes.json); a test checks
@@ -66,5 +67,6 @@ extension MiripTexts on AppLocalizations {
     MiripPart.flat => miripPartFlat,
     MiripPart.mirror => miripPartMirror,
     MiripPart.turn => miripPartTurn,
+    MiripPart.part => miripPartPart,
   };
 }

@@ -977,4 +977,226 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get n5ResetScopeAll => 'semua kartu';
+
+  @override
+  String n5ResumeLine(int at, int total) {
+    return 'Sesi belum selesai: kartu $at dari $total';
+  }
+
+  @override
+  String n5Resume(int at, int total) {
+    return 'Lanjutkan · $at/$total';
+  }
+
+  @override
+  String get n5NewSession => 'Mulai sesi baru';
+
+  @override
+  String n5LetterStrokes(int count) {
+    return '$count goresan';
+  }
+
+  @override
+  String get miripThis => 'ini';
+
+  @override
+  String miripSheetNone(String letter) {
+    return 'Tidak ada huruf yang mirip dengan $letter di daftar kami.';
+  }
+
+  @override
+  String get miripSheetNoneHint =>
+      'Tab Mirip tetap ada; angka di tab menunjukkan berapa huruf mirip.';
+
+  @override
+  String miripSheetCount(int count) {
+    return '$count huruf mirip';
+  }
+
+  @override
+  String miripCrossTip(String hiragana, String katakana, String romaji) {
+    return '$hiragana (hiragana) dan $katakana (katakana) sama-sama dibaca $romaji. Katakana lebih lurus dan bersudut.';
+  }
+
+  @override
+  String get miripPartPart => '+ bagian';
+
+  @override
+  String get miripTipJ1 =>
+      '末: garis atas lebih panjang. 未: garis bawah lebih panjang.';
+
+  @override
+  String get miripTipJ2 =>
+      '土: garis bawah lebih panjang. 士: garis atas lebih panjang.';
+
+  @override
+  String get miripTipJ3 =>
+      '人: kaki kiri yang panjang. 入: kaki kanan yang panjang, mulai dari atas.';
+
+  @override
+  String get miripTipJ4 =>
+      '日 + garis = 目. 日 + titik di atas = 白. 白 + garis di atas = 百.';
+
+  @override
+  String get miripTipJ5 =>
+      'Sama-sama ada titik di atas. 白: 1 garis di dalam, 自: 2 garis.';
+
+  @override
+  String get miripTipJ6 =>
+      '大 + titik di kanan atas = 犬. 大 + titik di bawah = 太.';
+
+  @override
+  String get miripTipJ7 =>
+      'Kiri sama (イ). Kanan: 休 = 木, 体 = 本 (garis pendek di bawah).';
+
+  @override
+  String get miripTipJ8 => '本 = 木 + garis pendek di bawah.';
+
+  @override
+  String get miripTipJ9 =>
+      '右: ノ menembus ke atas, bawahnya 口. 左: bawahnya 工. 石: garis datar paling atas, bawahnya 口.';
+
+  @override
+  String get miripTipJ10 => 'Goresan pertama: 千 miring, 干 datar.';
+
+  @override
+  String get miripTipJ11 => '力 + garis di atas = 万. 万 + titik di atas = 方.';
+
+  @override
+  String get miripTipJ12 => 'Titiknya: 玉 di kanan bawah, 主 di atas.';
+
+  @override
+  String get miripTipJ13 => 'Garis tegak: 牛 menembus ke atas, 午 tidak.';
+
+  @override
+  String get miripTipJ14 =>
+      'Goresan miring: 天 mulai di bawah garis atas, 夫 menembus ke atas. 失 = 夫 + ノ kecil di kiri atas.';
+
+  @override
+  String get miripTipJ15 =>
+      'Garis tengah: 田 di dalam, 由 keluar ke atas, 申 keluar atas dan bawah.';
+
+  @override
+  String get miripTipJ16 =>
+      'Kanan sama (寺). Kiri: 待 彳 (jalan), 持 扌 (tangan), 特 牛 (sapi), 時 日 (matahari).';
+
+  @override
+  String get miripTipJ17 =>
+      'Gerbang 門 sama. Di dalam: 間 日, 問 口 (mulut = tanya), 聞 耳 (telinga = dengar).';
+
+  @override
+  String get miripTipJ18 => 'Di dalam gerbang: 開 (buka) 开, 閉 (tutup) 才.';
+
+  @override
+  String get miripTipJ19 => 'Bawah sama (貝). Atas: 買 罒, 員 口.';
+
+  @override
+  String get miripTipJ20 =>
+      'Kanan sama (売). Kiri: 読 言 (kata = membaca), 続 糸 (benang = berlanjut).';
+
+  @override
+  String get miripTipJ21 => 'Kiri sama (女). Kanan: 姉 市, 妹 未.';
+
+  @override
+  String get miripTipJ22 =>
+      'Kanan sama (青). Kiri: 晴 日 (cerah), 清 氵 (air = bersih), 情 忄 (hati = perasaan).';
+
+  @override
+  String get miripTipJ23 =>
+      'Kanan sama. Kiri: 険 阝 (bukit = bahaya), 験 馬 (kuda = uji), 検 木 (kayu = periksa).';
+
+  @override
+  String get miripTipJ24 =>
+      'Kanan sama. Kiri: 識 言 (kata = pengetahuan), 職 耳 (telinga = pekerjaan).';
+
+  @override
+  String get miripTipJ25 =>
+      'Kanan sama. Kiri: 輪 車 (roda = cincin), 論 言 (kata = pendapat).';
+
+  @override
+  String get miripTipJ26 =>
+      'Atap sama. Bawah: 今 = 一 + フ, 令 = 丶 + 卩 (ada garis tegak).';
+
+  @override
+  String get miripTipJ27 =>
+      'Atas sama. Bawah: 鳥 4 titik (灬), 島 山 (gunung = pulau).';
+
+  @override
+  String get miripTipJ28 => '母 + ノ一 di atas = 毎. 毎 + 氵 (air) = 海 (laut).';
+
+  @override
+  String get miripTipJ29 => '外 = 夕 + ト di kanan.';
+
+  @override
+  String get miripTipJ30 =>
+      '北: kedua sisi saling membelakangi. 比: kedua sisi menghadap ke arah yang sama.';
+
+  @override
+  String get miripTipJ31 => '字 = 宀 (atap) + 子.';
+
+  @override
+  String get miripTipJ32 =>
+      'Kiri sama (立 + 木). Kanan: 新 斤 (kapak), 親 見 (melihat).';
+
+  @override
+  String get miripTipJ33 =>
+      'Kanan sama. Kiri: 経 糸 (benang), 軽 車 (kendaraan = ringan).';
+
+  @override
+  String get miripTipJ34 =>
+      'Kanan sama. Kiri: 場 土 (tanah = tempat), 湯 氵 (air = air panas).';
+
+  @override
+  String get miripTipJ35 =>
+      'Kiri sama (飠 makanan). Kanan: 飲 欠 (minum), 飯 反 (nasi).';
+
+  @override
+  String get miripTipJ36 => '丸 = 九 + titik.';
+
+  @override
+  String get miripTipJ37 => '少 = 小 + goresan miring panjang di bawah.';
+
+  @override
+  String get miripTipJ38 =>
+      'Tengah sama (袁). 遠: ⻌ (jalan = jauh) di kiri bawah. 園: kotak 囗 di sekeliling (taman).';
+
+  @override
+  String get miripTipJ39 =>
+      'Badan sama (日 di garis tegak). 東: kaki ノ㇏ di bawah. 車: garis datar panjang di bawah.';
+
+  @override
+  String get miripTipJ40 => 'Atas sama (雨 hujan). Bawah: 雪 ヨ, 電 申 dengan ekor.';
+
+  @override
+  String get miripTipJ41 =>
+      'Kiri dan atas sama. Kanan bawah: 旅 bengkok seperti 衣, 族 矢 (anak panah).';
+
+  @override
+  String get miripTipJ42 =>
+      'Kanan sama (主). Kiri: 住 イ (orang = tinggal), 注 氵 (air = menuang).';
+
+  @override
+  String get miripTipJ43 => '洗 = 氵 (air) + 先: mencuci.';
+
+  @override
+  String get miripTipJ44 => '道 = 首 + ⻌ (jalan).';
+
+  @override
+  String get miripTipJ45 => '貸 = 代 + 貝 (uang) di bawah: meminjamkan.';
+
+  @override
+  String get miripTipJ46 => '暑 = 日 (matahari) di atas + 者: panas.';
+
+  @override
+  String get miripTipJ47 =>
+      'Kanan sama. Kiri: 帰 dua goresan pendek, 婦 女 (perempuan).';
+
+  @override
+  String get miripTipJ48 => 'Kanan sama (斗). Kiri: 料 米 (beras), 科 禾 (padi).';
+
+  @override
+  String get miripTipJ49 => 'Kanan sama (阝). Kiri: 部 立 + 口, 都 者.';
+
+  @override
+  String get miripTipJ50 => '校 = 木 (kayu) + 交: sekolah.';
 }

@@ -21,6 +21,8 @@ class MiripKanaView extends StatelessWidget {
     this.turnFrom,
     this.link,
     this.onTap,
+    this.caption,
+    this.current,
   });
 
   final MiripKana kana;
@@ -33,6 +35,14 @@ class MiripKanaView extends StatelessWidget {
   final MiripLink? link;
   final VoidCallback? onTap;
 
+  /// The lines under the drawing instead of the romaji (a kanji's reading
+  /// and meaning); three lines at most.
+  final String? caption;
+
+  /// The marker word when this is the letter the sheet is about ("ini"):
+  /// the letter gets a soft brand background and the word under it.
+  final String? current;
+
   /// The part of a turn spent turning; the rest crossfades.
   static const _turning = 0.75;
 
@@ -40,6 +50,8 @@ class MiripKanaView extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final romaji = romajiOf(kana.kana) ?? '';
+    final caption = this.caption;
+    final current = this.current;
     final turn = frame.turn;
     final fade = turn == null
         ? 1.0
@@ -59,15 +71,25 @@ class MiripKanaView extends StatelessWidget {
 
     final from = turnFrom;
     final link = this.link;
+    final label = caption ?? romaji;
     return Semantics(
       button: onTap != null,
-      label: '${kana.kana} $romaji',
+      selected: current != null,
+      label: '${kana.kana} $label${current == null ? '' : ' ($current)'}',
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(6),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+        borderRadius: BorderRadius.circular(current == null ? 6 : 10),
+        child: Ink(
+          decoration: current == null
+              ? null
+              : BoxDecoration(
+                  color: colors.primaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+          padding: current == null && caption == null
+              ? const EdgeInsets.symmetric(horizontal: 2, vertical: 2)
+              : const EdgeInsets.fromLTRB(8, 6, 8, 6),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -104,14 +126,42 @@ class MiripKanaView extends StatelessWidget {
                   ],
                 ),
               ),
-              Text(
-                romaji,
-                style: TextStyle(
-                  color: colors.onSurfaceVariant,
-                  fontSize: 12,
-                  height: 16 / 12,
+              if (caption == null)
+                Text(
+                  romaji,
+                  style: TextStyle(
+                    color: colors.onSurfaceVariant,
+                    fontSize: 12,
+                    height: 16 / 12,
+                  ),
+                )
+              else
+                SizedBox(
+                  width: size + 32,
+                  child: Text(
+                    caption,
+                    textAlign: TextAlign.center,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: current == null
+                          ? colors.onSurfaceVariant
+                          : colors.onPrimaryContainer,
+                      fontSize: 12,
+                      height: 16 / 12,
+                    ),
+                  ),
                 ),
-              ),
+              if (current != null)
+                Text(
+                  current,
+                  style: TextStyle(
+                    color: colors.primary,
+                    fontSize: 12,
+                    height: 16 / 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
             ],
           ),
         ),

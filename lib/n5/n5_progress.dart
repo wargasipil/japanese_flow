@@ -55,10 +55,15 @@ class N5Progress {
     return N5Progress({
       for (final MapEntry(:key, :value) in cards.entries)
         key: N5CardState(step: (value as List)[0] as int, due: value[1] as int),
-    });
+    })..savedSession = map['session'] as Map<String, dynamic>?;
   }
 
   final Map<String, N5CardState> _cards;
+
+  /// The level's unfinished session ([N5Session.toJson]), saved in the same
+  /// file as the answers so both are written together (1.4.1, resume).
+  /// Older versions ignore the key.
+  Map<String, dynamic>? savedSession;
 
   String toJson() => jsonEncode({
     'v': 1,
@@ -66,6 +71,7 @@ class N5Progress {
       for (final MapEntry(:key, :value) in _cards.entries)
         key: [value.step, value.due],
     },
+    'session': ?savedSession,
   });
 
   N5CardState? of(N5Word word) => _cards[word.key];
@@ -155,14 +161,52 @@ class N5Progress {
 }
 
 /// One study session: the queue of cards, Belum cards come back
-/// [n5RequeueGap] cards later.
+/// [n5RequeueGap] cards later. [topic] and [order] are what it was built
+/// for: a session left open is dropped when either changes.
 class N5Session {
-  N5Session(List<N5Word> cards) : _queue = [...cards];
+  N5Session(List<N5Word> cards, {this.topic, this.order}) : _queue = [...cards];
+
+  /// A session left open, as [toJson] saved it. Words no longer in the deck
+  /// ([byKey]) are dropped silently; the result may be [done].
+  factory N5Session.fromJson(
+    Map<String, dynamic> json,
+    Map<String, N5Word> byKey,
+  ) {
+    final topic = json['topic'] as String?;
+    final session = N5Session(
+      [for (final key in json['queue'] as List) ?byKey[key]],
+      topic: topic == null ? null : N5Topic.values.asNameMap()[topic],
+      order: N5Order.values.asNameMap()[json['order']],
+    );
+    session._answered = json['answered'] as int? ?? 0;
+    session._known.addAll([for (final k in json['known'] as List) k as String]);
+    session._notYet.addAll([
+      for (final k in json['notYet'] as List) k as String,
+    ]);
+    // A saved topic name the app no longer has: the session can't match.
+    if (topic != null && session.topic == null) session._queue.clear();
+    return session;
+  }
+
+  final N5Topic? topic;
+  final N5Order? order;
 
   final List<N5Word> _queue;
   int _answered = 0;
   final Set<String> _known = {};
   final Set<String> _notYet = {};
+
+  /// The open session for the level's file: the queue in order (the
+  /// current card first), the answers given and which words were Hafal /
+  /// Belum.
+  Map<String, Object?> toJson() => {
+    'topic': topic?.name,
+    'order': order?.name,
+    'queue': [for (final w in _queue) w.key],
+    'answered': _answered,
+    'known': [..._known],
+    'notYet': [..._notYet],
+  };
 
   N5Word? get current => _queue.isEmpty ? null : _queue.first;
   bool get done => _queue.isEmpty;
